@@ -1,0 +1,14 @@
+Make a COLOR-ONLY adjustment to the attached Yanwu Bridge observation platform illustration. The current vivid yellow is TOO BRIGHT and TOO SATURATED.
+
+Preserve exactly the existing architecture, view, framing, all outlines, line weights, railings, paving, benches and piers. Do not redraw or change details.
+
+Replace the vivid yellow palette with a quiet desaturated STRAW / WHEAT YELLOW monochrome palette:
+- principal surfaces: soft muted straw yellow #D4C58A;
+- selected lighter same-hue planes: #E3D9B1;
+- recessed planes: muted deeper wheat #B4A16A;
+- all contour and detail linework: dark olive-brown #76683D.
+The result should feel refined and soft, like a restrained architectural ink drawing in muted wheat tones. Still recognisably yellow, with enough warm contrast against a cool pale teal map, but substantially less saturated and less luminous than the input. No vivid lemon, electric yellow, bright gold, orange, pink, green or other accent hue. Avoid making it shiny metallic gold, sepia brown, or uniformly pale beige. No saturated colored reflections. No vivid yellow remaining anywhere.
+
+Use flat matte tonal planes and crisp dark same-family fine lines; no new gradients, glows, texture or realistic lighting. Maintain the existing modern architectural map-illustration language.
+
+Keep actual alpha transparency outside all structures and throughout open gaps. Decks and supports remain opaque. No sea, background, halo, shadow, sticker border, text, labels, people, cars or added objects. Return one isolated wide architectural asset, same composition as the input.

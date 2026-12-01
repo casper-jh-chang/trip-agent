@@ -1,0 +1,10 @@
+{
+ "slug": "",
+ "city_zh": "", "city_en": "", "title_zh": "", "page_title": "", "date_line": "", "cover_sub": "",
+ "map": {"theme": "copper_patina", "overrun": {}, "labels": []},
+ "routes": {"via": [], "ferry": []},
+ "days": [],
+ "summary": {"budget_title": "每人预算（估算）", "budget": [], "total": "", "checklist": []},
+ "notes": {"day_foot": "车程为估算。", "art_credit": ""},
+ "art": {"backend": "manual", "style_reference": "skills/trip-art/assets/style_master/yanwu-v6-isometric.png"}
+}

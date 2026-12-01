@@ -1,0 +1,14 @@
+Edit the attached architectural illustration of the Yanwu Bridge observation platform. This is a COLOR-ONLY revision.
+
+PRESERVE precisely the existing composition, viewpoint, entire silhouette, geometry, bridge deck and piers, curving pedestrian platform, every railing, paving joint, bench, structural detail, line weights, safe margins, and transparent openings. Do not redraw or redesign the bridge. Preserve the restrained modern architectural drafting style, not a cartoon or souvenir sticker.
+
+REPLACE the teal-grey palette everywhere with ONE harmonious desaturated TERRACOTTA-BROWN hue family. This landmark will be placed on a cool pale teal-grey street map, so the warm monochrome building must be visibly distinct against that cool map while remaining quiet, elegant and architectural.
+Use these tonal roles:
+- pale warm terracotta #E4C8B8 for principal deck and concrete surfaces;
+- medium muted clay-brown #BC917C for selected recessed planes and structural depth;
+- dark warm umber #805348 for all outer contours, fine structural lines, railings and secondary detail.
+Keep the dark outlines clearly visible and avoid muddy low contrast.
+All parts of the building must belong to this same warm terracotta/umber family: no remaining teal, blue-green, grey-green, cold grey, pink accent, orange accent, gold accent, or any other hue. The road lane dashes may use a very pale tint of this SAME warm family rather than bright white.
+Use restrained flat tonal planes, no dramatic shading, realistic surface texture, gradients, glow or rendering. The warm color is a graphic system, not realistic rust staining or wooden material.
+
+Maintain completely transparent alpha background outside the structure and through every open gap between railing bars and supports. Decks and structural surfaces remain opaque. No sea, ground, sky, backdrop, haze, halo, drop shadow, sticker border, signage, labels, text, numbers, vehicles, people or added scenery. Return ONE clean standalone asset with the same framing.

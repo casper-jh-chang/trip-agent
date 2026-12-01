@@ -1,0 +1,14 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "trip-agent hotels (see skills/trip-hotel/SKILL.md)",
+ "type": "object",
+ "properties": {
+  "branch": {"enum": ["fixed", "loyalty", "funnel"]},
+  "landscape": {"type": "array", "items": {"type": "object", "properties": {"area": {"type": "string"}, "type": {"type": "string"}, "price_band": {"type": "string"}, "notes": {"type": "string"}, "sources": {"type": "array"}}}},
+  "shortlist": {"type": "array", "items": {"type": "object", "required": ["name"], "properties": {
+   "name": {"type": "string"}, "brand": {"type": "string"}, "area": {"type": "string"},
+   "ctrip": {"type": "object", "properties": {"score": {"type": "number"}, "count": {"type": "integer"}, "price": {"type": "number"}, "date": {"type": "string"}, "url": {"type": "string"}}},
+   "issues": {"type": "array", "items": {"type": "string"}}, "commute_est": {"type": "object"}, "perks": {"type": "array", "items": {"type": "string"}}, "fit_reason": {"type": "string"}, "risks": {"type": "string"}}}},
+  "decision": {"type": "object", "properties": {"nights": {"type": "array", "items": {"type": "object", "properties": {"date": {"type": "string"}, "hotel": {"type": "string"}}}}, "reason": {"type": "string"}, "booking_notes": {"type": "array", "items": {"type": "string"}}}}
+ }
+}

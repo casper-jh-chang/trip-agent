@@ -1,0 +1,11 @@
+Edit the attached muted straw-yellow Yanwu Bridge observation platform illustration. Make ONE subtle change: give the flat colored surfaces a slightly translucent feeling through actual PNG alpha, while retaining clear architectural linework.
+
+PRESERVE the exact current composition, silhouette, geometry, view, all railings, deck joints, benches, bridge piers, moderate detail and muted wheat-yellow / dark olive-brown monochrome palette. No new objects, no redesign, no brighter yellow.
+
+TRANSPARENCY:
+The main filled deck, concrete and pier surface planes should have approximately 85-90 percent opacity (10-15 percent transparency). This is a gentle touch, not a ghost image. The underlying webpage map should be faintly visible through these surfaces when composited.
+Keep the dark contour and architectural detail lines close to fully opaque, approximately 95-100 percent, so the shape remains readable.
+Retain soft pale straw fill colors and deeper same-family recessed planes. Keep the existing color hues intact; do not simulate transparency by simply painting everything white, fading to grey or adding a white veil.
+True exterior background and all open gaps remain alpha zero. Do not draw a map or any background into the image. The artwork itself needs partial alpha on surface fills.
+No glass material effects, shiny reflections, refraction, visible internal hidden structure, dramatic x-ray transparency, highlights, glow, halo, shadow, blur, grain or texture. It remains a matte modern architectural map illustration with crisp lines and subtly translucent flat fills.
+No lettering, labels, numbers, map pins, people, vehicles, sea, ground or backdrop. Return one standalone transparent PNG asset in the exact same wide framing.

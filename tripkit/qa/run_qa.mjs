@@ -1,0 +1,37 @@
+// Usage: node run_qa.mjs <file-or-url> <report.md> [sizes]
+// Needs: npm i -D playwright && npx playwright install chromium
+import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import path from "node:path";
+
+const [target, out, sizesArg = "1440x900,1280x800,762x842,375x812"] = process.argv.slice(2);
+let chromium;
+try { ({ chromium } = await import("playwright")); }
+catch { console.error("playwright not installed: run `npm i -D playwright && npx playwright install chromium` in the repo root"); process.exit(2); }
+
+const url = /^https?:/.test(target) ? target : pathToFileURL(path.resolve(target)).href;
+const checks = readFileSync(new URL("./checks.js", import.meta.url), "utf8");
+const browser = await chromium.launch();
+const lines = [`# QA report`, ``, `Target: ${target}`, ``];
+let allOk = true;
+for (const s of sizesArg.split(",")) {
+  const [w, h] = s.split("x").map(Number);
+  const page = await browser.newPage({ viewport: { width: w, height: h }, isMobile: w < 768, hasTouch: w < 768 });
+  const errors = [];
+  page.on("pageerror", e => errors.push(String(e)));
+  page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
+  await page.goto(url + "#cover", { waitUntil: "load" });
+  await page.waitForTimeout(2500);
+  await page.addScriptTag({ content: checks });
+  const r = await page.evaluate(() => window.__tripQA());
+  r.checks.push({ name: "no console errors", ok: errors.length === 0, detail: errors.slice(0, 3).join(" | ") });
+  r.ok = r.checks.every(c => c.ok);
+  allOk = allOk && r.ok;
+  lines.push(`## ${r.size} ${r.ok ? "PASS" : "FAIL"}`, "", "| check | result | detail |", "|---|---|---|",
+    ...r.checks.map(c => `| ${c.name} | ${c.ok ? "ok" : "**FAIL**"} | ${String(c.detail ?? "").replace(/\|/g, "/")} |`), "");
+  await page.close();
+}
+await browser.close();
+writeFileSync(out, lines.join("\n"));
+console.log(lines.join("\n"));
+process.exit(allOk ? 0 : 1);

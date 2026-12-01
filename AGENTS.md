@@ -1,0 +1,43 @@
+# AGENTS.md · trip-agent
+
+这是给所有 coding agent（Claude Code、Codex、Cursor、Gemini CLI、Cline、OpenCode……）的统一入口。
+
+## 你要做什么
+用户给出目的地、日期和偏好后，你要：
+1. 调研真实的本地推荐（小红书、点点、大众点评、携程）；
+2. 选酒店；
+3. 排出路书；
+4. 做出一个翻页地图网页（真实路线、景点卡片、单文件离线版），用户要的话再部署上线。
+
+效果标准就是 `examples/xiamen-2026/`。
+
+## 开始前必读
+1. `docs/RULES.md`：硬性规则，每一条都来自真实项目里用户的纠正。
+2. `agents/trip-orchestrator.md`：阶段状态机。你就是主控；如果你的工具不支持子 agent，就按顺序依次扮演 researcher、hotel-scout、builder。
+3. 每个阶段开始前，读 `skills/<name>/SKILL.md`。
+
+## 运行环境
+- 安装依赖：`pip install -r requirements.txt`（Python 3.10+）。如果要跑网页验收，再执行 `npm i -D playwright && npx playwright install chromium`。
+- 所有确定性的步骤都通过 `./cli/trip <命令>` 完成，用 `./cli/trip --help` 查看全部命令。同一份数据，不管哪个 agent 来跑，结果都一样。
+- 浏览器（调研时需要登录态）：见 `browser/README.md`。推荐 Ego Lite，也可以用 computer use 或你自带的浏览器。
+- 状态记录在 `trips/<slug>/state.json`。换一个会话或换一个 agent，先运行 `./cli/trip state trips/<slug>`，再接着做。
+
+## 不可违反
+- 不替用户输入密码，不点赞、评论、发帖，不下单；遇到登录或验证码就交给用户（R-D1、R-D2）。
+- 不编造数字和链接；拿不准的事实不写（R-D3）。
+- 大的改动先复述需求、给出示例，等用户确认后再实施（R-C1）。
+- 改完要跑 `trip validate` 和 `trip qa`，并如实汇报结果（R-C2）。
+- 公开部署前，必须征得用户明确同意（R-C4）。
+
+## 目录
+```
+skills/      9 个 skill：intake research hotel planner map art web qa deploy
+agents/      4 个角色：orchestrator researcher hotel-scout builder
+tripkit/     确定性代码（地图、路线、网页、打包、插画、校验、验收）
+cli/trip     统一命令入口
+browser/     浏览器方案、各平台的操作步骤、适配脚本
+adapters/    各 agent 的适配文件（子 agent 定义、安装说明）
+schemas/     数据格式定义
+examples/    厦门样例（这次的黄金标准）
+docs/        规则、计划、设计说明
+```

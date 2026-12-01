@@ -1,0 +1,9 @@
+{
+  "name": "trip-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser acceptance tests for trip-agent pages (trip qa).",
+  "type": "module",
+  "scripts": { "qa": "node tripkit/qa/run_qa.mjs" },
+  "devDependencies": { "playwright": "^1.48.0" }
+}

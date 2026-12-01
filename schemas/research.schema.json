@@ -1,0 +1,11 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "trip-agent research (see skills/trip-research/references/output_format.md)",
+ "type": "object", "required": ["queried", "places"],
+ "properties": {"queried": {"type": "string"}, "places": {"type": "array", "items": {"type": "object", "required": ["name", "type", "verdict", "reason"], "properties": {
+  "name": {"type": "string"}, "type": {"type": "string"}, "area": {"type": "string"}, "day_hint": {"type": "integer"},
+  "verdict": {"enum": ["keep", "drop"]}, "reason": {"type": "string"},
+  "xhs": {"type": "array", "items": {"type": "object", "properties": {"url": {"type": "string"}, "date": {"type": "string"}, "likes": {"type": "integer"}, "comments": {"type": "integer"}, "signal": {"enum": ["real", "marketing", "mixed"]}, "quote": {"type": "string", "maxLength": 15}}}},
+  "dianping": {"type": "object", "properties": {"url": {"type": "string"}, "score": {"type": "number"}, "reviews": {"type": "integer"}, "price": {"type": "number"}, "hours": {"type": "string"}, "tags": {"type": "array"}, "quotes": {"type": "array", "items": {"type": "string", "maxLength": 15}}}},
+  "address": {"type": "string"}, "lon": {"type": ["number", "null"]}, "lat": {"type": ["number", "null"]}}}}}
+}

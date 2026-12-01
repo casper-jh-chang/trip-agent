@@ -1,0 +1,19 @@
+{
+ "_note": "A few entries in the research.json format, taken from the Xiamen roadbook. The full evidence lives in roadbook.md and the v2 evaluation report.",
+ "queried": "2026-12-01",
+ "places": [
+  {"name": "無用酒屋", "type": "bar", "area": "沙坡尾 / 猫街", "day_hint": 1, "verdict": "keep",
+   "reason": "本地人在『求推荐小酒馆』帖下自发推荐；点评核实在营业",
+   "xhs": [{"url": "https://www.xiaohongshu.com/explore/6ac0f6770000000015003875", "date": "2026-10-03", "comments": 71, "likes": 149, "signal": "real", "quote": "本地人评论区推荐"}],
+   "dianping": {"url": "https://www.dianping.com/shop/G9MRHXZq0dbGePuG", "score": 4.6, "reviews": 91, "price": 54, "hours": "18:00 开门", "quotes": ["有吃有喝还有猫玩"]}},
+  {"name": "劳松扁食店", "type": "breakfast", "area": "八市 / 厦禾路", "day_hint": 3, "verdict": "keep",
+   "reason": "2026 必比登推介；点评评价说本地人多",
+   "dianping": {"url": "https://www.dianping.com/shop/lanYZChjZ9i0XsR6", "score": 4.3, "reviews": 1461, "price": 19, "hours": "07:00–13:00、15:30–19:30", "quotes": ["属于本地食堂了"]}},
+  {"name": "打渔船（沙坡尾）", "type": "seafood", "area": "沙坡尾", "verdict": "drop",
+   "reason": "3011 赞『本地人推荐』帖评论区有人说死虾；点点判为疑似投放",
+   "xhs": [{"url": "https://www.xiaohongshu.com/explore/6aaa0f5e000000001001e4fb", "date": "2026-09-16", "likes": 3011, "signal": "marketing", "quote": "虾都是死虾"}]},
+  {"name": "乌糖沙茶面", "type": "noodles", "area": "中山路", "verdict": "drop",
+   "reason": "多条评价说价格虚高（人均近百、纸碗 56 元），有宰客感",
+   "dianping": {"url": "https://www.dianping.com/shop/k4AZT3HPWOTeM7Tv", "score": 4.4, "quotes": ["纸碗 56 元"]}}
+ ]
+}

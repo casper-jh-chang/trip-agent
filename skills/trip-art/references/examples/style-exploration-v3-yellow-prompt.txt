@@ -1,0 +1,12 @@
+Edit the attached Yanwu Bridge observation platform illustration. Change ONLY its color palette to BRIGHT YELLOW. Preserve the exact existing bridge/platform silhouette, viewpoint, proportions, all railings, paving joints, benches, piers, line weights, architectural details and composition.
+
+Use a single yellow hue family, with a clearly bright sunny yellow main fill, not pastel cream or beige:
+- main structural and deck surfaces: luminous clean bright yellow #FFD83D;
+- selected lighter same-hue surface planes: #FFE878;
+- recessed structural planes: deeper golden yellow #DFB522;
+- all contours, fine railings, paving lines and architectural linework: dark yellow-ochre #8B6B12, enough contrast for small-size readability.
+The yellow needs to read as vivid lemon/sunshine yellow, not orange, rust, terracotta, tan, metallic gold or muted mustard. All colors remain tonal variations within the yellow family. No teal, brown-red, pink, grey or secondary accent hue. Lane markings may use a very pale yellow tint.
+
+Keep the existing refined contemporary architectural drafting style, measured geometry, moderately detailed clean linework. Flat graphic tonal planes; no metallic material, no new lighting effects, no cartoon treatment, no texture, no glow or shadows.
+
+Maintain actual transparent alpha outside the architecture and in all open gaps. Keep deck and structural surface fills opaque. No background color, sea surface, sky, ground, white border, sticker outline, halo, labels, text, numbers, people, cars or added objects. Return ONE isolated transparent architectural asset in the existing wide framing with safe margins.

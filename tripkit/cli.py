@@ -1,0 +1,105 @@
+"""`trip` command: one entry point for every deterministic step.
+
+  trip init <trip_dir> [--from examples/xiamen-2026/trip]
+  trip state <trip_dir> [--stage S --version N --pending "a|b" --note "..."]
+  trip geocode <trip_dir>                 fill missing pin coordinates (Nominatim)
+  trip map fetch <trip_dir> [--cache DIR] [--coast FILE]
+  trip map render <trip_dir> [--days 1,5]
+  trip map routes <trip_dir> [--days 1,5]
+  trip map all <trip_dir>                 fetch (if needed) + render + routes
+  trip art prompts|post|qc|gallery <trip_dir>
+  trip art ingest <trip_dir> <inbox_dir>
+  trip web <trip_dir>                     build site/index.html
+  trip bundle <trip_dir>                  single offline html in dist/
+  trip validate <trip_dir>                consistency checks
+  trip build <trip_dir>                   map all + art post + web + bundle + validate
+  trip qa <trip_dir|url> [--out FILE]     browser acceptance tests (needs node + playwright)
+  trip pack <trip_dir>                    zip site/ for deploy
+"""
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+
+from .trip import Trip
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def days_arg(s):
+    return [int(x) for x in s.split(",") if x] if s else None
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="trip", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("init"); p.add_argument("dir"); p.add_argument("--from", dest="src")
+    p = sub.add_parser("state"); p.add_argument("dir"); p.add_argument("--stage"); p.add_argument("--version"); p.add_argument("--pending"); p.add_argument("--note")
+    p = sub.add_parser("geocode"); p.add_argument("dir")
+    p = sub.add_parser("map"); p.add_argument("action", choices=["fetch", "render", "routes", "all"]); p.add_argument("dir")
+    p.add_argument("--days"); p.add_argument("--cache"); p.add_argument("--coast")
+    p = sub.add_parser("art"); p.add_argument("action", choices=["prompts", "ingest", "post", "qc", "gallery"]); p.add_argument("dir"); p.add_argument("inbox", nargs="?")
+    for c in ("web", "bundle", "validate", "pack", "build"):
+        p = sub.add_parser(c); p.add_argument("dir")
+    p = sub.add_parser("qa"); p.add_argument("target"); p.add_argument("--out"); p.add_argument("--sizes", default="1440x900,1280x800,762x842,375x812")
+    a = ap.parse_args(argv)
+
+    if a.cmd == "qa":
+        script = os.path.join(ROOT, "tripkit", "qa", "run_qa.mjs")
+        target = a.target
+        if os.path.isdir(target):
+            target = os.path.join(target, "site", "index.html")
+        out = a.out or (os.path.join(a.target, "qa", "report.md") if os.path.isdir(a.target) else "qa-report.md")
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        if not shutil.which("node"):
+            sys.exit("node is required for `trip qa` (or paste tripkit/qa/checks.js into your agent's browser, see skills/trip-qa/SKILL.md)")
+        sys.exit(subprocess.call(["node", script, target, out, a.sizes]))
+
+    t = Trip(a.dir)
+    if a.cmd == "init":
+        os.makedirs(a.dir, exist_ok=True)
+        src = a.src or os.path.join(ROOT, "skills", "trip-planner", "assets", "blank_trip")
+        for f in os.listdir(src):
+            s = os.path.join(src, f)
+            if os.path.isfile(s) and not os.path.exists(os.path.join(a.dir, f)):
+                shutil.copy(s, a.dir)
+        print("init", a.dir, os.listdir(a.dir))
+    elif a.cmd == "state":
+        from .misc import state_get, state_set
+        state_set(t, a.stage, a.version, a.pending, a.note) if (a.stage or a.version or a.pending is not None or a.note) else state_get(t)
+    elif a.cmd == "geocode":
+        from .misc import geocode_missing; geocode_missing(t)
+    elif a.cmd == "map":
+        from . import osm, render, routes
+        if a.action in ("fetch", "all") and (a.action == "fetch" or not os.path.exists(t.p("build", "osm.pkl"))):
+            osm.fetch(t, a.cache, a.coast)
+        if a.action in ("render", "all"):
+            render.render_all(t, days_arg(a.days))
+        if a.action in ("routes", "all"):
+            routes.build(t, days_arg(a.days))
+    elif a.cmd == "art":
+        from . import art
+        if a.action == "ingest":
+            if not a.inbox: sys.exit("usage: trip art ingest <trip_dir> <inbox_dir>")
+            art.ingest(t, a.inbox)
+        else:
+            getattr(art, a.action)(t)
+    elif a.cmd == "web":
+        from . import web; web.build(t)
+    elif a.cmd == "bundle":
+        from . import bundle; bundle.build(t)
+    elif a.cmd == "validate":
+        from . import validate; errs, _ = validate.check(t); sys.exit(1 if errs else 0)
+    elif a.cmd == "pack":
+        from .misc import pack; pack(t)
+    elif a.cmd == "build":
+        from . import osm, render, routes, art, web, bundle, validate
+        if not os.path.exists(t.p("build", "osm.pkl")): osm.fetch(t)
+        render.render_all(t); routes.build(t)
+        if os.path.isdir(t.p("art", "inbox")): art.post(t)
+        web.build(t); bundle.build(t); validate.check(t)
+
+
+if __name__ == "__main__":
+    main()

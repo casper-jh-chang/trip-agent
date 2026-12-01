@@ -1,0 +1,3 @@
+{"destination": [], "origin": "", "dates": {"start": "", "end": ""}, "tz": "", "party": {}, "transport": {}, "budget": {}, "style": [], "pace": "balanced",
+ "wake_time": "08:00", "earliest_out": "09:00", "nap": false, "night_end": "22:00", "food": {}, "bar": {}, "lodging": {"fixed_hotels": [], "loyalty": []},
+ "limits": {}, "must": [], "exclude": [], "fixed_blocks": [], "deliverables": {"md": true, "web": true, "offline": true, "public": false}, "art": {}, "assumptions": []}
