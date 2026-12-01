@@ -15,6 +15,7 @@
   trip build <trip_dir>                   map all + art post + web + bundle + validate
   trip qa <trip_dir|url> [--out FILE]     browser acceptance tests (needs node + playwright)
   trip pack <trip_dir>                    zip site/ for deploy
+  trip compare <trip_dir> [--golden DIR]  score each stage against the Xiamen example
 """
 import argparse
 import os
@@ -42,6 +43,7 @@ def main(argv=None):
     p = sub.add_parser("art"); p.add_argument("action", choices=["prompts", "ingest", "post", "qc", "gallery"]); p.add_argument("dir"); p.add_argument("inbox", nargs="?")
     for c in ("web", "bundle", "validate", "pack", "build"):
         p = sub.add_parser(c); p.add_argument("dir")
+    p = sub.add_parser("compare"); p.add_argument("dir"); p.add_argument("--golden", default=os.path.join(ROOT, "examples", "xiamen-2026", "trip"))
     p = sub.add_parser("qa"); p.add_argument("target"); p.add_argument("--out"); p.add_argument("--sizes", default="1440x900,1280x800,762x842,375x812")
     a = ap.parse_args(argv)
 
@@ -91,6 +93,8 @@ def main(argv=None):
         from . import bundle; bundle.build(t)
     elif a.cmd == "validate":
         from . import validate; errs, _ = validate.check(t); sys.exit(1 if errs else 0)
+    elif a.cmd == "compare":
+        from .compare import compare; compare(t, Trip(a.golden))
     elif a.cmd == "pack":
         from .misc import pack; pack(t)
     elif a.cmd == "build":

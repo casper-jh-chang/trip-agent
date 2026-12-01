@@ -44,7 +44,7 @@ npm i -D playwright && npx playwright install chromium   # 可选：网页验收
 | `tripkit/` + `cli/trip` | 地图渲染（maptoposter 风格）、真实路线、网页模板、单文件打包、插画处理、校验、验收 |
 | `browser/` | 浏览器方案、各平台操作步骤、Ego Lite 脚本 |
 | `adapters/` | Claude Code / Codex / Cursor / Gemini 的接入说明 |
-| `docs/` | `RULES.md`（硬性规则）、`PLAN.md`（全过程复盘）、`SKILLS_AGENTS_PLAN.md`（设计方案） |
+| `docs/` | `RULES.md`（硬性规则）、`PLAN.md`（全过程复盘）、`SKILLS_AGENTS_PLAN.md`（设计方案）、`TESTING.md`（跨 agent 复现测试，`trip compare`） |
 
 ## 负责任地使用
 - 只驱动你自己登录的浏览器账号。不提供任何绕过登录、验证码或风控的能力；遇到这些情况都会交给你处理。
