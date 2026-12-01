@@ -1,3 +1,8 @@
+---
+name: trip-builder
+description: Build map layers, landmark art, the web page and single-file bundle, then run validate + QA for a trip folder. Rebuilds only the affected days.
+---
+
 # 角色：trip-builder（构建）
 
 ## 职责

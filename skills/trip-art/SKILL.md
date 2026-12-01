@@ -21,7 +21,7 @@ description: Use to create the isometric miniature model images of landmarks sho
 | 方式 | 怎么做 | 前提 |
 |---|---|---|
 | `api` | 调用图像生成 API（例如 OpenAI 的 gpt-image-1，支持透明背景，可以附参考图），每张图 = 统一 prompt + 风格母版图 | 用户自己的 API key，只存在本地环境变量或不进 git 的 `.env` 里 |
-| `browser` | 用浏览器操作用户已登录的 ChatGPT 网页：开新对话 → 上传母版图 → 粘贴 prompt → 下载生成的图（`browser/procedures/chatgpt_image.md`） | 已登录的 ChatGPT 账号；遇到登录或验证就交给用户 |
+| `browser` | 用浏览器操作用户已登录的 ChatGPT 网页：开新对话 → 上传母版图 → 粘贴 prompt → 下载生成的图（`skills/trip-browser/references/chatgpt_image.md`） | 已登录的 ChatGPT 账号；遇到登录或验证就交给用户 |
 | `manual` | 把 `art/prompts/` 交给用户，用户在任何图像工具里生成后放进一个文件夹，再运行 `trip art ingest` 按文件名自动对应（厦门这次就是这种方式） | 用户手动操作 |
 | `svg` | 用 `scripts/svg_fallback/iso.py`、`scenes.py` 程序化画等轴测 SVG（需要按新景点补写场景函数） | 无，作为兜底 |
 

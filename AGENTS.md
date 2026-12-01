@@ -18,9 +18,9 @@
 
 ## 运行环境
 - 安装依赖：`pip install -r requirements.txt`（Python 3.10+）。如果要跑网页验收，再执行 `npm i -D playwright && npx playwright install chromium`。
-- 所有确定性的步骤都通过 `./cli/trip <命令>` 完成，用 `./cli/trip --help` 查看全部命令。同一份数据，不管哪个 agent 来跑，结果都一样。
-- 浏览器（调研时需要登录态）：见 `browser/README.md`。推荐 Ego Lite，也可以用 computer use 或你自带的浏览器。
-- 状态记录在 `trips/<slug>/state.json`。换一个会话或换一个 agent，先运行 `./cli/trip state trips/<slug>`，再接着做。
+- 所有确定性的步骤都通过 `./bin/trip <命令>` 完成，用 `./bin/trip --help` 查看全部命令。同一份数据，不管哪个 agent 来跑，结果都一样。
+- 浏览器（调研时需要登录态）：见 `skills/trip-browser/SKILL.md`。推荐 Ego Lite，也可以用 computer use 或你自带的浏览器。
+- 状态记录在 `trips/<slug>/state.json`。换一个会话或换一个 agent，先运行 `./bin/trip state trips/<slug>`，再接着做。
 
 ## 不可违反
 - 不替用户输入密码，不点赞、评论、发帖，不下单；遇到登录或验证码就交给用户（R-D1、R-D2）。
@@ -31,13 +31,12 @@
 
 ## 目录
 ```
-skills/      9 个 skill：intake research hotel planner map art web qa deploy
-agents/      4 个角色：orchestrator researcher hotel-scout builder
-tripkit/     确定性代码（地图、路线、网页、打包、插画、校验、验收）
-cli/trip     统一命令入口
-browser/     浏览器方案、各平台的操作步骤、适配脚本
-adapters/    各 agent 的适配文件（子 agent 定义、安装说明）
+skills/      10 个 skill：intake research hotel planner map art web qa deploy browser
+agents/      4 个角色（带 frontmatter，可直接作为子 agent）：orchestrator researcher hotel-scout builder
+tripkit/     确定性代码（地图、路线、网页模板、主题、打包、插画、校验、验收、对比）
+bin/         trip 命令、install-skills
 schemas/     数据格式定义
-examples/    厦门样例（这次的黄金标准）
-docs/        规则、计划、设计说明
+examples/    厦门样例（黄金标准）
+docs/        guide/ 使用教程 · harness/ 各 agent 接入 · RULES.md 硬性规则 · design/ 设计与测试
+trips/       你的行程（已被 gitignore）
 ```

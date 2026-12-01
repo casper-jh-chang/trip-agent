@@ -11,8 +11,8 @@
 ```bash
 cp -r examples/xiamen-2026/trip trips/xiamen-2026
 mkdir -p trips/xiamen-2026/site/art && cp examples/xiamen-2026/site/art/*.webp trips/xiamen-2026/site/art/
-./cli/trip map all trips/xiamen-2026      # 第一次要从 OSM 下载数据，需要几分钟
-./cli/trip web trips/xiamen-2026 && ./cli/trip bundle trips/xiamen-2026
-./cli/trip validate trips/xiamen-2026 && ./cli/trip qa trips/xiamen-2026
+./bin/trip map all trips/xiamen-2026      # 第一次要从 OSM 下载数据，需要几分钟
+./bin/trip web trips/xiamen-2026 && ./bin/trip bundle trips/xiamen-2026
+./bin/trip validate trips/xiamen-2026 && ./bin/trip qa trips/xiamen-2026
 ```
 构建结果应该和 `site/` 一致：图钉坐标、取景范围、路线完全相同，地图图片只有编码上的细微差别（平均每像素不到 0.6/255）。

@@ -1,6 +1,6 @@
 ---
 name: trip-research
-description: Use to collect and verify information about attractions, restaurants, cafes and bars for a trip in mainland China — real recommendations on Xiaohongshu (incl. 点点 AI search), business status/score/price on Dianping, facts from official sites. Needs a browser with the traveller's own logins (Ego Lite recommended; see browser/README.md). Produces research.json. Not for hotels (use trip-hotel).
+description: Use to collect and verify information about attractions, restaurants, cafes and bars for a trip in mainland China — real recommendations on Xiaohongshu (incl. 点点 AI search), business status/score/price on Dianping, facts from official sites. Needs a browser with the traveller's own logins (Ego Lite recommended; see skills/trip-browser/SKILL.md). Produces research.json. Not for hotels (use trip-hotel).
 ---
 
 # trip-research · 社媒调研与核实
@@ -17,9 +17,9 @@ description: Use to collect and verify information about attractions, restaurant
   - `sources/`：截图或文字摘录，用于追溯。
 
 ## 先选浏览器
-看 `browser/README.md`，三种方案任选：Ego Lite（推荐）、computer use、内置浏览器或 Playwright。
+看 `skills/trip-browser/SKILL.md`，三种方案任选：Ego Lite（推荐）、computer use、内置浏览器或 Playwright。
 
-所有操作步骤都写在 `browser/procedures/`，与用哪个浏览器工具无关。用 Ego Lite 时，可以用 `browser/adapters/ego-lite/` 里的加速脚本。
+所有操作步骤都写在 `skills/trip-browser/references/`，与用哪个浏览器工具无关。用 Ego Lite 时，可以用 `skills/trip-browser/scripts/ego-lite/` 里的加速脚本。
 
 ## 流程
 1. **按信息类型分配平台**（R-D7）：
@@ -46,7 +46,7 @@ description: Use to collect and verify information about attractions, restaurant
 
 ## 规则
 - R-D1 到 R-D10 全部适用：只用用户自己的账号，不替用户输入密码，不点赞、评论、关注；遇到验证就交给用户；每个数据都带来源和查询日期；限速。
-- 遇到登录墙、扫码或验证码，立刻停下，交给用户。用户回复"继续"后，**在同一个浏览器会话里恢复**，不要另开新会话绕过（见 `browser/procedures/login_handoff.md`）。
+- 遇到登录墙、扫码或验证码，立刻停下，交给用户。用户回复"继续"后，**在同一个浏览器会话里恢复**，不要另开新会话绕过（见 `skills/trip-browser/references/login_handoff.md`）。
 
 ## 常见坑（来自厦门项目）
 - 点点的提问曾误发进用户自己的主对话，所以每次都要先开新对话。
@@ -65,4 +65,4 @@ description: Use to collect and verify information about attractions, restaurant
 ## 参考
 - `references/marketing_signals.md`：营销识别的细则和例子。
 - `references/output_format.md`：research.json 的字段说明，以及路书里店铺信息的写法（"评分 · 评价数 · 人均"）。
-- `browser/procedures/*.md`：各平台的操作步骤。
+- `skills/trip-browser/references/*.md`：各平台的操作步骤。

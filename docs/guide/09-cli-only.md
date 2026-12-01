@@ -1,0 +1,37 @@
+# 09 · 只用命令行构建 · 命令速查
+
+## 自己动手：只用命令行构建
+
+不用 agent，也可以用样例数据直接构建一遍：
+
+```bash
+cp -r examples/xiamen-2026/trip trips/xiamen-2026
+mkdir -p trips/xiamen-2026/site/art && cp examples/xiamen-2026/site/art/*.webp trips/xiamen-2026/site/art/
+./bin/trip map all trips/xiamen-2026
+./bin/trip web trips/xiamen-2026 && ./bin/trip bundle trips/xiamen-2026
+open trips/xiamen-2026/dist/xiamen-2026.html
+```
+
+要做自己的行程，就按 `skills/trip-planner/references/itinerary_format.md` 写 `itinerary.json`：
+- 图钉只写名字时，可以用 `trip geocode` 补坐标；
+- 换地图风格，只要改 `map.theme`，可选的主题在 `tripkit/themes/`。整站配色会跟着变。
+
+## 命令速查
+
+| 命令 | 作用 |
+|---|---|
+| `trip init <dir>` | 新建行程目录 |
+| `trip state <dir> [--stage S --note "..."]` | 查看或更新进度 |
+| `trip geocode <dir>` | 给没有坐标的图钉补坐标（Nominatim） |
+| `trip map fetch / render / routes / all <dir> [--days 1,5]` | 抓取数据 / 渲染地图 / 计算路线 / 全部 |
+| `trip art prompts / ingest / post / qc / gallery <dir>` | 插画：导出 prompt / 导入 / 后处理 / 质检 / 审核图库 |
+| `trip web <dir>` | 生成网页 |
+| `trip bundle <dir>` | 生成离线单文件版 |
+| `trip validate <dir>` | 数据一致性检查 |
+| `trip qa <dir 或 url>` | 网页验收 |
+| `trip compare <dir>` | 按阶段和厦门样例对比 |
+| `trip pack <dir>` | 打包部署用的 zip |
+| `trip build <dir>` | map + art post + web + bundle + validate 一次跑完 |
+
+---
+← [修改行程与断点续跑](./08-revise-and-resume.md) · [目录](./README.md) · [常见问题 · 负责任地使用](./10-faq.md) →

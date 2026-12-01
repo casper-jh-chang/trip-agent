@@ -1,6 +1,6 @@
 ---
 name: trip-hotel
-description: Use to choose where to stay — whether the traveller already named hotels, is loyal to a brand (Atour, Ji, Hilton, Hyatt, Marriott, IHG...), or has no candidates at all. Uses Ctrip as the main source and Xiaohongshu guest reports, needs a logged-in browser (see browser/README.md). Produces hotels.json and writes the decision back to the itinerary.
+description: Use to choose where to stay — whether the traveller already named hotels, is loyal to a brand (Atour, Ji, Hilton, Hyatt, Marriott, IHG...), or has no candidates at all. Uses Ctrip as the main source and Xiaohongshu guest reports, needs a logged-in browser (see skills/trip-browser/SKILL.md). Produces hotels.json and writes the decision back to the itinerary.
 ---
 
 # trip-hotel · 选酒店
@@ -21,7 +21,7 @@ description: Use to choose where to stay — whether the traveller already named
    - **有指定酒店**（`lodging.fixed_hotels`）：直接跳到第 4 步，只核实这几家，并说明各自的利弊。
    - **有会员品牌**（`lodging.loyalty`）：先列出该品牌在目的地的门店，按片区和价位筛；再加 1–2 家非品牌对照，让用户看到取舍。
    - **都没有**：从第 2 步开始走完整漏斗。
-2. **摸清酒店格局**（携程为主，见 `browser/procedures/ctrip_hotel.md`）：
+2. **摸清酒店格局**（携程为主，见 `skills/trip-browser/references/ctrip_hotel.md`）：
    - 按"类型 × 片区 × 价位"汇总：国际高端、精品设计、中端连锁、民宿，分别集中在哪些片区，各自的价位区间（标注查询日期）。
    - 用小红书补充每个片区的住宿口碑：吵不吵、好不好打车、周边吃饭方不方便。
    - 对照每天的片区，判断是全程住一家，还是分段换一次（用户在 `switch_ok` 里同意才换）。
@@ -56,5 +56,5 @@ description: Use to choose where to stay — whether the traveller already named
 - [ ] 决定已经回写到行程里，换酒店那天的行李安排也已写明
 
 ## 参考
-- `browser/procedures/ctrip_hotel.md`：在携程上查酒店的步骤。
+- `skills/trip-browser/references/ctrip_hotel.md`：在携程上查酒店的步骤。
 - `references/loyalty_programs.md`：常见酒店集团的会员权益要点。

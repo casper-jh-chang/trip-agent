@@ -18,7 +18,7 @@ description: Use when the traveller wants the roadbook page online or shareable.
 4. **打包**：`trip pack trips/<slug>`，生成 `dist/<slug>-site.zip`，里面只放网页需要的文件。
 5. **部署**，两种方式任选：
    - **Netlify CLI**：用户自己运行 `netlify login`；之后 agent 执行 `netlify deploy --dir trips/<slug>/site --prod`，第一次会提示创建站点并设置名字。
-   - **Netlify Drop**：用第 4 节的浏览器方案打开 `https://app.netlify.com/drop`，登录交给用户（R-D2）；上传 zip；在 Name and address 里把名字改成选定的；再在 Share 里设为 Public。Drop 上传后默认是私有，名字也是随机的。
+   - **Netlify Drop**：用 trip-browser 里的浏览器方案打开 `https://app.netlify.com/drop`，登录交给用户（R-D2）；上传 zip；在 Name and address 里把名字改成选定的；再在 Share 里设为 Public。Drop 上传后默认是私有，名字也是随机的。
 6. **冒烟测试**：不登录，直接用 curl 请求线上地址，检查首页、`map/overview.webp`、某一天的 `vec.json` 和一张 `art/*.webp` 都返回 200。然后对线上地址跑一遍 `trip qa <url>`。
 7. **告诉用户**：
    - 线上网址；

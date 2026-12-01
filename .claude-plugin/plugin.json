@@ -1,0 +1,9 @@
+{
+  "name": "trip-agent",
+  "version": "0.1.0",
+  "description": "Plan a China trip like a local: real Xiaohongshu/Dianping research, hotel picking, a roadbook and an interactive map page.",
+  "homepage": "https://github.com/casper-jh-chang/trip-agent",
+  "repository": "https://github.com/casper-jh-chang/trip-agent",
+  "license": "MIT",
+  "keywords": ["travel", "itinerary", "xiaohongshu", "dianping"]
+}
