@@ -16,7 +16,7 @@
     "via": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4}},
     "ferry": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}, "minItems": 3, "maxItems": 3}}}},
   "days": {"type": "array", "items": {"$ref": "#/$defs/day"}},
-  "summary": {"type": "object", "properties": {"budget_title": {"type": "string"}, "budget": {"type": "array", "items": {"type": "array", "items": {"type": "string"}, "minItems": 3, "maxItems": 3}}, "total": {"type": "string"}, "checklist": {"type": "array", "items": {"type": "string"}}}},
+  "summary": {"type": "object", "properties": {"budget_title": {"type": "string"}, "budget": {"type": "array", "description": "R-D17: prefer {item, note, amount, approx, source}; [item, note, text] still renders", "items": {"oneOf": [{"type": "array", "items": {"type": "string"}, "minItems": 3, "maxItems": 3}, {"type": "object", "required": ["item", "amount"], "properties": {"item": {"type": "string"}, "note": {"type": "string"}, "amount": {"type": "number"}, "approx": {"enum": ["from", "about", "exact"]}, "source": {"type": "string"}}}]}}, "total": {"type": "string"}, "checklist": {"type": "array", "items": {"type": "string"}}}},
   "notes": {"type": "object", "properties": {"day_foot": {"type": "string"}, "art_credit": {"type": "string"}}},
   "art": {"type": "object", "properties": {"backend": {"enum": ["api", "browser", "manual", "svg"]}, "style_reference": {"type": "string"}}}
  },

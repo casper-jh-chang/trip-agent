@@ -8,6 +8,7 @@ import json
 import os
 import re
 
+from .budget import issues as budget_issues
 from .candidates import Ctx, candidate_warnings
 from .misc import km_between
 from .trip import Trip
@@ -101,6 +102,7 @@ def check(trip: Trip):
     prefs = trip.load("preferences.json", default={})
     errs, warns = consistency_issues(trip, itin, prefs)
     warns += candidate_warnings(Ctx.load(trip, itin, prefs))
+    warns += [f"[R-D17] {m}" for m in budget_issues(itin.get("summary"))]
     for e in errs: print("ERROR", e)
     for w in warns: print("WARN ", w)
     print(f"validate: {len(errs)} errors, {len(warns)} warnings")

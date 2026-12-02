@@ -19,7 +19,7 @@
 | map.labels | 地图上的地名 [[名称, lon, lat]]，不加描边 | |
 | routes.via | 需要途经某点的路线 [[day, a, b, 途经的图钉编号]] | `[[5,3,4,1]]` 表示回酒店取行李 |
 | routes.ferry | 渡轮段 [[day, a, b]]，画成点线 | |
-| summary | 总结页：budget_title、budget [[项目, 备注, 金额]]、total、checklist[] | |
+| summary | 总结页：budget_title、budget、checklist[]。budget 每项写成 `{item, note, amount, approx, source}`，amount 是数字，approx 取 from（起）/ about（约）/ exact；合计自动算，不用写 total（R-D17）。旧写法 [项目, 备注, 金额文字] 仍能显示，但 validate 会提示改 | `{"item": "鼓浪屿船票", "note": "往返", "amount": 35, "approx": "exact"}` |
 | notes.day_foot | 每天卡片底部的数据来源说明 | 营业时间和人均来自大众点评（2026-12-01 查询）；车程为估算。 |
 | notes.art_credit | 插画来源说明 | 由 ChatGPT 图像生成 |
 

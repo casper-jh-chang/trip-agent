@@ -76,6 +76,14 @@ def base_mask(overrun):
     return f"#base{{-webkit-mask-image:{g};mask-image:{g}{comp}}}"
 
 
+def page_summary(s):
+    """Summary page data: structured budget items become the same three text columns as before (R-D17)."""
+    from .budget import display_rows, total
+    budget = s.get("budget") or []
+    return {"budget_title": s.get("budget_title", "预算"), "budget": display_rows(budget),
+            "total": total(budget) or s.get("total", ""), "checklist": s.get("checklist") or []}
+
+
 def build(trip: Trip):
     itin = trip.itinerary
     proj = Proj.from_json(os.path.join(trip.build, "proj.json"))
@@ -98,7 +106,7 @@ def build(trip: Trip):
         "labels": [{"t": l[0], "p": W(l[1], l[2])} for l in m.get("labels", [])],
         "island": [a[0], a[1], round(b[0] - a[0], 1), round(b[1] - a[1], 1)],
         "credits": [{"t": h["t"]} for d in itin["days"] for h in d.get("hl", [])],
-        "cover_sub": itin.get("cover_sub", ""), "summary": itin.get("summary", {"budget_title": "预算", "budget": [], "total": "", "checklist": []}),
+        "cover_sub": itin.get("cover_sub", ""), "summary": page_summary(itin.get("summary") or {}),
         "notes": {"day_foot": itin.get("notes", {}).get("day_foot", "车程为估算。"), "art_credit": itin.get("notes", {}).get("art_credit", "")},
         "overrun": m.get("overrun", {}),
     }
