@@ -29,6 +29,31 @@ jobs:
           cp -r tests/fixtures/jinan-2026 "$RUNNER_TEMP/jinan"
           ./bin/trip compare "$RUNNER_TEMP/jinan"
 
+  web-qa:
+    # Browser acceptance on the Xiamen example page at four screen sizes (R-C5: served over http by trip qa).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install
+        run: |
+          pip install -e .
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: trip qa on the Xiamen example
+        run: ./bin/trip qa examples/xiamen-2026 --out "$RUNNER_TEMP/qa-report.md"
+      - name: Show the report
+        if: always()
+        run: cat "$RUNNER_TEMP/qa-report.md" || true
+
   docker:
     # Builds the image and runs it; nothing is pushed or published.
     runs-on: ubuntu-latest

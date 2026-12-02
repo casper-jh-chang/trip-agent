@@ -13,11 +13,14 @@ const url = /^https?:/.test(target) ? target : pathToFileURL(path.resolve(target
 if (url.startsWith("file:")) console.error("warning: file:// cannot load the vector layers (routes, hover); results are not valid for acceptance. Pass a trip folder to `trip qa` or an http:// URL.");
 const checks = readFileSync(new URL("./checks.js", import.meta.url), "utf8");
 const browser = await chromium.launch();
-const lines = [`# QA report`, ``, `Target: ${target}`, `Run: ${new Date().toISOString().slice(0, 16).replace("T", " ")}`, ``];
+const lines = [`# QA report`, ``, `Target: ${target}`, `Run: ${new Date().toISOString().slice(0, 16).replace("T", " ")}`,
+  `Web fonts: Google Fonts blocked, system fonts used (as in mainland China; also keeps results independent of the network)`, ``];
 let allOk = true;
 for (const s of sizesArg.split(",")) {
   const [w, h] = s.split("x").map(Number);
   const page = await browser.newPage({ viewport: { width: w, height: h }, isMobile: w < 768, hasTouch: w < 768 });
+  // Google Fonts is usually unreachable in mainland China, and a flaky font request is not a page bug
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: "text/css", body: "" }));
   const errors = [];
   page.on("pageerror", e => errors.push(String(e)));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
