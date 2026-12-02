@@ -321,10 +321,17 @@ const fit = (r, f, pad) => { const s = Math.min(f.w / r[2], f.h / r[3]) * pad, w
 const overview = () => fit(DATA.island, {x:0, y:0, w:vw(), h:vh()}, 0.96);
 const camFor = i => { const p = PAGES[i]; return p.k === 'day' ? fit(p.d.frame, free('day'), 0.9) : fit(DATA.island, free(p.k === 'cover' || (!mobile() && vw() < 1100) ? 'cover' : 'day'), 0.98); };
 const coverMax = () => Math.min(W, H * vw() / vh());
-const cover = c => { const w = Math.min(c.w, coverMax()), hv = w * vh() / vw();
+// R-V14. A page turn keeps the looser of both pages' limits for the whole flight, so the clamp never changes mid-flight.
+let flightKinds = null;
+const occluded = (kinds = flightKinds || [PAGES[cur].k]) => {
+  if (!mobile() || !kinds.includes('day')) return {top: 0, bottom: 0};
+  const f = free('day'); return {top: f.y, bottom: vh() - f.y - f.h};
+};
+const cover = (c, kinds) => { const w = Math.min(c.w, coverMax()), hv = w * vh() / vw(), pxPerWorld = vw() / w, occ = occluded(kinds);
   // sides listed in DATA.overrun (open sea) may show up to half a screen past the map edge
   const o = DATA.overrun || {}, ox = w / 2, oy = hv / 2;
-  return {x: Math.min(W - w / 2 + (o.right ? ox : 0), Math.max(w / 2 - (o.left ? ox : 0), c.x)), y: Math.min(H - hv / 2 + (o.bottom ? oy : 0), Math.max(hv / 2 - (o.top ? oy : 0), c.y)), w}; };
+  const top = Math.max(o.top ? oy : 0, occ.top / pxPerWorld), bottom = Math.max(o.bottom ? oy : 0, occ.bottom / pxPerWorld);
+  return {x: Math.min(W - w / 2 + (o.right ? ox : 0), Math.max(w / 2 - (o.left ? ox : 0), c.x)), y: Math.min(H - hv / 2 + bottom, Math.max(hv / 2 - top, c.y)), w}; };
 const apply = c => {
   if (!vw() || !vh() || !isFinite(c.w + c.x + c.y)) return;  // no viewport yet (or bad camera): wait for the resize observer
   c = cover(c);
@@ -417,7 +424,9 @@ const go = async i => {
     cur = i; fill(i); setCrop(i); apply(camFor(i)); f.classList.remove('on'); showUI(i); await wait(260);
   } else {
     crops.forEach(c => c.classList.remove('show'));
-    await fly(cam, camFor(i), () => { cur = i; fill(i); apply(cam); setCrop(i); });
+    flightKinds = [PAGES[cur].k, PAGES[i].k];
+    await fly(cam, cover(camFor(i), [PAGES[i].k]), () => { cur = i; fill(i); apply(cam); setCrop(i); });
+    flightKinds = null;
     showUI(i); await wait(320);
   }
   busy = false;
@@ -515,12 +524,13 @@ const hot = (n, on) => {
 };
 var pop = document.getElementById('pop'), popPin = null;
 var popPts = null, popSide = -1;
+const NARROW_DESKTOP_MAX = 900, LIT_WEIGHT = 10;
 // sample the day's routes in world px once per popup: the leg arriving at this pin weighs most
 const samplePts = n => {
   const out = [];
   vroute.querySelectorAll('.rt').forEach((el, i) => {
     const g = vroute.querySelectorAll('.rtg')[i], lit = g && +g.dataset.b === n, L = el.getTotalLength(), k = lit ? 90 : 30;
-    for (let j = 0; j <= k; j++) { const q = el.getPointAtLength(L * j / k); out.push([q.x, q.y, lit ? 10 : .3]); }
+    for (let j = 0; j <= k; j++) { const q = el.getPointAtLength(L * j / k); out.push([q.x, q.y, lit ? LIT_WEIGHT : .3]); }
   });
   return out;
 };
@@ -530,21 +540,28 @@ var placePop = () => {
   const pw = pop.offsetWidth, ph = pop.offsetHeight, m = 12, g = 20;
   const cr = card.getBoundingClientRect(), right = mobile() ? vw() - m : cr.left - m, bottom = mobile() ? cr.top - m : vh() - m, top = mobile() ? 64 : m;
   const s = vw() / cam.w, x0 = cam.x - cam.w / 2, y0 = cam.y - (vh() / s) / 2;
-  const pts = (popPts || []).map(([x, y, w]) => [(x - x0) * s, (y - y0) * s, w]);
+  if (!popPts || !popPts.length) popPts = samplePts(+popPin.dataset.n);
+  const pts = popPts.map(([x, y, w]) => [(x - x0) * s, (y - y0) * s, w]);
   const lab = popPin.querySelector('span').getBoundingClientRect();
   const C = [];
   for (const x of [cx + g, cx - g - pw, cx - pw / 2, cx + g + 90, cx - g - pw - 90, cx + g + 180, cx - g - pw - 180])
     for (const y of [cy - ph / 2, cy - ph - 8, cy + 8, cy - g - ph, cy + g, cy - g - ph - 90, cy + g + 90]) C.push([x, y]);
   if (mobile()) C.push([(vw() - pw) / 2, cr.top + 10, 1]);  // phone fallback: float over the top of the day card
-  let best = null;
+  const DOCK_PHONE_CARD = 1, DOCK_DESKTOP_CARD = 2;
+  const narrowDesktop = !mobile() && vw() < NARROW_DESKTOP_MAX;
+  if (narrowDesktop) for (const y of [cy - ph / 2, top, (top + bottom - ph) / 2, bottom - ph]) C.push([vw() - m - pw, y, DOCK_DESKTOP_CARD]);
+  let best = null, bestStrip = null;
   C.forEach(([x, y, dock], i) => {
-    const X = Math.max(m, Math.min(right - pw, x)), Y = dock ? y : Math.max(top, Math.min(bottom - ph, y)), pad = 10;
-    let sc = (dock ? 12 : Math.hypot(X + pw / 2 - cx, Y + ph / 2 - cy) * .03) - (i === popSide ? 3 : 0);
-    for (const [px, py, w] of pts) if (px > X - pad && px < X + pw + pad && py > Y - pad && py < Y + ph + pad) sc += w;
+    const X = dock === DOCK_DESKTOP_CARD ? x : Math.max(m, Math.min(right - pw, x)), Y = dock === DOCK_PHONE_CARD ? y : Math.max(top, Math.min(bottom - ph, y)), pad = 10;
+    let sc = (dock === DOCK_PHONE_CARD ? 12 : dock ? 0 : Math.hypot(X + pw / 2 - cx, Y + ph / 2 - cy) * .03) - (i === popSide ? 3 : 0), litHits = 0;
+    for (const [px, py, w] of pts) if (px > X - pad && px < X + pw + pad && py > Y - pad && py < Y + ph + pad) { sc += w; if (w >= LIT_WEIGHT && px > X && px < X + pw && py > Y && py < Y + ph) litHits++; }
     if (cx > X - 16 && cx < X + pw + 16 && cy > Y - 16 && cy < Y + ph + 16) sc += 500;
     if (lab.width && lab.right > X && lab.left < X + pw && lab.bottom > Y && lab.top < Y + ph) sc += 25;
-    if (!best || sc < best.sc) best = {sc, X, Y, i};
+    if (dock === DOCK_DESKTOP_CARD) { if (!best || sc < best.sc) best = {sc, X, Y, i}; return; }
+    if (!bestStrip || sc < bestStrip.sc) bestStrip = {sc, X, Y, i, litHits};
   });
+  // R-V15: the day card is used only when every spot in the map strip would cover the lit route
+  if (bestStrip && (bestStrip.litHits === 0 || !best)) best = bestStrip;
   popSide = best.i;
   pop.style.transform = ''; pop.style.left = best.X + 'px'; pop.style.top = best.Y + 'px';
 };
