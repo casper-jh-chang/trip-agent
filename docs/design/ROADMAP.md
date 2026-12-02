@@ -22,14 +22,14 @@
 - [x] `bin/trip` 自动使用同目录 `.venv`（#33）
 
 ### M2 · P0 数据层：schema + 规则 + 校验
-- [ ] schema（CHANGES 第 3 节，另加两个可选字段）
+- [x] schema（CHANGES 第 3 节，另加两个可选字段）
   - preferences：`visit{first_time, seen[], repeat_ok}`、`photo_need`、`exclude_kind[]`
   - research：`local_specialty`、`chain`、`tier`、`hype`、`crowd`，另加 `slot{day, meal}`、`score_breakdown`
   - hotels.shortlist：`district`、`scheme`、`commute_to`、`price_date`
   - itinerary pin：可选 `kind`（缺省按 `hl[]` 认地标）
-- [ ] `docs/RULES.md`：R-P6、R-P7、R-P8、R-D11、R-D12、R-D13（本地特色信号制）、R-D14（网红加减分表）、R-H4
-- [ ] `trip validate` 新增警告（T10–T14 + 需求 A/B/D/E/F，对应 #1–#8、#13–#17）
-- [ ] TripStar 的教训也落在这里：价格、预算改成数字并校验加总；门票等事实无来源时警告
+- [x] `docs/RULES.md`：R-P6、R-P7、R-P8、R-D11、R-D12、R-D13（本地特色信号制）、R-D14（网红加减分表）、R-H4
+- [x] `trip validate` 新增警告（T10–T14 + 需求 A/B/D/E/F，对应 #1–#8、#13–#17）
+- [ ] TripStar 的教训：价格、预算改成数字并校验加总；门票等事实无来源时警告（M2 未做，和 M6 结构化预算一起做）
 
 ### M3 · P0 技能文档
 - [ ] intake：首次到访、去过哪些、是否重复、出片需求（#1、#2）

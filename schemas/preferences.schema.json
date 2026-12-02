@@ -12,6 +12,9 @@
   "food": {"type": "object"}, "bar": {"type": "object"},
   "lodging": {"type": "object", "properties": {"fixed_hotels": {"type": "array"}, "loyalty": {"type": "array", "items": {"type": "object", "properties": {"brand": {"type": "string"}, "tier": {"type": "string"}}}}, "kind": {"type": "array"}, "must_have": {"type": "array"}, "switch_ok": {"type": "boolean"}}},
   "limits": {"type": "object"}, "must": {"type": "array", "items": {"type": "string"}}, "exclude": {"type": "array", "items": {"type": "string"}},
+  "exclude_kind": {"type": "array", "description": "R-P6: granularity of each exclude[] entry", "items": {"type": "object", "required": ["name", "kind"], "properties": {"name": {"type": "string"}, "kind": {"enum": ["place", "district"]}}}},
+  "visit": {"type": "object", "description": "R-P7", "properties": {"first_time": {"type": "boolean"}, "seen": {"type": "array", "items": {"type": "string"}}, "repeat_ok": {"type": "boolean"}}},
+  "photo_need": {"enum": ["none", "some", "high"], "description": "R-P7 / R-D14"},
   "fixed_blocks": {"type": "array", "items": {"type": "object", "properties": {"date": {"type": "string"}, "from": {"type": "string"}, "to": {"type": "string"}, "what": {"type": "string"}}}},
   "deliverables": {"type": "object"}, "art": {"type": "object", "properties": {"backend": {"enum": ["api", "browser", "manual", "svg"]}}}, "assumptions": {"type": "array", "items": {"type": "string"}}
  }

@@ -8,7 +8,8 @@
   "shortlist": {"type": "array", "items": {"type": "object", "required": ["name"], "properties": {
    "name": {"type": "string"}, "brand": {"type": "string"}, "area": {"type": "string"},
    "ctrip": {"type": "object", "properties": {"score": {"type": "number"}, "count": {"type": "integer"}, "price": {"type": "number"}, "date": {"type": "string"}, "url": {"type": "string"}}},
-   "issues": {"type": "array", "items": {"type": "string"}}, "commute_est": {"type": "object"}, "perks": {"type": "array", "items": {"type": "string"}}, "fit_reason": {"type": "string"}, "risks": {"type": "string"}}}},
+   "issues": {"type": "array", "items": {"type": "string"}}, "commute_est": {"type": "object"}, "perks": {"type": "array", "items": {"type": "string"}}, "fit_reason": {"type": "string"}, "risks": {"type": "string"},
+   "district": {"type": "string", "description": "R-H4"}, "scheme": {"enum": ["location_first", "comfort_first"]}, "commute_to": {"type": "object"}, "price_date": {"type": ["string", "null"]}}}},
   "decision": {"type": "object", "properties": {"nights": {"type": "array", "items": {"type": "object", "properties": {"date": {"type": "string"}, "hotel": {"type": "string"}}}}, "reason": {"type": "string"}, "booking_notes": {"type": "array", "items": {"type": "string"}}}}
  }
 }

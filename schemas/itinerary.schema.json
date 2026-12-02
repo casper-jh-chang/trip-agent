@@ -26,6 +26,7 @@
     "day": {"type": "integer"}, "date": {"type": "string"}, "en": {"type": "string"}, "area": {"type": "string"}, "stay": {"type": "string"},
     "pins": {"type": "array", "items": {"type": "object", "required": ["n", "t"], "properties": {
       "n": {"type": "integer"}, "t": {"type": "string"}, "lon": {"type": "number"}, "lat": {"type": "number"}, "side": {"enum": ["l", "r"]}, "q": {"type": "string"},
+      "kind": {"enum": ["landmark", "food", "bar", "cafe", "hotel", "transit", "other"], "description": "R-P7: landmarks per day; hl[] pins count too"},
       "info": {"type": "array", "prefixItems": [{"type": "string", "description": "two sentences max, own words"}, {"type": "array", "items": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}}]}}}},
     "sched": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "string"}, {"type": ["integer", "null"]}]}},
     "move": {"type": "array", "items": {"type": "string"}},

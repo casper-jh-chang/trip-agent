@@ -248,6 +248,19 @@
 
 ---
 
+### 3.4 实现时补充的字段（2026-12-01，M2）
+
+为了让第 7 节的用例能被 `trip validate` 机械检查，实现时多加了几个**可选**字段，旧数据不受影响：
+
+| 文件 | 字段 | 用途 |
+|---|---|---|
+| research `places[]` | `category`（meal / snack / bar / cafe / sight / street） | R-D13、R-D14 按品类判断；缺省时从 `type` 文字推断 |
+| research `places[]` | `slot{day, meal}` | T10 按"第几天哪顿饭"分组检查本地特色 |
+| research `places[]` | `signals[]`、`risks`、`score_breakdown` | 本地特色命中了哪些信号（R-D13 信号制）；网红加减分明细（R-D14） |
+| itinerary pin | `kind`（landmark 等） | T13 数地标；没填时按 `hl[]` 认地标 |
+
+另外：R-H4 在用户指定酒店时（`lodging.fixed_hotels` 或 `hotels.branch = "fixed"`）不适用，按 R-H1 只核实那几家；房价查询日期接受 `price_date` 或已有的 `ctrip.date`。R-D11 只在排除理由是"样本少"且评分未知或 ≥4.5 时报警（已歇业等一票否决的理由不报）。
+
 ## 4. 规则条文草案（可直接粘贴进 `docs/RULES.md`）
 
 - **R-P6**：`exclude[]` 每项必须标注粒度 `place`（地点）或 `district`（街区）。街区级排除会连带清空整片搜索区域，必须当场向用户确认边界。

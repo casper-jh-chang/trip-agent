@@ -8,12 +8,11 @@ import json
 import os
 import re
 
+from .candidates import Ctx, candidate_warnings
 from .trip import Trip
 
 
-def check(trip: Trip):
-    itin = trip.itinerary
-    prefs = trip.load("preferences.json", default={})
+def consistency_issues(trip: Trip, itin, prefs):
     errs, warns = [], []
     excl = [x for x in prefs.get("exclude", []) if x]
     for d in itin["days"]:
@@ -62,6 +61,14 @@ def check(trip: Trip):
             b = [[p["t"] for p in d["pins"]] for d in itin["days"]]
             if a != b:
                 errs.append("site/index.html is stale: rebuild with `trip web`")
+    return errs, warns
+
+
+def check(trip: Trip):
+    itin = trip.itinerary
+    prefs = trip.load("preferences.json", default={})
+    errs, warns = consistency_issues(trip, itin, prefs)
+    warns += candidate_warnings(Ctx.load(trip, itin, prefs))
     for e in errs: print("ERROR", e)
     for w in warns: print("WARN ", w)
     print(f"validate: {len(errs)} errors, {len(warns)} warnings")

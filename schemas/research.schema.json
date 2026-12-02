@@ -7,5 +7,10 @@
   "verdict": {"enum": ["keep", "drop"]}, "reason": {"type": "string"},
   "xhs": {"type": "array", "items": {"type": "object", "properties": {"url": {"type": "string"}, "date": {"type": "string"}, "likes": {"type": "integer"}, "comments": {"type": "integer"}, "signal": {"enum": ["real", "marketing", "mixed"]}, "quote": {"type": "string", "maxLength": 15}}}},
   "dianping": {"type": "object", "properties": {"url": {"type": "string"}, "score": {"type": "number"}, "reviews": {"type": "integer"}, "price": {"type": "number"}, "hours": {"type": "string"}, "tags": {"type": "array"}, "quotes": {"type": "array", "items": {"type": "string", "maxLength": 15}}}},
+  "category": {"enum": ["meal", "snack", "bar", "cafe", "sight", "street"], "description": "normalised kind for R-D13 / R-D14; detail stays in type"},
+  "local_specialty": {"type": "boolean", "description": "R-D13: at least two local-specialty signals hold"}, "signals": {"type": "array", "items": {"type": "string"}},
+  "chain": {"type": "boolean"}, "tier": {"enum": ["core", "near", "far"], "description": "R-P8"}, "hype": {"enum": ["none", "mild", "heavy"]}, "crowd": {"enum": ["low", "ok", "heavy"]},
+  "slot": {"type": "object", "required": ["day", "meal"], "properties": {"day": {"type": "integer"}, "meal": {"enum": ["breakfast", "lunch", "dinner", "late"]}}},
+  "risks": {"type": "string"}, "score_breakdown": {"type": "array", "description": "R-D14", "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "number"}], "minItems": 2, "maxItems": 2}},
   "address": {"type": "string"}, "lon": {"type": ["number", "null"]}, "lat": {"type": ["number", "null"]}}}}}
 }
