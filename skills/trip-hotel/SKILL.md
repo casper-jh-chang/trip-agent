@@ -10,6 +10,7 @@ description: Use to choose where to stay — whether the traveller already named
 
 ## 输入 / 输出
 - 输入：
+  - `criteria.json` 的 `hotel` 一节：硬条件、两套方案、"一定核实"的酒店、"我不会用的标准"（R-P9）；
   - `preferences.json`：`lodging`、`budget`、`dates`、`limits`；
   - 当前行程（v1 或 v2）的每日片区。
 - 输出：

@@ -8,7 +8,7 @@ import zipfile
 
 from .trip import Trip
 
-STAGES = ["intake", "v1", "research", "hotel", "v3", "map", "art", "web", "qa", "deploy", "revision"]
+STAGES = ["intake", "criteria", "v1", "research", "hotel", "v3", "map", "art", "web", "qa", "deploy", "revision"]
 UA = {"User-Agent": "trip-agent/0.1 (open-source trip planner)"}
 
 

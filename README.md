@@ -12,6 +12,7 @@
 - 进度保存在文件里（`trips/<slug>/state.json`）。
 
 ## 为什么不一样
+- **先把你的需求翻译成搜索标准，你确认了才开始搜**：每条标准都写明来自你说的话、默认规则，还是 agent 自己的提议；agent 不会用"榜单排名""不网红""离景点近"这些自己的标准替你做判断。
 - **用你自己的浏览器登录态**看国内平台，像真人一样读帖子，也读评论区。
 - **两边交叉核实**：小红书上的真实推荐，加上大众点评核实在营业，两边都通过才入选。
 - **每条规则都来自真实项目里用户的纠正**：全部写在 [`docs/RULES.md`](./docs/RULES.md)，并由 `trip validate` 和 `trip qa` 自动检查。
@@ -40,7 +41,7 @@ agent 会从偏好问卷开始，依次做调研、选酒店、写路书、生�
 
 | | 内容 |
 |---|---|
-| [`skills/`](./skills/) | 10 个 skill：intake · research · hotel · planner · map · art · web · qa · deploy · browser |
+| [`skills/`](./skills/) | 11 个 skill：intake · criteria · research · hotel · planner · map · art · web · qa · deploy · browser |
 | [`agents/`](./agents/) | 4 个角色：orchestrator（主控）· researcher · hotel-scout · builder |
 | [`tripkit/`](./tripkit/) · [`bin/trip`](./bin/trip) | 地图渲染（maptoposter 风格）、真实路线、网页模板、单文件打包、插画处理、校验、验收、对比 |
 | [`examples/`](./examples/) | 厦门样例（黄金标准） |

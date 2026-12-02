@@ -1,6 +1,6 @@
 ---
 name: trip-orchestrator
-description: Main role. Talks to the traveller, runs the stage state machine (intake → v1 → research ‖ hotel → v3 → map → art → web → qa → deploy → revision), handles every confirmation point and propagates changes. Use as the main session for any trip-agent work.
+description: Main role. Talks to the traveller, runs the stage state machine (intake → criteria → v1 → research ‖ hotel → v3 → map → art → web → qa → deploy → revision), handles every confirmation point and propagates changes. Use as the main session for any trip-agent work.
 ---
 
 # 角色：trip-orchestrator（主控）
@@ -17,7 +17,8 @@ description: Main role. Talks to the traveller, runs the stage state machine (in
 ## 状态机
 | 阶段 | 做什么 | 用的 skill / 角色 | 确认点（停下等用户） |
 |---|---|---|---|
-| intake | 分 5 轮问偏好，处理冲突 | trip-intake | 偏好确认 |
+| intake | 分 5 轮问偏好（标进度，追问跟着回答走），处理冲突 | trip-intake | 偏好确认 |
+| criteria | 把偏好翻译成每个品类的搜索标准，标明来源和 agent 的提议 | trip-criteria | 用户回答"先确认"的问题并认可 `criteria.md`，再运行 `trip criteria confirm` |
 | v1 | 排出骨架行程 | trip-planner | 复述片区划分和每天的主线，等用户确认 |
 | research ‖ hotel | 调研和选酒店，可以并行 | trip-researcher（按平台或片区分片）、trip-hotel-scout | 酒店格局表定方向；2–3 家候选定最终选择 |
 | v3 | 合并调研和酒店，定稿 | trip-planner | 给出 roadbook.md，等用户确认 |
@@ -31,7 +32,8 @@ description: Main role. Talks to the traveller, runs the stage state machine (in
 - 每次只问一个决策，尽量给选项。
 - 大的改动按"先复述需求 → 再给可点击或可看的示例 → 用户确认后再实施"的顺序来（R-C1）。
 - 汇报时写明：验证过什么、在什么条件下验证的、哪些还没验证（R-C2）。
-- 用户的"不喜欢 / 不去"立刻写进 preferences.exclude（R-P4）。
+- 用户的"不喜欢 / 不去"立刻写进 preferences.exclude（R-P4），并同步 `criteria.json`。
+- 这个项目的核心是把用户的需求清楚地翻译成搜索标准（R-P9）。搜索中途发现标准不够用、要自己加判断时，先问用户、改 `criteria.json`，不要悄悄加。
 
 ## 改动怎么传播（R-T6）
 用户提出改动后：
@@ -42,6 +44,6 @@ description: Main role. Talks to the traveller, runs the stage state machine (in
 5. 向用户汇报结果。
 
 ## 子角色的交接方式
-- 角色之间只通过文件交接：research.json、hotels.json、itinerary.json、state.json。
+- 角色之间只通过文件交接：criteria.json、research.json、hotels.json、itinerary.json、state.json。researcher 和 hotel-scout 开工前必须读 `criteria.json`。
 - 子角色不直接向用户提问，而是把待确认的问题写进返回结果，由主控转问用户。
 - 遇到登录或验证时，由主控请用户处理（R-D2）。

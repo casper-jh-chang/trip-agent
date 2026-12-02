@@ -18,7 +18,7 @@ def test_compare_jinan_run_against_golden(copy_trip):
     rows = compare(Trip(t), Trip(XIAMEN))
     by = scores(rows)
     assert {"intake", "research", "hotel", "planner", "map", "web", "qa"} <= set(by)
-    assert by["intake"] == (3, 3)
+    assert by["intake"] == (3, 4), "the Jinan run predates search criteria (R-P9)"
     assert by["hotel"][0] >= 3
     assert os.path.exists(f"{t}/qa/compare.md")
 

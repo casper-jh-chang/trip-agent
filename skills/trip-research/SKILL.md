@@ -10,6 +10,7 @@ description: Use to collect and verify information about attractions, restaurant
 
 ## 输入 / 输出
 - 输入：
+  - `criteria.json`：用户确认过的搜索标准（R-P9）。搜索词、硬条件、计分、允许的排除理由、"我不会用的标准"和"一定核实"的店都以它为准；
   - `preferences.json`：风格、口味、酒吧偏好、exclude；
   - 待调研清单：来自 v1 行程，或某个片区的候选需求，例如"Day 3 老城早饭 2 家"。景点按 core / near / far 三层给出（R-P8），吃饭按"第几天哪顿"给出。
 - 输出：
@@ -63,7 +64,8 @@ description: Use to collect and verify information about attractions, restaurant
    - 先看一票否决：已歇业、商家投放软文、差评集中在出品（"不好喝""不好吃""不值得"），直接 drop；
    - 再按"品类 × `photo_need`"给"网红"加减分，排队、溢价、出品各自单独计分；
    - 分数只用来排序，不用来淘汰。酒吧、咖啡馆、小吃甜品被排除时，理由只能是客流或出品；`photo_need = high` 时，正餐和景点不能因为"网红"被排除。
-10. **交出筛选清单**：把 keep 和 drop 一起交给 trip-planner，每个候选带 `score_breakdown`。drop 的理由要写到让用户能判断"这家我其实想去"。
+10. **按搜索标准核对**（R-P9）：`criteria.json` 里 `seed` 的每家都进了候选；drop 理由没用 `not_criteria` 的词；`score_breakdown` 的说明用标准里的 `signal`。发现标准没覆盖的情况、需要自己加判断时，先停下问用户，改 `criteria.json`，不要悄悄加。
+11. **交出筛选清单**：把 keep 和 drop 一起交给 trip-planner，每个候选带 `score_breakdown`。drop 的理由要写到让用户能判断"这家我其实想去"。
 
 ## 规则
 - R-D1 到 R-D14 全部适用。R-D11–D14 见上面第 6–9 步；R-D1–D10 是：只用用户自己的账号，不替用户输入密码，不点赞、评论、关注；遇到验证就交给用户；每个数据都带来源和查询日期；限速。
@@ -83,6 +85,7 @@ description: Use to collect and verify information about attractions, restaurant
 - Line 只有 10 条评价，被以"样本太薄"排除；小众店评价少是常态。
 
 ## 检查清单
+- [ ] 按已确认的 `criteria.json` 搜索；`seed` 都进了候选
 - [ ] 每个 keep 都至少有 1 条小红书证据和 1 条点评数据，并带查询日期
 - [ ] 每个 drop 都写了原因，没有只因"网红"或"样本少"排除的
 - [ ] 每个午饭、晚饭位至少 1 个 `local_specialty` 候选，命中的信号写在 `signals`

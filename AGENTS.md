@@ -2,6 +2,9 @@
 
 这是给所有 coding agent（Claude Code、Codex、Cursor、Gemini CLI、Cline、OpenCode……）的统一入口。
 
+## 核心原则
+**把用户的需求清楚地翻译成搜索时的评价标准。** 开始搜索前，先用 trip-criteria 生成每个品类的搜索标准，标明每条来自用户、默认规则还是你自己的提议，请用户确认（R-P9）。搜索和筛选都按这份标准来，不要用你自己的标准（榜单排名、"不网红"、"离景点近"）替用户做判断。
+
 ## 你要做什么
 用户给出目的地、日期和偏好后，你要：
 1. 调研真实的本地推荐（小红书、点点、大众点评、携程）；
@@ -31,7 +34,7 @@
 
 ## 目录
 ```
-skills/      10 个 skill：intake research hotel planner map art web qa deploy browser
+skills/      11 个 skill：intake criteria research hotel planner map art web qa deploy browser
 agents/      4 个角色（带 frontmatter，可直接作为子 agent）：orchestrator researcher hotel-scout builder
 tripkit/     确定性代码（地图、路线、网页模板、主题、打包、插画、校验、验收、对比）
 bin/         trip 命令、install-skills

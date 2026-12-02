@@ -22,6 +22,7 @@ open trips/xiamen-2026/dist/xiamen-2026.html
 |---|---|
 | `trip init <dir>` | 新建行程目录 |
 | `trip state <dir> [--stage S --note "..."]` | 查看或更新进度 |
+| `trip criteria draft\|render\|confirm <dir>` | 从偏好生成搜索标准草稿、生成确认页 `criteria.md`、用户同意后标记已确认（R-P9） |
 | `trip geocode <dir>` | 给没有坐标的图钉补坐标（Nominatim） |
 | `trip map fetch / render / routes / all <dir> [--days 1,5]` | 抓取数据 / 渲染地图 / 计算路线 / 全部 |
 | `trip art prompts / ingest / post / qc / gallery <dir>` | 插画：导出 prompt / 导入 / 后处理 / 质检 / 审核图库 |

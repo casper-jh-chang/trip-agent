@@ -2,6 +2,7 @@
 
   trip init <trip_dir> [--from examples/xiamen-2026/trip]
   trip state <trip_dir> [--stage S --version N --pending "a|b" --note "..."]
+  trip criteria draft|render|confirm <trip_dir>   search criteria from preferences (R-P9)
   trip geocode <trip_dir>                 fill missing pin coordinates (Nominatim)
   trip map fetch <trip_dir> [--cache DIR] [--coast FILE]
   trip map render <trip_dir> [--days 1,5]
@@ -38,6 +39,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("init"); p.add_argument("dir"); p.add_argument("--from", dest="src")
     p = sub.add_parser("state"); p.add_argument("dir"); p.add_argument("--stage"); p.add_argument("--version"); p.add_argument("--pending"); p.add_argument("--note")
+    p = sub.add_parser("criteria"); p.add_argument("action", choices=["draft", "render", "confirm"]); p.add_argument("dir")
     p = sub.add_parser("geocode"); p.add_argument("dir")
     p = sub.add_parser("map"); p.add_argument("action", choices=["fetch", "render", "routes", "all"]); p.add_argument("dir")
     p.add_argument("--days"); p.add_argument("--cache"); p.add_argument("--coast")
@@ -75,6 +77,12 @@ def main(argv=None):
     elif a.cmd == "state":
         from .misc import state_get, state_set
         state_set(t, a.stage, a.version, a.pending, a.note) if (a.stage or a.version or a.pending is not None or a.note) else state_get(t)
+    elif a.cmd == "criteria":
+        from . import criteria
+        if a.action == "draft":
+            criteria.draft(t); criteria.render(t)
+        else:
+            getattr(criteria, a.action)(t)
     elif a.cmd == "geocode":
         from .misc import geocode_missing; geocode_missing(t)
     elif a.cmd == "map":

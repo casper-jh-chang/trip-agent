@@ -7,6 +7,10 @@ import os
 import re
 from dataclasses import dataclass, field
 
+from .criteria import HYPE, _name, unresolved_refs
+
+HYPE_NEUTRAL = tuple(c for c, pts in HYPE.items() if pts["none"] == 0)
+
 # Latin words match whole words only ("bar" must not match "barbecue").
 CATEGORY_WORDS = [
     ("meal", r"菜|烧烤|烤肉|面|火锅|海鲜|饭|\bbarbecue\b|\bbbq\b|\bseafood\b|\bnoodles?\b"),
@@ -16,12 +20,12 @@ CATEGORY_WORDS = [
     ("sight", r"景点|公园|古城|博物馆|寺"),
     ("snack", r"小吃|甜品|早餐|\bdessert\b|\bbreakfast\b"),
 ]
-HYPE = re.compile(r"(?<!不是)(?<!非)(网红|打卡)")
+NOT_NEGATED = r"(?<!不是)(?<!非)(?<!不){}"
+HYPE = re.compile(NOT_NEGATED.format("(网红|打卡)"))
 ALLOWED_BAR_DROP = re.compile(r"排队|客流|人多|拥挤|不好喝|难喝|不好吃|难吃|出品|不值")
 SMALL_SAMPLE = re.compile(r"样本|评价太少|评价少|评价不足")
 TIER_LABEL = {"core": "核心", "near": "近郊", "far": "远郊"}
 MAIN_MEALS = ("lunch", "dinner")
-HYPE_NEUTRAL = ("bar", "cafe", "snack")  # R-D14: hype scores 0 unless photo_need is high
 TRAVELLER_NAMED_HOTELS = "fixed"  # hotels.branch value; R-H1 verifies those hotels instead of widening the search
 
 
@@ -44,6 +48,7 @@ class Ctx:
     shortlist: list = field(default_factory=list)
     named_hotels: bool = False
     roadbook: str = ""
+    criteria: dict = None
 
     @classmethod
     def load(cls, trip, itin, prefs):
@@ -60,7 +65,14 @@ class Ctx:
             shortlist=_list(hotels.get("shortlist")),
             named_hotels=hotels.get("branch") == TRAVELLER_NAMED_HOTELS or bool(_dict(prefs.get("lodging")).get("fixed_hotels")),
             roadbook=open(md, encoding="utf-8").read() if os.path.exists(md) else "",
+            criteria=_load_criteria(trip),
         )
+
+
+def _load_criteria(trip):
+    if not os.path.exists(trip.p("criteria.json")):
+        return None
+    return trip.load("criteria.json")
 
 
 def category(place):
@@ -170,7 +182,37 @@ def rule_hotels(c: Ctx):
             yield f"'{h.get('name')}' has a price but no price_date"
 
 
-RULES = [("R-P7", rule_intake), ("R-P8", rule_tiers), ("R-D11", rule_small_sample),
+def rule_criteria(c: Ctx):
+    if not c.places:
+        return
+    if c.criteria is None:
+        yield "research.json exists but there is no criteria.json; run `trip criteria draft`, show criteria.md, confirm before searching"
+        return
+    if not isinstance(c.criteria, dict):
+        yield "criteria.json is not an object; regenerate it with `trip criteria draft`"
+        return
+    if c.criteria.get("confirmed") is not True:
+        yield "criteria.json is not confirmed by the traveller (`trip criteria confirm` after they agree)"
+    for ref in unresolved_refs(c.criteria):
+        yield f"criteria.json cites source {ref}, which is not in sources or proposals"
+    cats = _dict(c.criteria.get("categories"))
+    for k, cat in cats.items():
+        cat = _dict(cat)
+        names = [str(h.get("name", "")) for h in c.shortlist] if k == "hotel" else [str(p.get("name", "")) for p in c.places]
+        if k == "sight":
+            names += [str(p.get("t", "")) for d in c.itin.get("days", []) for p in d.get("pins", [])]
+        pool = "\n".join(names)
+        for name in map(_name, _dict(cat.get("seed")).get("names") or []):
+            if short(name) not in pool:
+                yield f"{k}: '{name}' must be verified (seed) but is not in the candidates"
+        for nc in cat.get("not_criteria", []):
+            for term in _dict(nc).get("terms", []):
+                for p in c.places:
+                    if p.get("verdict") == "drop" and category(p) == k and re.search(NOT_NEGATED.format(re.escape(str(term))), str(p.get("reason", ""))):
+                        yield f"'{p.get('name')}' ({k}) dropped for '{term}', which the criteria list as not a criterion ({nc.get('what')})"
+
+
+RULES = [("R-P9", rule_criteria), ("R-P7", rule_intake), ("R-P8", rule_tiers), ("R-D11", rule_small_sample),
          ("R-D13", rule_local_meals), ("R-D14", rule_hype), ("R-H4", rule_hotels)]
 
 

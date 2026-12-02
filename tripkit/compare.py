@@ -41,6 +41,8 @@ def compare(trip: Trip, golden: Trip):
         cov = [k for k in QUESTION_KEYS if prefs.get(k) not in (None, "", [], {})]
         add("intake", "questionnaire coverage", len(cov) >= 15, f"{len(cov)}/{len(QUESTION_KEYS)} filled; missing {[k for k in QUESTION_KEYS if k not in cov]}")
         add("intake", "assumptions recorded", bool(prefs.get("assumptions")), str(prefs.get("assumptions", ""))[:80])
+    crit = _load(P("criteria.json"))
+    add("intake", "search criteria confirmed (R-P9)", bool(crit and crit.get("confirmed")), "missing" if crit is None else f"confirmed={crit.get('confirmed')}")
 
     # research
     res = _load(P("research.json"))

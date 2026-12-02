@@ -2,6 +2,17 @@
 
 每一题都列出字段名、可选项和默认值。没回答的题用默认值，同时写进 `assumptions[]`。
 
+**什么时候问**：没有特别说明的题每次都问。下面这些只在条件满足时追问，不满足就整组跳过：
+
+| 追问 | 条件 |
+|---|---|
+| bar.types[] / vibe、能否接受精酿或小酒馆 | `bar.drinks` 为是 |
+| lodging.loyalty[] / kind[] / must_have[] / switch_ok、想核实的酒店 | 没有 `lodging.fixed_hotels` |
+| visit.seen[] / repeat_ok | `visit.first_time` 为否 |
+| art.backend | 要网页（`deliverables.web`） |
+
+**进度**：每轮开头写"第 n 轮 / 共 m 轮"，追问较多时再写"（3/4）"。追问让轮数变了，就照实更新。
+
 | 字段 | 问题 | 选项 / 格式 | 默认值 |
 |---|---|---|---|
 | destination[] | 去哪里（可以多城） | 城市名 | 必答 |

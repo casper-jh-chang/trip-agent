@@ -1,0 +1,35 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "trip-agent search criteria (see skills/trip-criteria/SKILL.md, R-P9)",
+ "type": "object",
+ "required": ["trip", "version", "confirmed", "sources", "categories", "open_questions"],
+ "properties": {
+  "trip": {"type": "string"}, "version": {"type": "integer"}, "confirmed": {"type": "boolean"}, "confirmed_at": {"type": "string"},
+  "sources": {"type": "object", "description": "P* preferences field, U* traveller's words, D* default rule", "propertyNames": {"pattern": "^[PUD][0-9]+$"}, "additionalProperties": {"type": "string"}},
+  "proposals": {"type": "object", "description": "A* the agent's own choices; the traveller must confirm them", "propertyNames": {"pattern": "^A[0-9]+$"}, "additionalProperties": {"type": "string"}},
+  "global": {"type": "object", "properties": {
+   "query_excludes": {"$ref": "#/$defs/terms"}, "query_never": {"$ref": "#/$defs/terms"}, "verify": {"$ref": "#/$defs/rule"},
+   "photo_need": {"type": "object", "required": ["value", "status", "from"], "properties": {"value": {"enum": ["none", "some", "high"]}, "status": {"enum": ["answered", "assumed"]}, "why": {"type": "string"}, "from": {"$ref": "#/$defs/from"}}},
+   "exclude": {"type": "array", "items": {"type": "object", "required": ["name", "kind", "from"], "properties": {"name": {"type": "string"}, "kind": {"enum": ["place", "district"]}, "note": {"type": "string"}, "from": {"$ref": "#/$defs/from"}}}},
+   "shortlist_view": {"$ref": "#/$defs/rule"}}},
+  "categories": {"type": "object", "propertyNames": {"enum": ["sight", "meal", "snack", "bar", "cafe", "hotel"]}, "additionalProperties": {"$ref": "#/$defs/category"}},
+  "open_questions": {"type": "array", "items": {"type": "string"}}
+ },
+ "$defs": {
+  "from": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[PUDA][0-9]+$"}},
+  "rule": {"type": "object", "required": ["rule", "from"], "properties": {"rule": {"type": "string"}, "from": {"$ref": "#/$defs/from"}}},
+  "terms": {"type": "object", "required": ["terms", "from"], "properties": {"terms": {"type": "array", "items": {"type": "string"}}, "why": {"type": "string"}, "from": {"$ref": "#/$defs/from"}}},
+  "category": {"type": "object", "required": ["goal"], "properties": {
+   "goal": {"type": "string"},
+   "queries": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+   "coverage": {"type": "array", "items": {"$ref": "#/$defs/rule"}},
+   "hard": {"type": "array", "items": {"$ref": "#/$defs/rule"}},
+   "veto": {"type": "array", "items": {"$ref": "#/$defs/rule"}},
+   "local_specialty_signals": {"$ref": "#/$defs/rule"},
+   "score": {"type": "array", "items": {"type": "object", "required": ["signal", "points", "from"], "properties": {"signal": {"type": "string"}, "points": {"type": ["number", "string"]}, "note": {"type": "string"}, "from": {"$ref": "#/$defs/from"}}}},
+   "drop_reasons_allowed": {"type": "array", "items": {"type": "string"}},
+   "not_criteria": {"type": "array", "items": {"type": "object", "required": ["what", "why", "from"], "properties": {"what": {"type": "string"}, "why": {"type": "string"}, "terms": {"type": "array", "items": {"type": "string"}, "description": "words that must not appear in this category's drop reasons"}, "from": {"$ref": "#/$defs/from"}}}},
+   "seed": {"type": "object", "required": ["names", "why", "from"], "properties": {"names": {"type": "array", "items": {"type": "string"}}, "why": {"type": "string"}, "from": {"$ref": "#/$defs/from"}}}
+  }}
+ }
+}

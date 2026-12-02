@@ -25,7 +25,7 @@
 你 ──对话──> agent（读 AGENTS.md，扮演 orchestrator 主控）
                 │  每个阶段先读对应的 skills/<name>/SKILL.md
                 ▼
-  intake ─> v1 骨架 ─> research ‖ hotel ─> v3 定稿 ─> map ─> art ─> web ─> qa ─> (deploy)
+  intake ─> criteria 搜索标准 ─> v1 骨架 ─> research ‖ hotel ─> v3 定稿 ─> map ─> art ─> web ─> qa ─> (deploy)
   偏好问卷   片区划分    浏览器调研  选酒店    路书     地图   插画   网页   验收    上线
                 │                                    │
                 │ 判断性工作交给模型                  │ 确定性工作交给脚本：./bin/trip …
