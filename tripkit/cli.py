@@ -48,18 +48,21 @@ def main(argv=None):
         p = sub.add_parser(c); p.add_argument("dir")
     p = sub.add_parser("compare"); p.add_argument("dir"); p.add_argument("--golden", default=os.path.join(ROOT, "examples", "xiamen-2026", "trip"))
     p = sub.add_parser("qa"); p.add_argument("target"); p.add_argument("--out"); p.add_argument("--sizes", default="1440x900,1280x800,762x842,375x812")
+    p.add_argument("--only", help="one size, e.g. 375x812 (shortcut for --sizes)")
     a = ap.parse_args(argv)
 
     if a.cmd == "qa":
         script = os.path.join(ROOT, "tripkit", "qa", "run_qa.mjs")
-        target = a.target
-        if os.path.isdir(target):
-            target = os.path.join(target, "site", "index.html")
         out = a.out or (os.path.join(a.target, "qa", "report.md") if os.path.isdir(a.target) else "qa-report.md")
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         if not shutil.which("node"):
             sys.exit("node is required for `trip qa` (or paste tripkit/qa/checks.js into your agent's browser, see skills/trip-qa/SKILL.md)")
-        sys.exit(subprocess.call(["node", script, target, out, a.sizes]))
+        sizes = a.only or a.sizes
+        if not os.path.isdir(a.target):
+            sys.exit(subprocess.call(["node", script, a.target, out, sizes]))
+        from .misc import serve
+        with serve(os.path.join(a.target, "site")) as url:  # R-C5: vector layers only load over http
+            sys.exit(subprocess.call(["node", script, url, out, sizes]))
 
     if a.cmd in ("init", "compare"):
         need = a.src if a.cmd == "init" and a.src else (a.golden if a.cmd == "compare" else os.path.join(ROOT, "skills", "trip-planner", "assets", "blank_trip"))

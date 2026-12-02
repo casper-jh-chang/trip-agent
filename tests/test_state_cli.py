@@ -40,3 +40,14 @@ def test_cli_validate_exit_code(copy_trip):
     it = load(t, "itinerary.json"); del it["days"][0]["pins"][0]["lon"]
     save(t, "itinerary.json", it)
     assert subprocess.run([TRIP, "validate", t], capture_output=True, env=ENV).returncode == 1
+
+
+def test_serve_gives_an_http_url_for_the_site_and_stops(tmp_path):
+    import urllib.request
+    from tripkit.misc import serve
+    (tmp_path / "index.html").write_text("hello")
+    with serve(str(tmp_path)) as url:
+        assert url.startswith("http://127.0.0.1:")
+        assert urllib.request.urlopen(url + "index.html", timeout=5).read() == b"hello"
+    with pytest.raises(Exception):
+        urllib.request.urlopen(url + "index.html", timeout=2)

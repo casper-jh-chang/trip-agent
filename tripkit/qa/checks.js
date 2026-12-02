@@ -38,8 +38,9 @@ window.__tripQA = async function (opts = {}) {
     const pins = [...document.querySelectorAll('.pin')];
     const dots = pins.map(p => R(p.querySelector('b')));
     const inMap = r => r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && (mobile ? r.bottom <= card.top : r.right <= card.left);
-    const vis = dots.filter(inMap).length;
-    add(`day ${d}: all pins visible beside the card`, vis === dots.length, `${vis}/${dots.length}`);
+    const hidden = pins.filter((p, i) => !inMap(dots[i])).map((p, i) => { const r = R(p.querySelector('b')); return `pin ${p.dataset.n} at ${Math.round(r.x + r.width / 2)},${Math.round(r.y + r.height / 2)}`; });
+    add(`day ${d}: all pins visible beside the card`, hidden.length === 0,
+      `${dots.length - hidden.length}/${dots.length}` + (hidden.length ? `; hidden: ${hidden.join(', ')}; card ${mobile ? 'top ' + Math.round(card.top) : 'left ' + Math.round(card.left)}` : ''));
     // routes start/end exactly on the pin centres
     let worst = 0;
     for (const g of document.querySelectorAll('#vec .rtg')) {
@@ -53,7 +54,7 @@ window.__tripQA = async function (opts = {}) {
     add(`day ${d}: route ends sit on pin centres`, worst < 0.5, worst.toFixed(2) + 'px');
     // hover: only the incoming leg lights up, popup avoids it
     if (!mobile) {
-      let wrongLit = 0, covered = 0;
+      let wrongLit = 0, covered = 0; const coveredPins = [];
       for (const el of pins) {
         const n = +el.dataset.n;
         el.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
@@ -63,12 +64,12 @@ window.__tripQA = async function (opts = {}) {
         const g = [...document.querySelectorAll('#vec .rtg')].find(g => +g.dataset.b === n);
         if (g) {
           const path = g.querySelector('path'), L = path.getTotalLength(), M = path.getScreenCTM();
-          for (let j = 0; j <= 60; j++) { const p = path.getPointAtLength(L * j / 60).matrixTransform(M); if (p.x > pr.left && p.x < pr.right && p.y > pr.top && p.y < pr.bottom) { covered++; break; } }
+          for (let j = 0; j <= 60; j++) { const p = path.getPointAtLength(L * j / 60).matrixTransform(M); if (p.x > pr.left && p.x < pr.right && p.y > pr.top && p.y < pr.bottom) { covered++; coveredPins.push(`pin ${n} (popup ${Math.round(pr.width)}x${Math.round(pr.height)} at ${Math.round(pr.left)},${Math.round(pr.top)})`); break; } }
         }
         el.dispatchEvent(new MouseEvent('mouseout', { bubbles: true }));
       }
       add(`day ${d}: hover lights only the leg arriving at the pin`, wrongLit === 0, wrongLit + ' pins wrong');
-      add(`day ${d}: popup never covers the lit route`, covered === 0, covered + ' pins covered');
+      add(`day ${d}: popup never covers the lit route`, covered === 0, covered + ' pins covered' + (covered ? ': ' + coveredPins.join(', ') : ''));
     }
   }
 

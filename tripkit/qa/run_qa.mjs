@@ -10,9 +10,10 @@ try { ({ chromium } = await import("playwright")); }
 catch { console.error("playwright not installed: run `npm i -D playwright && npx playwright install chromium` in the repo root"); process.exit(2); }
 
 const url = /^https?:/.test(target) ? target : pathToFileURL(path.resolve(target)).href;
+if (url.startsWith("file:")) console.error("warning: file:// cannot load the vector layers (routes, hover); results are not valid for acceptance. Pass a trip folder to `trip qa` or an http:// URL.");
 const checks = readFileSync(new URL("./checks.js", import.meta.url), "utf8");
 const browser = await chromium.launch();
-const lines = [`# QA report`, ``, `Target: ${target}`, ``];
+const lines = [`# QA report`, ``, `Target: ${target}`, `Run: ${new Date().toISOString().slice(0, 16).replace("T", " ")}`, ``];
 let allOk = true;
 for (const s of sizesArg.split(",")) {
   const [w, h] = s.split("x").map(Number);

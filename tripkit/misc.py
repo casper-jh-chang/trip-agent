@@ -90,6 +90,24 @@ def geocode_missing(trip: Trip):
     trip.save("itinerary.json", itin); print("geocoded", changed, "pins (check them on the map)")
 
 
+# ---------- local http server for `trip qa` (R-C5) ----------
+class serve:
+    """Serve a folder on a free localhost port for the duration of a with-block; yields the base URL."""
+    def __init__(self, folder):
+        self.folder = folder
+
+    def __enter__(self):
+        import functools, http.server, threading
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=self.folder)
+        handler.log_message = lambda *a: None
+        self.httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+        return f"http://127.0.0.1:{self.httpd.server_address[1]}/"
+
+    def __exit__(self, *exc):
+        self.httpd.shutdown(); self.httpd.server_close()
+
+
 # ---------- deploy packaging ----------
 def pack(trip: Trip):
     out = os.path.join(trip.dist, f"{trip.slug}-site.zip")
