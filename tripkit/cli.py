@@ -59,6 +59,10 @@ def main(argv=None):
             sys.exit("node is required for `trip qa` (or paste tripkit/qa/checks.js into your agent's browser, see skills/trip-qa/SKILL.md)")
         sys.exit(subprocess.call(["node", script, target, out, a.sizes]))
 
+    if a.cmd in ("init", "compare"):
+        need = a.src if a.cmd == "init" and a.src else (a.golden if a.cmd == "compare" else os.path.join(ROOT, "skills", "trip-planner", "assets", "blank_trip"))
+        if not os.path.isdir(need):
+            sys.exit(f"{need} not found: `trip {a.cmd}` needs a repo checkout (git clone, then pip install -e .)")
     t = Trip(a.dir)
     if a.cmd == "init":
         os.makedirs(a.dir, exist_ok=True)

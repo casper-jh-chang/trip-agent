@@ -1,10 +1,6 @@
-"""Map extents and the shared projection.
+"""Guards against: pins, routes and raster layers drifting apart on the page.
 
-Guards against: pins, routes and raster layers drifting apart on the page. Every layer is
-drawn in one "world pixel" space, so lon/lat -> world px must be exact and reversible, and
-the fetch/render extents must be derived the same way in every step.
-(The Jinan run's 0.3 km route came from a fetch extent that missed two pins; the assertion
-for that lives with T1 in M4. Here we pin down the helpers it will rely on.)
+Groundwork for T1: Jinan's fetch_bbox missed two Zhangqiu pins and the Day 3 route came out as 0.3 km.
 """
 import pytest
 

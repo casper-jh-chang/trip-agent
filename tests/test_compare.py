@@ -1,9 +1,4 @@
-"""`trip compare` scores each pipeline stage of a trip against the golden Xiamen example.
-
-It is how we compare runs from different agents (Claude Code, Codex, DeepSeek...). Guards
-against: the scorer crashing on a real, partially built trip, or silently writing into the
-golden folder.
-"""
+"""Guards against: the scorer crashing on a real, partly built trip (the Jinan DeepSeek run), or writing into the golden folder."""
 import os
 
 from conftest import JINAN, XIAMEN

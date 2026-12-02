@@ -3,8 +3,8 @@
 Each case below is a mistake that was made by hand on a real build:
 - an excluded place sneaking back into the itinerary or the roadbook (Xiamen: 铁路公园);
 - a pin without coordinates or popup text (never guess coordinates, R-D3);
-- schedule rows / landmark cards pointing at pins that were renumbered;
-- the built page drifting from itinerary.json after a revision.
+- pins out of visiting order, or schedule rows pointing at a pin that does not exist;
+- a landmark card missing fields, or the roadbook not mentioning a pin.
 """
 from conftest import JINAN, XIAMEN, load, save
 from tripkit import validate

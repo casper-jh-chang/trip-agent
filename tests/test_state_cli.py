@@ -1,6 +1,4 @@
-"""Workflow state and the `trip` entry point.
-
-Guards against: a new session or another agent being unable to resume (state.json), an
+"""Guards against: a new session or another agent being unable to resume (state.json), an
 invalid stage name slipping in, and `bin/trip validate` not failing the shell when there are
 errors (agents rely on the exit code).
 """

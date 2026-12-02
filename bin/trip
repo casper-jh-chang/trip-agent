@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# trip-agent command line.
-# Interpreter: $TRIP_PYTHON if set, else the repo's .venv if it exists, else python3.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [ -n "$TRIP_PYTHON" ]; then
   PY="$TRIP_PYTHON"

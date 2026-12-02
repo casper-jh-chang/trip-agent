@@ -1,9 +1,4 @@
-"""Every stage hands data to the next through JSON files, so the files must match schemas/.
-
-Guards against: a skill or an agent writing a field in the wrong shape and the next stage
-failing far away from the cause (TripStar spends ~200 lines repairing broken LLM JSON;
-we validate the contract instead).
-"""
+"""Guards against: a skill or agent writing a field in the wrong shape, so the next stage fails far from the cause."""
 import json
 import os
 

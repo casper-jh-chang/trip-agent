@@ -1,6 +1,4 @@
-"""`trip web` builds the page from itinerary.json + build meta, then validate catches drift.
-
-Guards against: pins rendered away from their coordinates, template placeholders left in the
+"""Guards against: pins rendered away from their coordinates, template placeholders left in the
 page, and a stale page after the itinerary changes (Xiamen: the page, the md roadbook and the
 single-file copy drifted apart after revisions).
 """

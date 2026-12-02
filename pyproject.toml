@@ -15,7 +15,6 @@ dynamic = ["dependencies"]
 test = ["pytest>=8", "jsonschema>=4.21"]
 
 [project.scripts]
-# Works from an editable install (pip install -e .), which keeps skills/ and examples/ next to tripkit/.
 trip = "tripkit.cli:main"
 
 [tool.setuptools]
