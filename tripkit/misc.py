@@ -1,5 +1,6 @@
 """Small helpers: workflow state, geocoding, deploy packaging."""
 import json
+import math
 import os
 import time
 import urllib.parse
@@ -37,22 +38,56 @@ def geocode(query, viewbox=None):
     url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(params)
     res = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30))
     time.sleep(1.1)
-    return [{"lat": float(r["lat"]), "lon": float(r["lon"]), "name": r["display_name"][:80]} for r in res]
+    return [{"lat": float(r["lat"]), "lon": float(r["lon"]), "name": r["display_name"][:80], "type": r.get("type", "")} for r in res]
+
+
+MAX_KM_FROM_OTHER_PINS = 50
+STREET_TYPES = {"residential", "primary", "secondary", "tertiary", "unclassified", "road", "street", "pedestrian", "footway", "service", "living_street"}
+
+
+def km(a, b):
+    """Great-circle distance between two (lon, lat) points."""
+    (lo1, la1), (lo2, la2) = [(math.radians(x), math.radians(y)) for x, y in (a, b)]
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(h))
+
+
+def rejection(hit, bbox, others):
+    """Why a geocode hit cannot belong to this trip (R-D16), or None when it is plausible."""
+    if bbox and not (bbox[0] <= hit["lon"] <= bbox[2] and bbox[1] <= hit["lat"] <= bbox[3]):
+        return f"outside map.bbox {bbox}"
+    if others:
+        near = min(km((hit["lon"], hit["lat"]), o) for o in others)
+        if near > MAX_KM_FROM_OTHER_PINS:
+            return f"{near:.0f} km from the nearest pin"
+    return None
 
 
 def geocode_missing(trip: Trip):
     """Fill lon/lat for pins that have a `q` (search text) but no coordinates. Prints candidates for review."""
     itin = trip.itinerary
     vb = itin.get("map", {}).get("bbox")
+    others = [(p["lon"], p["lat"]) for d in itin["days"] for p in d["pins"] if isinstance(p.get("lon"), (int, float))]
     changed = 0
     for d in itin["days"]:
         for p in d["pins"]:
             if isinstance(p.get("lon"), (int, float)): continue
             q = p.get("q") or f"{itin.get('city_zh', '')} {p['t']}"
             hits = geocode(q, vb) or geocode(q)
-            print(f"day {d['day']} pin {p['n']} {p['t']} <- {q}:", hits[:2])
-            if hits:
-                p["lon"], p["lat"] = round(hits[0]["lon"], 4), round(hits[0]["lat"], 4); p["geo_src"] = "nominatim: " + hits[0]["name"]; changed += 1
+            ok = None
+            for h in hits:
+                why = rejection(h, vb, others)
+                if why:
+                    print(f"day {d['day']} pin {p['n']} {p['t']}: rejected {h['name']} ({h['lon']}, {h['lat']}): {why}")
+                elif ok is None:
+                    ok = h
+            if ok:
+                p["lon"], p["lat"] = round(ok["lon"], 4), round(ok["lat"], 4)
+                p["geo_src"] = "nominatim: " + ok["name"] + ("（街道级）" if ok.get("type") in STREET_TYPES else "")
+                others.append((p["lon"], p["lat"])); changed += 1
+                print(f"day {d['day']} pin {p['n']} {p['t']} <- {ok['name']}")
+            else:
+                print(f"day {d['day']} pin {p['n']} {p['t']}: no plausible result for '{q}'; set lon/lat by hand or refine q")
     trip.save("itinerary.json", itin); print("geocoded", changed, "pins (check them on the map)")
 
 
