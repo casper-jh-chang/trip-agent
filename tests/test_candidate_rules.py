@@ -225,3 +225,13 @@ def test_closed_small_shop_may_be_dropped(copy_trip):
     t = copy_trip(JINAN)
     edit(t, "research.json", lambda r: r["places"].append(place("小馆X", "meal", "drop", reason="已歇业", dianping={"score": 4.8, "reviews": 20})))
     assert not any("小馆X" in w for w in fired(t, "R-D11"))
+
+
+def test_a_snack_shop_is_treated_like_a_bar_for_hype(copy_trip):
+    t = copy_trip(JINAN)
+    edit(t, "research.json", lambda r: r["places"].extend([
+        place("网红甜品", "snack", "drop", reason="网红打卡店"),
+        place("难吃甜品", "snack", "drop", reason="网红店，差评集中在不好吃"),
+    ]))
+    msgs = fired(t, "R-D14")
+    assert any("网红甜品" in w for w in msgs) and not any("难吃甜品" in w for w in msgs)

@@ -62,7 +62,7 @@ description: Use to collect and verify information about attractions, restaurant
 9. **"网红"按品类加减分，不当成排除理由**（R-D14，细则见 `references/scoring.md`）：
    - 先看一票否决：已歇业、商家投放软文、差评集中在出品（"不好喝""不好吃""不值得"），直接 drop；
    - 再按"品类 × `photo_need`"给"网红"加减分，排队、溢价、出品各自单独计分；
-   - 分数只用来排序，不用来淘汰。酒吧、咖啡馆被排除时，理由只能是客流或出品；`photo_need = high` 时，正餐和景点不能因为"网红"被排除。
+   - 分数只用来排序，不用来淘汰。酒吧、咖啡馆、小吃甜品被排除时，理由只能是客流或出品；`photo_need = high` 时，正餐和景点不能因为"网红"被排除。
 10. **交出筛选清单**：把 keep 和 drop 一起交给 trip-planner，每个候选带 `score_breakdown`。drop 的理由要写到让用户能判断"这家我其实想去"。
 
 ## 规则

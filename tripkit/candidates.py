@@ -17,10 +17,11 @@ CATEGORY_WORDS = [
     ("snack", r"小吃|甜品|早餐|\bdessert\b|\bbreakfast\b"),
 ]
 HYPE = re.compile(r"(?<!不是)(?<!非)(网红|打卡)")
-ALLOWED_BAR_DROP = re.compile(r"排队|客流|人多|拥挤|不好喝|难喝|出品|不值")
+ALLOWED_BAR_DROP = re.compile(r"排队|客流|人多|拥挤|不好喝|难喝|不好吃|难吃|出品|不值")
 SMALL_SAMPLE = re.compile(r"样本|评价太少|评价少|评价不足")
 TIER_LABEL = {"core": "核心", "near": "近郊", "far": "远郊"}
 MAIN_MEALS = ("lunch", "dinner")
+HYPE_NEUTRAL = ("bar", "cafe", "snack")  # R-D14: hype scores 0 unless photo_need is high
 TRAVELLER_NAMED_HOTELS = "fixed"  # hotels.branch value; R-H1 verifies those hotels instead of widening the search
 
 
@@ -147,8 +148,8 @@ def rule_hype(c: Ctx):
         if p.get("verdict") != "drop" or not HYPE.search(reason):
             continue
         cat = category(p)
-        if cat in ("bar", "cafe") and not ALLOWED_BAR_DROP.search(reason):
-            yield f"'{p.get('name')}' ({cat}) dropped for being 网红; bars and cafes are dropped only for crowds/queues or bad drinks"
+        if cat in HYPE_NEUTRAL and not ALLOWED_BAR_DROP.search(reason):
+            yield f"'{p.get('name')}' ({cat}) dropped for being 网红; bars, cafes and snacks are dropped only for crowds/queues or bad food and drinks"
         elif photo == "high" and cat in ("meal", "sight"):
             yield f"'{p.get('name')}' ({cat}) dropped for being 网红 although photo_need is high"
 
