@@ -42,6 +42,7 @@ description: Use to build the interactive roadbook web page from itinerary.json 
 
 ## 改模板时的规则
 - 只改 `tripkit/templates/page.tpl.html`，不要直接改生成出来的 `site/index.html`（下次构建会被覆盖）。
+- 模板是所有行程共用的：改它要单独提交，写清改了哪个行为、影响哪些地方，并附上全尺寸 `trip qa` 结果（R-C6）。
 - 新增的类名不要和已有类名冲突。厦门这次 `.hint` 撞名，把封面的日期行隐藏了。
 - 改完必须跑 `trip qa`。
 
