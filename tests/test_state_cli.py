@@ -51,3 +51,13 @@ def test_serve_gives_an_http_url_for_the_site_and_stops(tmp_path):
         assert urllib.request.urlopen(url + "index.html", timeout=5).read() == b"hello"
     with pytest.raises(Exception):
         urllib.request.urlopen(url + "index.html", timeout=2)
+
+
+def test_doctor_reports_every_area_and_fails_only_on_missing_build_deps(monkeypatch, capsys):
+    from tripkit import doctor
+    rs = doctor.rows(online=False)
+    items = {i for _, i, _ in rs}
+    assert {"python", "python packages", "browser QA (trip qa)", "research browser", "network"} <= items
+    assert all(s in ("PASS", "WARN", "FAIL") for s, _, _ in rs)
+    monkeypatch.setattr(doctor, "PY_DEPS", doctor.PY_DEPS + ["no_such_module_xyz"])
+    assert doctor.run() == 1 and "no_such_module_xyz" in capsys.readouterr().out

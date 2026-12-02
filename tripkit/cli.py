@@ -1,5 +1,6 @@
 """`trip` command: one entry point for every deterministic step.
 
+  trip doctor [--online]                  check python, packages, playwright, browsers, network
   trip init <trip_dir> [--from examples/xiamen-2026/trip]
   trip state <trip_dir> [--stage S --version N --pending "a|b" --note "..."]
   trip criteria draft|render|confirm <trip_dir>   search criteria from preferences (R-P9)
@@ -37,6 +38,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="trip", description=__doc__, epilog=f"python: {sys.executable}",
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("doctor"); p.add_argument("--online", action="store_true")
     p = sub.add_parser("init"); p.add_argument("dir"); p.add_argument("--from", dest="src")
     p = sub.add_parser("state"); p.add_argument("dir"); p.add_argument("--stage"); p.add_argument("--version"); p.add_argument("--pending"); p.add_argument("--note")
     p = sub.add_parser("criteria"); p.add_argument("action", choices=["draft", "render", "confirm"]); p.add_argument("dir")
@@ -51,6 +53,8 @@ def main(argv=None):
     p.add_argument("--only", help="one size, e.g. 375x812 (shortcut for --sizes)")
     a = ap.parse_args(argv)
 
+    if a.cmd == "doctor":
+        from . import doctor; sys.exit(doctor.run(a.online))
     if a.cmd == "qa":
         script = os.path.join(ROOT, "tripkit", "qa", "run_qa.mjs")
         out = a.out or (os.path.join(a.target, "qa", "report.md") if os.path.isdir(a.target) else "qa-report.md")

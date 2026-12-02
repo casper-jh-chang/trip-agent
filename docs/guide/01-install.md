@@ -20,11 +20,17 @@ pip install -r requirements.txt
 # 可选：网页自动验收
 npm i -D playwright && npx playwright install chromium
 
-# 确认可以运行
-./bin/trip --help
+# 一次性检查环境：Python、依赖、Playwright、浏览器、网络
+./bin/trip doctor --online
 ```
 
 `./bin/trip` 按这个顺序选 Python：环境变量 `TRIP_PYTHON` → 仓库里的 `.venv` → 系统的 `python3`。所以按上面的步骤把虚拟环境建在仓库根目录的 `.venv`，不激活也能直接用；`./bin/trip --help` 最后一行会显示当前用的是哪个解释器。
+
+在沙箱里运行（只允许写项目目录）时，把缓存指到项目里再安装 Playwright：
+```bash
+npm_config_cache=$PWD/.npm-cache npm i
+PLAYWRIGHT_BROWSERS_PATH=$PWD/.pw-browsers npx playwright install chromium
+```
 
 ### 3.3 跑测试（可选，改代码前后都建议跑）
 ```bash

@@ -21,6 +21,7 @@
 
 ## 运行环境
 - 安装依赖：`pip install -r requirements.txt`（Python 3.10+）。如果要跑网页验收，再执行 `npm i -D playwright && npx playwright install chromium`。
+- 开工前先运行 `./bin/trip doctor`，缺什么按提示补上；缺的东西如实告诉用户，不要编造结果。
 - 所有确定性的步骤都通过 `./bin/trip <命令>` 完成，用 `./bin/trip --help` 查看全部命令。同一份数据，不管哪个 agent 来跑，结果都一样。
 - 浏览器（调研时需要登录态）：见 `skills/trip-browser/SKILL.md`。推荐 Ego Lite，也可以用 computer use 或你自带的浏览器。
 - 状态记录在 `trips/<slug>/state.json`。换一个会话或换一个 agent，先运行 `./bin/trip state trips/<slug>`，再接着做。

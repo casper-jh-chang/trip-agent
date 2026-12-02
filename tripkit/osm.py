@@ -24,6 +24,7 @@ def _ox(trip, cache=None):
     ox.settings.requests_timeout = 300
     ox.settings.overpass_settings = "[out:json][timeout:{timeout}]{maxsize}"
     ox.settings.use_cache = True
+    ox.settings.log_console = True  # a city-size fetch takes minutes: show progress
     ox.settings.cache_folder = cache or os.path.join(trip.build, "oxcache")
     return ox
 

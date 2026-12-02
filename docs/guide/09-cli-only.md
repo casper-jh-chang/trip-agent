@@ -22,6 +22,8 @@ open trips/xiamen-2026/dist/xiamen-2026.html
 |---|---|
 | `trip init <dir>` | 新建行程目录 |
 | `trip state <dir> [--stage S --note "..."]` | 查看或更新进度 |
+| `trip doctor [--online]` | 检查环境：Python、依赖、Playwright、调研浏览器、网络，逐项 PASS / WARN / FAIL 并给出修复方法 |
+| `trip qa <dir> [--only 375x812]` | 网页验收；传行程目录时自动起本地 http 服务（R-C5），`--only` 只跑一个尺寸 |
 | `trip criteria draft\|render\|confirm <dir>` | 从偏好生成搜索标准草稿、生成确认页 `criteria.md`、用户同意后标记已确认（R-P9） |
 | `trip geocode <dir>` | 给没有坐标的图钉补坐标（Nominatim） |
 | `trip map fetch / render / routes / all <dir> [--days 1,5]` | 抓取数据 / 渲染地图 / 计算路线 / 全部 |
@@ -29,7 +31,6 @@ open trips/xiamen-2026/dist/xiamen-2026.html
 | `trip web <dir>` | 生成网页 |
 | `trip bundle <dir>` | 生成离线单文件版 |
 | `trip validate <dir>` | 数据一致性检查 |
-| `trip qa <dir 或 url>` | 网页验收 |
 | `trip compare <dir>` | 按阶段和厦门样例对比 |
 | `trip pack <dir>` | 打包部署用的 zip |
 | `trip build <dir>` | map + art post + web + bundle + validate 一次跑完 |

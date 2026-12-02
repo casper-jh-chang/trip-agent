@@ -7,4 +7,7 @@ elif [ -x "$ROOT/.venv/bin/python" ]; then
 else
   PY="python3"
 fi
+# matplotlib rebuilds its font cache on every render unless it has a writable cache folder
+export MPLCONFIGDIR="${MPLCONFIGDIR:-$ROOT/.cache/mpl}"
+mkdir -p "$MPLCONFIGDIR" 2>/dev/null
 PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m tripkit.cli "$@"

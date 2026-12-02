@@ -1,0 +1,78 @@
+"""`trip doctor`: check the environment once, before a build, instead of failing one step at a time.
+
+Every row is PASS / WARN / FAIL with the fix. FAIL means a build step cannot run; WARN means an optional
+part (browser QA, a research browser, network) is missing. Missing pieces are reported, never faked (R-D3).
+"""
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
+import sys
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PY_DEPS = ["osmnx", "geopandas", "shapely", "pyproj", "matplotlib", "networkx", "numpy", "PIL", "requests"]
+
+
+def _node_playwright():
+    """(ok, detail) for the playwright package and its Chromium build."""
+    if not shutil.which("node"):
+        return False, "node not found: install Node.js 18+ (needed only for `trip qa`)"
+    js = ("const {chromium}=require('playwright');const fs=require('fs');const p=chromium.executablePath();"
+          "console.log(JSON.stringify({p, ok: fs.existsSync(p)}))")
+    r = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        return False, "playwright not installed: run `npm i` in the repo root"
+    info = json.loads(r.stdout.strip().splitlines()[-1])
+    return (True, info["p"]) if info["ok"] else (False, "Chromium missing: run `npx playwright install chromium`")
+
+
+def rows(online=False):
+    out = []
+    add = lambda status, item, detail: out.append((status, item, detail))
+
+    v = sys.version_info
+    add("PASS" if v >= (3, 10) else "FAIL", "python", f"{sys.executable} {v.major}.{v.minor}.{v.micro}" + ("" if v >= (3, 10) else " (need 3.10+)"))
+    venv = os.path.join(ROOT, ".venv", "bin", "python")
+    if os.environ.get("TRIP_PYTHON"):
+        add("PASS", "interpreter choice", f"TRIP_PYTHON={os.environ['TRIP_PYTHON']}")
+    elif os.path.exists(venv):
+        add("PASS", "interpreter choice", f"bin/trip uses the repo .venv ({venv})")
+    else:
+        add("WARN", "interpreter choice", "no .venv in the repo: bin/trip uses python3; create one with `python3 -m venv .venv && .venv/bin/pip install -e .`")
+
+    missing = [m for m in PY_DEPS if importlib.util.find_spec(m) is None]
+    add("FAIL" if missing else "PASS", "python packages", f"missing {missing}: run `pip install -e .` with this interpreter" if missing else ", ".join(PY_DEPS))
+
+    mpl = os.environ.get("MPLCONFIGDIR", "")
+    add("PASS" if mpl and os.access(mpl, os.W_OK) else "WARN", "matplotlib cache",
+        mpl or "MPLCONFIGDIR not set: bin/trip sets it to .cache/mpl; without it every render rebuilds the font cache")
+
+    ok, detail = _node_playwright()
+    add("PASS" if ok else "WARN", "browser QA (trip qa)", detail)
+
+    research = [n for n in ("ego-browser",) if shutil.which(n)]
+    add("PASS" if research else "WARN", "research browser",
+        f"found {research[0]}" if research else "no Ego Lite on PATH: research needs a logged-in browser (Ego Lite, computer use, or your agent's browser; see skills/trip-browser/SKILL.md)")
+
+    if online:
+        for name, url in (("OpenStreetMap Overpass", "https://overpass-api.de/api/status"), ("Nominatim", "https://nominatim.openstreetmap.org/status")):
+            try:
+                urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "trip-agent doctor"}), timeout=10)
+                add("PASS", name, url)
+            except Exception as e:
+                add("WARN", name, f"unreachable ({type(e).__name__}): map fetch / geocode will fail; check network or proxy")
+    else:
+        add("WARN", "network", "not checked: run `trip doctor --online` to test OpenStreetMap and Nominatim")
+    return out
+
+
+def run(online=False):
+    rs = rows(online)
+    width = max(len(i) for _, i, _ in rs)
+    for status, item, detail in rs:
+        print(f"{status:<4}  {item:<{width}}  {detail}")
+    fails = sum(s == "FAIL" for s, _, _ in rs)
+    print(f"doctor: {fails} fail, {sum(s == 'WARN' for s, _, _ in rs)} warn")
+    return 1 if fails else 0
