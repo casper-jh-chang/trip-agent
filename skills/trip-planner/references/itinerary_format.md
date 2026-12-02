@@ -27,7 +27,7 @@
 | 字段 | 说明 |
 |---|---|
 | day, date, en, area, stay | 第几天、日期、片区英文名、片区中文名、当晚住宿 |
-| pins[] | `{n, t, lon, lat, side:"r"/"l", info:[简介, [[k, v], ...]], q?}`：n 按游览顺序从 1 开始；q 是 geocode 用的搜索词 |
+| pins[] | `{n, t, lon, lat, side:"r"/"l", info:[简介, [[k, v], ...]], q?, kind?}`：n 按游览顺序从 1 开始；q 是 geocode 用的搜索词；kind 取 landmark / food / bar / cafe / hotel / transit / other，不是第一次来时 validate 按它数每天的地标（R-P7） |
 | sched[] | `[时间, 文字, 对应的图钉编号或 null]` |
 | move[] | 交通提示，车程标"估算" |
 | hl[] | 地标插画：`{k, t, c, pin, scene, card:{time, en, p[], see[], facts[[k, v]]}}` |

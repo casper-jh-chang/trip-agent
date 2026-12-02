@@ -14,7 +14,11 @@ description: Use at the very start of planning a new trip, or whenever the trave
 
 ## 流程
 1. 新建行程目录：运行 `trip init trips/<slug>`（slug 用"目的地-年份"，比如 `xiamen-2026`），再运行 `trip state trips/<slug> --stage intake`。
-2. **第 1 轮，只问硬信息**：目的地、日期、出发地、同行人数和关系、所在时区、大交通是否已定（航班或车次、到达和离开的机场或车站、时间）。
+2. **第 1 轮，只问硬信息**：目的地、日期、出发地、同行人数和关系、所在时区、大交通是否已定（航班或车次、到达和离开的机场或车站、时间）。再加两问（R-P7）：
+   - 是不是第一次来这个城市？不是的话，上次去过哪些地方，这次愿不愿意重复去？写进 `visit`。
+   - 要不要出片：不需要、顺手拍、还是专程出片？写进 `photo_need`（none / some / high）。
+
+   这两问决定候选池怎么铺：不是第一次来时，每天最多 1 个标志性景点，其余名额给生活场景、近郊和小众地点；`photo_need` 决定"网红"属性加分还是减分（R-D14）。
 3. **第 2 轮，旅行风格**（给选项让用户选）：自然或城市、文艺 citywalk、美食为主、拍照、户外运动、历史人文、staycation（以酒店为中心）、购物；节奏是紧凑还是松弛。
 4. **第 3 轮，作息和吃喝**：起床时间、最早出门时间、要不要午休、晚上玩到几点；口味、忌口和过敏、能不能接受排队、早餐和咖啡习惯；喝不喝酒，喜欢鸡尾酒、精酿、清吧还是 live，看重什么样的装修，要不要海景位。
 5. **第 4 轮，住宿**：有没有指定酒店；是哪个酒店品牌的会员、什么等级（亚朵、全季、华住、希尔顿、凯悦、万豪、洲际等）；想住民宿、精品酒店还是连锁；必须有的设施（泳池、早餐、景观、安静、近地铁）；每晚预算；能不能接受中途换一次酒店。
@@ -26,13 +30,13 @@ description: Use at the very start of planning a new trip, or whenever the trave
 8. 写入 `preferences.json`：没回答的项填默认值（见 `references/questionnaire.md`），并把它记进 `assumptions[]`。然后运行 `trip state ... --stage v1 --note "intake done"`。
 
 **行程中途的更新**：
-- 用户说"不喜欢 X""不去 X"：加进 `exclude[]`。
+- 用户说"不喜欢 X""不去 X"：加进 `exclude[]`，同时在 `exclude_kind[]` 里标明它是一个地点（`place`）还是一整片街区（`district`）。要排除整片街区时，先问清边界，比如"芙蓉街是整条不去，还是只是不逛小吃"（R-P6）。
 - 固定日程变了：修改 `fixed_blocks[]`。
 - 然后把需要重排的天交给 trip-planner 处理。
 
 ## 规则
 - 每轮最多问 4 个问题，尽量给选项（R-P1）。
-- 用户没说过的偏好，不能当成硬约束。
+- 用户没说过的偏好，不能当成硬约束。没问到 `visit` 或 `photo_need` 时，把按什么默认值处理写进 `assumptions[]`，`trip validate` 会检查（R-P7）。
 - 时区一定要问，抢票和预约的时间都要按用户所在时区换算（R-T4）。
 
 ## 常见坑（来自厦门项目）
@@ -40,10 +44,15 @@ description: Use at the very start of planning a new trip, or whenever the trave
 - 用户中途说"不喜欢铁路公园"，之后的任何版本都不能再出现（R-P4）。
 - 用户事先已经定好酒店时，不要再海选（见 trip-hotel）。
 
+## 常见坑（来自济南测试）
+- 没问"是不是第一次来"，推荐的全是教科书景点，用户只能一个个用 `exclude` 否掉。
+- 没问出片需求，就没法判断网红店该不该进候选。
+- 用户只是不想逛芙蓉街的小吃，`exclude` 里写成了"芙蓉街"，整条街连同街上最对口的酒吧一起被排除。
+
 ## 检查清单
-- [ ] 硬信息齐全（目的地、日期、交通、时区）
+- [ ] 硬信息齐全（目的地、日期、交通、时区），并问过是否第一次来和出片需求
 - [ ] 所有冲突都已由用户确认
-- [ ] `exclude[]`、`fixed_blocks[]`、`lodging.loyalty[]` 都已结构化
+- [ ] `exclude[]`（含 `exclude_kind[]` 粒度）、`fixed_blocks[]`、`lodging.loyalty[]` 都已结构化
 - [ ] `assumptions[]` 列出了所有默认值
 - [ ] 已运行 `trip state` 并推进到 v1
 

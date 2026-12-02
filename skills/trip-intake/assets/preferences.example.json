@@ -18,8 +18,9 @@
  "limits": {"walk_km": 12, "stairs": true, "cold": "winter wind on the coast", "seasick": false, "luggage": "suitcases"},
  "must": ["鼓浪屿", "环岛路骑行", "海边日落"],
  "exclude": ["铁路文化公园"],
+ "exclude_kind": [{"name": "铁路文化公园", "kind": "place"}],
  "fixed_blocks": [],
  "deliverables": {"md": true, "web": true, "offline": true, "public": true},
  "art": {"backend": "manual", "style_reference": "skills/trip-art/assets/style_master/yanwu-v6-isometric.png"},
- "assumptions": ["返程航班时间未定，Day 5 按 12:00 从酒店出发排"]
+ "assumptions": ["返程航班时间未定，Day 5 按 12:00 从酒店出发排", "厦门这次没问是否第一次来、要不要出片（R-P7 是之后才加的），按第一次来、顺手拍处理"]
 }

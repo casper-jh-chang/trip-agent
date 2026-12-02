@@ -8,6 +8,8 @@
 | origin | 从哪里出发 | 城市名 | 必答 |
 | dates.start / end | 出发和返回日期 | YYYY-MM-DD | 必答 |
 | tz | 你现在在哪个时区 | IANA，例如 America/Chicago | 和目的地相同 |
+| visit.first_time / seen[] / repeat_ok | 是不是第一次来？上次去过哪些？这次愿不愿意重复去？ | 是 / 否；地点列表；是 / 否 | 按第一次来处理，写进 assumptions |
+| photo_need | 要不要出片 | none（不需要）、some（顺手拍）、high（专程出片） | some，写进 assumptions |
 | party.size / type | 几个人，什么关系 | 独自、情侣、朋友、家庭、带老人、带小孩 | 2，情侣或朋友 |
 | transport.mode | 大交通 | 飞机、高铁、自驾 | 必答 |
 | transport.arrive / depart | 到达和离开的站点及时间 | {station, time} | 未定，按中午到、下午走排 |
@@ -31,6 +33,7 @@
 | lodging.switch_ok | 能不能中途换一次酒店 | 是 / 否 | 是（行程跨片区时才换） |
 | limits | 身体限制 | walk_km、能否爬台阶、怕冷、怕晒、晕船、大件行李 | 每天步行 10 公里 |
 | must[] / exclude[] | 必去 / 不去 | 地点或类型 | 空 |
+| exclude_kind[] | 每个"不去"是一个地点还是一整片街区 | {name, kind: place / district} | place；district 必须当场确认边界 |
 | fixed_blocks[] | 不能动的时间段 | {date, from, to, what} | 空 |
 | deliverables | 要哪些产出 | md / web / offline / public | md + web + offline，不公开 |
 | art.backend | 景点模型图怎么生成 | api / browser / manual / svg | 有 API key 用 api；否则有 ChatGPT 账号用 browser；都没有用 manual；不想要配图用 svg |
@@ -39,3 +42,4 @@
 - 预算每晚 300 元，却要"海景 + 泳池"：给出两个选项，提高预算，或者放弃海景。
 - 节奏选了紧凑，起床时间却是 10:00：问用户以哪个为准。
 - 带小孩，每天步行超过 12 公里：建议降低步行量。
+- 不是第一次来，`must[]` 里却全是标志性景点：问用户是想重温，还是换成生活场景和近郊。
