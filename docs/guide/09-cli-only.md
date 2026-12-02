@@ -22,6 +22,7 @@ open trips/xiamen-2026/dist/xiamen-2026.html
 |---|---|
 | `trip init <dir>` | 新建行程目录 |
 | `trip state <dir> [--stage S --note "..."]` | 查看或更新进度 |
+| `trip weather <dir>` | 出发前 7 天以内取天气预报，更远的取过去 10 年同期均值并注明（Open-Meteo，免费、不需要密钥） |
 | `trip doctor [--online]` | 检查环境：Python、依赖、Playwright、调研浏览器、网络，逐项 PASS / WARN / FAIL 并给出修复方法 |
 | `trip qa <dir> [--only 375x812]` | 网页验收；传行程目录时自动起本地 http 服务（R-C5），`--only` 只跑一个尺寸 |
 | `trip criteria draft\|render\|confirm <dir>` | 从偏好生成搜索标准草稿、生成确认页 `criteria.md`、用户同意后标记已确认（R-P9） |

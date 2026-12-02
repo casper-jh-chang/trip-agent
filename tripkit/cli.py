@@ -5,6 +5,7 @@
   trip state <trip_dir> [--stage S --version N --pending "a|b" --note "..."]
   trip criteria draft|render|confirm <trip_dir>   search criteria from preferences (R-P9)
   trip geocode <trip_dir>                 fill missing pin coordinates (Nominatim)
+  trip weather <trip_dir>                 forecast within 7 days, historical average beyond (Open-Meteo, R-T7)
   trip map fetch <trip_dir> [--cache DIR] [--coast FILE]
   trip map render <trip_dir> [--days 1,5]
   trip map routes <trip_dir> [--days 1,5]
@@ -43,6 +44,7 @@ def main(argv=None):
     p = sub.add_parser("state"); p.add_argument("dir"); p.add_argument("--stage"); p.add_argument("--version"); p.add_argument("--pending"); p.add_argument("--note")
     p = sub.add_parser("criteria"); p.add_argument("action", choices=["draft", "render", "confirm"]); p.add_argument("dir")
     p = sub.add_parser("geocode"); p.add_argument("dir")
+    p = sub.add_parser("weather"); p.add_argument("dir")
     p = sub.add_parser("map"); p.add_argument("action", choices=["fetch", "render", "routes", "all"]); p.add_argument("dir")
     p.add_argument("--days"); p.add_argument("--cache"); p.add_argument("--coast")
     p = sub.add_parser("art"); p.add_argument("action", choices=["prompts", "ingest", "post", "qc", "gallery"]); p.add_argument("dir"); p.add_argument("inbox", nargs="?")
@@ -91,6 +93,8 @@ def main(argv=None):
             criteria.draft(t); criteria.render(t)
         else:
             getattr(criteria, a.action)(t)
+    elif a.cmd == "weather":
+        from . import weather; print(weather.markdown(weather.build(t)))
     elif a.cmd == "geocode":
         from .misc import geocode_missing; geocode_missing(t)
     elif a.cmd == "map":
