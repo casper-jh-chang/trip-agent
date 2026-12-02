@@ -72,6 +72,7 @@ description: Use to collect and verify information about attractions, restaurant
 11. **交出筛选清单**：把 keep 和 drop 一起交给 trip-planner，每个候选带 `score_breakdown`。drop 的理由要写到让用户能判断"这家我其实想去"。
 
 ## 规则
+- 调研时的截图只存在 `sources/` 里当证据，不进网页，也不拿帖子里的图当配图（R-A6）。
 - R-D1 到 R-D14 全部适用。R-D11–D14 见上面第 6–9 步；R-D1–D10 是：只用用户自己的账号，不替用户输入密码，不点赞、评论、关注；遇到验证就交给用户；每个数据都带来源和查询日期；限速。
 - 遇到登录墙、扫码或验证码，立刻停下，交给用户。用户回复"继续"后，**在同一个浏览器会话里恢复**，不要另开新会话绕过（见 `skills/trip-browser/references/login_handoff.md`）。
 

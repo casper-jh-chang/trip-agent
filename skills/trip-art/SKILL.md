@@ -46,6 +46,7 @@ description: Use to create the isometric miniature model images of landmarks sho
 8. **写来源**：在 `itinerary.notes.art_credit` 里如实写明用的是哪个模型，比如"由 ChatGPT 图像生成"（R-A4）。
 
 ## 规则
+- 不用社媒或搜索结果里的照片当配图，网页只放这里生成的模型图，或用户自己拍的、可公开使用的图（R-A6）。参考照片只用来帮助写画面要点，不放进网页。
 - API key 不写进仓库、日志或 manifest。`browser` 方式只用用户自己的账号，每张图都开新对话（R-D1、R-D8）。
 - 改了行程时，只补新增地标的图，已经审核通过的图不动。
 
