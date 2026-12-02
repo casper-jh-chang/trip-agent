@@ -62,7 +62,7 @@ def all_pins(itin):
 
 
 def pins_outside(itin, bbox):
-    """[(day, n, title)] for every pin with coordinates outside bbox [W, S, E, N]."""
+    """Pins outside bbox [W, S, E, N] as (day, n, title); pins without coordinates are skipped."""
     W, S, E, N = bbox
     return [(d["day"], p["n"], p.get("t", "")) for d in itin["days"] for p in d["pins"]
             if isinstance(p.get("lon"), (int, float)) and isinstance(p.get("lat"), (int, float))
@@ -70,7 +70,6 @@ def pins_outside(itin, bbox):
 
 
 def require_inside(itin, bbox, what, fix):
-    """Stop the build when pins fall outside the area the street graph covers (R-D15)."""
     out = pins_outside(itin, bbox)
     if out:
         pins = "; ".join(f"day {d} pin {n} {t}" for d, n, t in out)

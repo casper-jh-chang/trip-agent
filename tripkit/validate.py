@@ -9,31 +9,33 @@ import os
 import re
 
 from .candidates import Ctx, candidate_warnings
-from .misc import km
+from .misc import km_between
 from .trip import Trip
 
 BUSINESS_KINDS = {"hotel", "food", "bar", "cafe"}
-BUSINESS_WORDS = re.compile(r"酒店|宾馆|民宿|客栈|饭店|餐厅|菜馆|面馆|咖啡|酒吧|酒馆|店$|馆$")
+BUSINESS_WORDS = re.compile(r"酒店|宾馆|民宿|客栈|饭店|餐厅|菜馆|面馆|咖啡|酒吧|酒馆|店$")
 ISOLATED_KM = 30
+IS_PLACE, IN_DISTRICT, NAMED_AFTER, CONTAINS = "is_place", "in_district", "named_after", "contains"
 
 
 def exclude_hit(pin, name, kind):
-    """'error' when the pin is the excluded place, 'warn' when it only shares the name, None otherwise (R-P4, R-P6)."""
-    title = pin.get("t", "")
+    """How a pin relates to one exclude[] entry (R-P4, R-P6), or None when it does not mention it."""
+    title = str(pin.get("t", ""))
     if name not in title:
         return None
+    if re.split(r"[（(]", title)[0].strip() == name:
+        return IS_PLACE
     if kind == "district":
-        return "warn"
-    business = pin.get("kind") in BUSINESS_KINDS or BUSINESS_WORDS.search(title)
-    if re.split(r"[ ·（(]", title)[0] == name and not business:
-        return "error"
-    return None if business else "warn"
+        return IN_DISTRICT
+    if pin.get("kind") in BUSINESS_KINDS or BUSINESS_WORDS.search(title):
+        return NAMED_AFTER
+    return CONTAINS
 
 
 def consistency_issues(trip: Trip, itin, prefs):
     errs, warns = [], []
-    excl = [x for x in prefs.get("exclude", []) if isinstance(x, str) and x]
-    kinds = {e.get("name"): e.get("kind") for e in prefs.get("exclude_kind", []) if isinstance(e, dict)}
+    excl = [x for x in (prefs.get("exclude") or []) if isinstance(x, str) and x]
+    kinds = {e.get("name"): e.get("kind") for e in (prefs.get("exclude_kind") or []) if isinstance(e, dict)}
     for d in itin["days"]:
         ns = [p["n"] for p in d["pins"]]
         if ns != list(range(1, len(ns) + 1)):
@@ -47,11 +49,11 @@ def consistency_issues(trip: Trip, itin, prefs):
                 warns.append(f"day {d['day']} pin {p['n']}: intro should be two sentences or fewer")
             for x in excl:
                 hit = exclude_hit(p, x, kinds.get(x, "place"))
-                if hit == "error":
+                if hit == IS_PLACE:
                     errs.append(f"day {d['day']} pin {p['n']} '{p['t']}' matches excluded '{x}'")
-                elif hit == "warn" and kinds.get(x) == "district":
+                elif hit == IN_DISTRICT:
                     warns.append(f"day {d['day']} pin {p['n']} '{p['t']}' is in excluded district '{x}'; ask the traveller whether the whole district is off (R-P6)")
-                elif hit == "warn":
+                elif hit == CONTAINS:
                     warns.append(f"day {d['day']} pin {p['n']} '{p['t']}' contains excluded '{x}'; check it is a different place")
         for s in d.get("sched", []):
             if s[2] is not None and s[2] not in ns:
@@ -69,7 +71,7 @@ def consistency_issues(trip: Trip, itin, prefs):
            if isinstance(p.get("lon"), (int, float)) and isinstance(p.get("lat"), (int, float))]
     for day, n, xy in pts:
         others = [o for dd, nn, o in pts if (dd, nn) != (day, n)]
-        if others and min(km(xy, o) for o in others) > ISOLATED_KM:
+        if others and min(km_between(xy, o) for o in others) > ISOLATED_KM:
             warns.append(f"day {day} pin {n} is isolated: over {ISOLATED_KM} km from every other pin (wrong geocode?)")
     md = trip.p("roadbook.md")
     if os.path.exists(md):

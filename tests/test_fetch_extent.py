@@ -1,4 +1,4 @@
-"""Guards against Jinan's silent 0.3 km route (T1 / R-D15): fetch_bbox's north edge was 36.695, the two
+"""Guards against Jinan's silent 0.3 km route (R-D15): fetch_bbox's north edge was 36.695, the two
 Zhangqiu pins (36.6967, 36.7203) lay outside it, both snapped to the same edge node, and nothing failed.
 That cost a 15-minute refetch. Pins outside the fetched area must stop the build before any download
 or routing, including when the itinerary changes after a fetch and the cached graph is reused.
@@ -66,3 +66,18 @@ def test_map_all_reuses_a_cached_graph_that_covers_the_pins(copy_trip, monkeypat
     monkeypatch.setattr(routes, "build", lambda *a: calls.append("routes"))
     cli.main(["map", "all", t])
     assert calls == ["render", "routes"]
+
+
+def test_legacy_build_is_checked_against_the_graph_it_actually_has(copy_trip, monkeypatch):
+    """A build from before fetch_bbox.json existed: widening map.fetch_bbox must not hide that the cached graph is smaller."""
+    import pickle
+    import networkx as nx
+    t = copy_trip(JINAN)
+    g = nx.MultiDiGraph()
+    g.add_node(1, x=116.97, y=36.61); g.add_node(2, x=117.10, y=36.69)  # graph stops south of Zhangqiu
+    with open(os.path.join(t, "build", "graph.pkl"), "wb") as f:
+        pickle.dump(g, f)
+    open(os.path.join(t, "build", "osm.pkl"), "wb").close()
+    assert not osm.cache_covers_pins(Trip(t))
+    with pytest.raises(SystemExit):
+        routes.build(Trip(t))

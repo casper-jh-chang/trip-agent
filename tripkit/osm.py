@@ -42,9 +42,16 @@ def fetched_bbox_path(trip: Trip):
 
 
 def fetched_bbox(trip: Trip):
-    """The extent the cached graph was fetched for; builds made before this file existed fall back to the itinerary's."""
+    """The extent the cached graph really covers: the recorded fetch box, else the cached graph's node bounds."""
     p = fetched_bbox_path(trip)
-    return json.load(open(p)) if os.path.exists(p) else fetch_bbox(trip.itinerary)
+    if os.path.exists(p):
+        return json.load(open(p))
+    g = os.path.join(trip.build, "graph.pkl")
+    if os.path.exists(g) and os.path.getsize(g):
+        nodes = pickle.load(open(g, "rb")).nodes(data=True)
+        xs, ys = [d["x"] for _, d in nodes], [d["y"] for _, d in nodes]
+        return [min(xs), min(ys), max(xs), max(ys)]
+    return fetch_bbox(trip.itinerary)
 
 
 def cache_covers_pins(trip: Trip):
