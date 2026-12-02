@@ -1,5 +1,7 @@
 # trip-agent
 
+[English](./README_en.md) · 中文
+
 **用任何 coding agent，像本地朋友帮你做攻略那样规划一次旅行。**
 
 它在小红书、点点、大众点评、携程上做真实调研，筛掉营销帖和宰客店；帮你选酒店、排路书；最后生成一个翻页地图网页：沿真实街道的路线、可以翻开的景点卡片、手机离线可用，还能一键部署。
@@ -37,7 +39,17 @@ npm i && npx playwright install chromium                 # 可选：网页自动
 1. 在仓库目录里打开你的 agent，告诉它：**"请先读 AGENTS.md"**。
 2. 说出你的旅行，比如：**"帮我规划 3 月去泉州 4 天，两个人，喜欢老街和小吃，要网页和离线版"**。
 
-agent 会从偏好问卷开始，依次做调研、选酒店、写路书、生成网页，每个确认点都会停下来问你。第一次用的话，[使用教程](./docs/guide/README.md) 会带你完整走一遍。
+agent 会从偏好问卷开始，依次做调研、选酒店、写路书、生成网页，每个确认点都会停下来问你：
+
+```mermaid
+flowchart LR
+  A[问你的偏好] --> B[定搜索标准<br/>你确认后才开始]
+  B --> C[排每天的骨架]
+  C --> D[调研和选酒店]
+  D --> E[自动检查]
+  E --> F[地图网页]
+```
+第一次用的话，[使用教程](./docs/guide/README.md) 会带你完整走一遍。
 
 ## 组成
 
@@ -55,6 +67,5 @@ agent 会从偏好问卷开始，依次做调研、选酒店、写路书、生�
 - 网页公开部署会暴露你的出行日期和酒店，部署前会征求你的同意。
 
 ## 参与贡献与许可
-- 欢迎提 Issue 和 PR。新增的规则请附上当时被纠正的场景，同时写进 `docs/RULES.md` 和对应的 SKILL.md。
-- 改网页模板后请跑通 `trip qa`；改数据格式后请同步更新 `schemas/` 和 `examples/`。
+- 欢迎提 Issue 和 PR，做法见 [CONTRIBUTING.md](./CONTRIBUTING.md)，更新记录见 [CHANGELOG.md](./CHANGELOG.md)。
 - 许可：MIT。地图主题和道路样式来自 [maptoposter](https://github.com/originalankur/maptoposter)（MIT），地图数据 © OpenStreetMap 贡献者（ODbL）。

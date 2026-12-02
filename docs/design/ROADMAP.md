@@ -73,7 +73,7 @@
 - [x] **结构化预算**：数字 + 类别 + 来源，总结页自动生成明细
 - [x] **配图规则**：禁止拿搜索结果首图当配图（肖像权、版权）
 - [x] **Docker 镜像**（可选安装方式，保留 pip；2026-12-02 做了 Dockerfile、qa 版、CI 里构建并在镜像里跑检查、教程第 11 页。**没有发布到 ghcr.io**，发布属于对外发布，要用户同意；多架构构建也留到发布时再做）：只放确定性步骤（map、web、bundle、art post/qc、validate、qa、compare），调研和选酒店不进容器；多架构（amd64 + arm64）推 ghcr.io；教程加一页
-- [ ] **仓库门面**：`.env.example`、CONTRIBUTING、PR 模板、CHANGELOG、README 加 mermaid 流程图、英文 README
+- [x] **仓库门面**：`.env.example`、CONTRIBUTING、PR 模板、CHANGELOG、README 加 mermaid 流程图、英文 README
 
 ### P3 · 记录，暂不排期
 - [ ] T2 绕行告警（#21）、T4 高德 / 百度地理编码（#20）
