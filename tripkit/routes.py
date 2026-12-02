@@ -15,14 +15,17 @@ import pickle
 
 from .geo import Proj
 from .render import road_class, sea_polygon
-from .trip import Trip, require_inside
+from .trip import Trip, load_cache, require_inside
 
 BAD = {"motorway", "motorway_link", "trunk", "trunk_link"}
 
 
 def build(trip: Trip, days=None):
     from .osm import fetched_bbox
-    require_inside(trip.itinerary, fetched_bbox(trip), "the fetched street graph", "Run `trip map fetch` again so the graph covers every pin.")
+    fb = fetched_bbox(trip)
+    if fb is None:
+        load_cache(trip, "graph.pkl")  # exits with the reason and the fix
+    require_inside(trip.itinerary, fb, "the fetched street graph", "Run `trip map fetch` again so the graph covers every pin.")
     import networkx as nx
     import osmnx as ox
     from shapely.geometry import box, LineString, Point
@@ -31,9 +34,9 @@ def build(trip: Trip, days=None):
     itin = trip.itinerary
     proj = Proj.from_json(os.path.join(trip.build, "proj.json"))
     meta = json.load(open(os.path.join(trip.build, "meta.json")))
-    OSM = pickle.load(open(os.path.join(trip.build, "osm.pkl"), "rb"))
+    OSM = load_cache(trip, "osm.pkl")
     SEA = sea_polygon(trip, proj).iloc[0]
-    G = pickle.load(open(os.path.join(trip.build, "graph.pkl"), "rb"))
+    G = load_cache(trip, "graph.pkl")
     GP = ox.project_graph(G, to_crs=proj.epsg)
     hw = lambda h: set(h) if isinstance(h, list) else {h}
     GP.remove_edges_from([(u, v, k) for u, v, k, dd in GP.edges(keys=True, data=True) if hw(dd.get("highway")) & BAD])

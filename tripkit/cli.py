@@ -14,7 +14,7 @@
   trip web <trip_dir>                     build site/index.html
   trip bundle <trip_dir>                  single offline html in dist/
   trip validate <trip_dir>                consistency checks
-  trip build <trip_dir>                   map all + art post + web + bundle + validate
+  trip build <trip_dir> [--days 2,3]      map all + art post + web + bundle + validate (--days: only those days' maps)
   trip qa <trip_dir|url> [--out FILE]     browser acceptance tests (needs node + playwright)
   trip pack <trip_dir>                    zip site/ for deploy
   trip compare <trip_dir> [--golden DIR]  score each stage against the Xiamen example
@@ -46,8 +46,9 @@ def main(argv=None):
     p = sub.add_parser("map"); p.add_argument("action", choices=["fetch", "render", "routes", "all"]); p.add_argument("dir")
     p.add_argument("--days"); p.add_argument("--cache"); p.add_argument("--coast")
     p = sub.add_parser("art"); p.add_argument("action", choices=["prompts", "ingest", "post", "qc", "gallery"]); p.add_argument("dir"); p.add_argument("inbox", nargs="?")
-    for c in ("web", "bundle", "validate", "pack", "build"):
+    for c in ("web", "bundle", "validate", "pack"):
         p = sub.add_parser(c); p.add_argument("dir")
+    p = sub.add_parser("build"); p.add_argument("dir"); p.add_argument("--days", help="only re-render and re-route these days, e.g. 2,3")
     p = sub.add_parser("compare"); p.add_argument("dir"); p.add_argument("--golden", default=os.path.join(ROOT, "examples", "xiamen-2026", "trip"))
     p = sub.add_parser("qa"); p.add_argument("target"); p.add_argument("--out"); p.add_argument("--sizes", default="1440x900,1280x800,762x842,375x812")
     p.add_argument("--only", help="one size, e.g. 375x812 (shortcut for --sizes)")
@@ -120,7 +121,8 @@ def main(argv=None):
     elif a.cmd == "build":
         from . import osm, render, routes, art, web, bundle, validate
         if not osm.cache_covers_pins(t): osm.fetch(t)
-        render.render_all(t); routes.build(t)
+        days = days_arg(a.days)
+        render.render_all(t, days); routes.build(t, days)
         if os.path.isdir(t.p("art", "inbox")): art.post(t)
         web.build(t); bundle.build(t); validate.check(t)
 

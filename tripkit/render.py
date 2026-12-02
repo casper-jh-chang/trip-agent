@@ -11,7 +11,7 @@ import pickle
 import numpy as np
 
 from .geo import Proj
-from .trip import Trip, render_bbox, day_frame
+from .trip import Trip, render_bbox, day_frame, load_cache
 
 HERE = os.path.dirname(__file__)
 RANK = [("motorway", ["motorway", "motorway_link"], 1.2), ("primary", ["trunk", "trunk_link", "primary", "primary_link"], 1.0),
@@ -36,7 +36,10 @@ def sea_polygon(trip: Trip, proj: Proj):
     """Sea polygon in metres for the overview bbox (cached in build/sea.pkl)."""
     cache = os.path.join(trip.build, "sea.pkl")
     if os.path.exists(cache):
-        return pickle.load(open(cache, "rb"))
+        try:
+            return pickle.load(open(cache, "rb"))
+        except Exception:
+            pass  # sea.pkl is derived from coast.json: rebuild it below
     import geopandas as gpd
     from shapely.geometry import LineString, box
     from shapely.ops import linemerge, unary_union, polygonize
@@ -89,7 +92,7 @@ def render_all(trip: Trip, days=None, overview=True, wpx=6000):
     itin = trip.itinerary
     proj = Proj(render_bbox(itin), wpx)
     proj.to_json(os.path.join(trip.build, "proj.json"))
-    D = pickle.load(open(os.path.join(trip.build, "osm.pkl"), "rb"))
+    D = load_cache(trip, "osm.pkl")
     sea_g = sea_polygon(trip, proj)
     t = theme(itin.get("map", {}).get("theme", "copper_patina"))
     mapdir = os.path.join(trip.site, "map"); os.makedirs(mapdir, exist_ok=True)

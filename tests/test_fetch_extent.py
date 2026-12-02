@@ -81,3 +81,42 @@ def test_legacy_build_is_checked_against_the_graph_it_actually_has(copy_trip, mo
     assert not osm.cache_covers_pins(Trip(t))
     with pytest.raises(SystemExit):
         routes.build(Trip(t))
+
+
+# Jinan's build cache was written by another environment's pandas and could not be read here:
+# the build died with a NotImplementedError from deep inside pandas.
+def test_unreadable_cache_explains_how_to_fix_it(copy_trip):
+    from tripkit import render
+    t = copy_trip(JINAN)
+    with open(os.path.join(t, "build", "fetch_bbox.json"), "w") as f:
+        json.dump(load(t, "itinerary.json")["map"]["fetch_bbox"], f)
+    for name in ("osm.pkl", "graph.pkl"):
+        with open(os.path.join(t, "build", name), "wb") as f:
+            f.write(b"written by another library version")
+    for step in (render.render_all, routes.build):
+        with pytest.raises(SystemExit) as e:
+            step(Trip(t))
+        assert "trip map fetch" in str(e.value)
+
+
+def test_unreadable_legacy_graph_means_refetch(copy_trip):
+    t = copy_trip(JINAN)
+    for name in ("osm.pkl", "graph.pkl"):
+        with open(os.path.join(t, "build", name), "wb") as f:
+            f.write(b"written by another library version")
+    assert not osm.cache_covers_pins(Trip(t))
+
+
+def test_build_days_rebuilds_only_those_days(copy_trip, monkeypatch):
+    from tripkit import cli, render, web, bundle, validate
+    t = copy_trip(JINAN)
+    calls = []
+    monkeypatch.setattr(osm, "cache_covers_pins", lambda trip: True)
+    monkeypatch.setattr(render, "render_all", lambda trip, days=None: calls.append(("render", days)))
+    monkeypatch.setattr(routes, "build", lambda trip, days=None: calls.append(("routes", days)))
+    monkeypatch.setattr(web, "build", lambda trip: calls.append(("web", None)))
+    monkeypatch.setattr(bundle, "build", lambda trip: calls.append(("bundle", None)))
+    monkeypatch.setattr(validate, "check", lambda trip: calls.append(("validate", None)) or ([], []))
+    cli.main(["build", t, "--days", "2,3"])
+    assert calls[:2] == [("render", [2, 3]), ("routes", [2, 3])]
+    assert [c[0] for c in calls[2:]] == ["web", "bundle", "validate"]

@@ -49,14 +49,18 @@ def fetched_bbox(trip: Trip):
         return json.load(open(p))
     g = os.path.join(trip.build, "graph.pkl")
     if os.path.exists(g) and os.path.getsize(g):
-        nodes = pickle.load(open(g, "rb")).nodes(data=True)
+        try:
+            nodes = pickle.load(open(g, "rb")).nodes(data=True)
+        except Exception:
+            return None  # unreadable (another library version): treat as not covering, so it gets refetched
         xs, ys = [d["x"] for _, d in nodes], [d["y"] for _, d in nodes]
         return [min(xs), min(ys), max(xs), max(ys)]
     return fetch_bbox(trip.itinerary)
 
 
 def cache_covers_pins(trip: Trip):
-    return os.path.exists(os.path.join(trip.build, "osm.pkl")) and not pins_outside(trip.itinerary, fetched_bbox(trip))
+    fb = fetched_bbox(trip)
+    return fb is not None and os.path.exists(os.path.join(trip.build, "osm.pkl")) and not pins_outside(trip.itinerary, fb)
 
 
 def fetch(trip: Trip, cache=None, coast_file=None):

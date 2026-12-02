@@ -33,7 +33,7 @@ open trips/xiamen-2026/dist/xiamen-2026.html
 | `trip validate <dir>` | 数据一致性检查 |
 | `trip compare <dir>` | 按阶段和厦门样例对比 |
 | `trip pack <dir>` | 打包部署用的 zip |
-| `trip build <dir>` | map + art post + web + bundle + validate 一次跑完 |
+| `trip build <dir> [--days 2,3]` | map + art post + web + bundle + validate 一次跑完；改了某几天时加 `--days`，只重画那几天的地图和路线（厦门实测：整份 21 秒，只重建一天 6 秒） |
 
 ---
 ← [修改行程与断点续跑](./08-revise-and-resume.md) · [目录](./README.md) · [常见问题 · 负责任地使用](./10-faq.md) →

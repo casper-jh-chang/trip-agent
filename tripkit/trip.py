@@ -10,6 +10,7 @@ trips/<slug>/
 """
 import json
 import os
+import pickle
 from dataclasses import dataclass
 
 
@@ -55,6 +56,19 @@ class Trip:
     @property
     def slug(self):
         return self.itinerary.get("slug") or os.path.basename(os.path.abspath(self.root))
+
+
+def load_cache(trip, name):
+    """Read build/<name>. A cache written by another version of pandas / geopandas / osmnx cannot be unpickled."""
+    path = os.path.join(trip.build, name)
+    try:
+        with open(path, "rb") as f:
+            return pickle.load(f)
+    except FileNotFoundError:
+        raise SystemExit(f"{path} is missing: run `trip map fetch {trip.root}` first.")
+    except Exception as e:
+        raise SystemExit(f"{path} cannot be read here ({type(e).__name__}); it was probably written by another version of the map libraries. "
+                         f"Run `trip map fetch {trip.root}` to rebuild it.")
 
 
 def all_pins(itin):
