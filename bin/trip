@@ -1,5 +1,12 @@
 #!/usr/bin/env bash
-# trip-agent command line. Uses $TRIP_PYTHON if set, else python3.
+# trip-agent command line.
+# Interpreter: $TRIP_PYTHON if set, else the repo's .venv if it exists, else python3.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PY="${TRIP_PYTHON:-python3}"
+if [ -n "$TRIP_PYTHON" ]; then
+  PY="$TRIP_PYTHON"
+elif [ -x "$ROOT/.venv/bin/python" ]; then
+  PY="$ROOT/.venv/bin/python"
+else
+  PY="python3"
+fi
 PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m tripkit.cli "$@"

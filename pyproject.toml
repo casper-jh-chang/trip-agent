@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trip-agent"
+version = "0.2.0"
+description = "Agent-agnostic skills and deterministic tools for planning trips in mainland China"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "jsonschema>=4.21"]
+
+[project.scripts]
+# Works from an editable install (pip install -e .), which keeps skills/ and examples/ next to tripkit/.
+trip = "tripkit.cli:main"
+
+[tool.setuptools]
+packages = ["tripkit"]
+
+[tool.setuptools.package-data]
+tripkit = ["templates/*", "themes/*.json", "qa/*"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

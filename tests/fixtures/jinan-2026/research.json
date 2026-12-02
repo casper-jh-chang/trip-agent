@@ -1,0 +1,414 @@
+{
+ "queried": "2026-12-01",
+ "places": [
+  {
+   "name": "顺福烧烤（经七路店）",
+   "type": "烧烤",
+   "area": "杆石桥",
+   "day_hint": 2,
+   "verdict": "keep",
+   "reason": "点评 4.7 分 4681 条、市中区烧烤销量榜第 1，在营业；点点列为本地人复购店",
+   "xhs": [
+    {
+     "url": "",
+     "quote": "炭火羊肉串肉质扎实",
+     "signal": "real"
+    }
+   ],
+   "dianping": {
+    "score": 4.7,
+    "reviews": 4681,
+    "price": 73,
+    "hours": "查询当天 16:00 开门",
+    "tags": [
+     "蒜瓣肉火候精准 43",
+     "肥瘦相间羊肉 44",
+     "环境干净卫生 991"
+    ],
+    "quotes": []
+   },
+   "address": "经七路 247 号",
+   "lon": 116.9999,
+   "lat": 36.6572
+  },
+  {
+   "name": "连枝（鞭指巷店）",
+   "type": "精酿酒吧",
+   "area": "泉城路",
+   "day_hint": 2,
+   "verdict": "keep",
+   "reason": "点评 4.8 分 731 条、无烟区与吸烟区分隔 78 条，在营业；点点列为本地人下班去处",
+   "xhs": [
+    {
+     "url": "",
+     "quote": "10+ 酒头",
+     "signal": "real"
+    }
+   ],
+   "dianping": {
+    "score": 4.8,
+    "reviews": 731,
+    "price": 70,
+    "hours": "查询当天 18:00 开门",
+    "tags": [
+     "无烟区与吸烟区分隔 78",
+     "酒水性价比高 17"
+    ],
+    "quotes": []
+   },
+   "address": "鞭指巷 103 号",
+   "lon": 117.0139,
+   "lat": 36.6658
+  },
+  {
+   "name": "不贵酒馆",
+   "type": "酒馆",
+   "area": "大明湖",
+   "day_hint": 1,
+   "verdict": "keep",
+   "reason": "点评 4.5 分 241 条、适合独自一人 9 条，在营业；在大明湖商圈酒吧好评榜第 6",
+   "xhs": [
+    {
+     "url": "",
+     "quote": "安安静静踏踏实实喝一杯",
+     "signal": "real"
+    }
+   ],
+   "dianping": {
+    "score": 4.5,
+    "reviews": 241,
+    "price": 56,
+    "hours": "查询当天 18:00 开门",
+    "tags": [
+     "适合独自一人 9",
+     "高性价比酒馆 18"
+    ],
+    "quotes": []
+   },
+   "address": "县西巷 2 号新坊巷 121 号",
+   "lon": 117.0219,
+   "lat": 36.6716
+  },
+  {
+   "name": "广源居鲁菜馆（大明湖店）",
+   "type": "鲁菜",
+   "area": "大明湖",
+   "day_hint": 1,
+   "verdict": "keep",
+   "reason": "小红书家庭小店实拍（5 桌、男主掌勺、一人食友好）+ 点评 4.8 分 1177 条在营业；有 1 篇拔草说招牌外菜品一般",
+   "xhs": [
+    {
+     "url": "https://www.xiaohongshu.com/search_result/6af1aecf000000003501d241",
+     "quote": "能感觉到大厨水平在线",
+     "signal": "real"
+    },
+    {
+     "url": "https://www.xiaohongshu.com/search_result/693d3115000000001b021dd7",
+     "quote": "大可不必，吃点好的吧",
+     "signal": "mixed"
+    }
+   ],
+   "dianping": {
+    "url": "https://www.dianping.com/shop/k37jHIm5JB8dlbef",
+    "score": 4.8,
+    "reviews": 1177,
+    "price": 67,
+    "hours": "查询当天 11:00 开门",
+    "tags": [
+     "老板现炒现做 66",
+     "大厅四张桌子 25",
+     "九转大肠腰花正宗 11"
+    ],
+    "quotes": [
+     "大厅四张桌子"
+    ]
+   },
+   "address": "院后街 33 号（县西巷荷芳里停车场西行，胡同里）",
+   "lon": null,
+   "lat": null
+  },
+  {
+   "name": "有趣咖啡商店",
+   "type": "咖啡",
+   "area": "老城",
+   "day_hint": 1,
+   "verdict": "keep",
+   "reason": "点评 4.8 分 287 条、大明湖商圈咖啡口味榜第 3，在营业；小红书有搬迁后的实拍",
+   "xhs": [
+    {
+     "url": "https://www.xiaohongshu.com/search_result/6a54c63f000000001503d4db",
+     "date": "07-13",
+     "quote": "位置在省府往西走一点点",
+     "signal": "real"
+    }
+   ],
+   "dianping": {
+    "url": "https://www.dianping.com/shop/",
+    "score": 4.8,
+    "reviews": 287,
+    "price": 26,
+    "hours": "查询当天 12:00 开门",
+    "tags": [
+     "店内环境整洁舒适 10",
+     "豆子现磨 3"
+    ],
+    "quotes": []
+   },
+   "address": "泉城路街道泮壁街 4-3 号",
+   "lon": null,
+   "lat": null
+  },
+  {
+   "name": "亮亮面馆（小吃城店）",
+   "type": "面馆",
+   "area": "英雄山",
+   "day_hint": 2,
+   "verdict": "keep",
+   "reason": "点评 4.3 分 2898 条、市中区粉面馆好评榜第 1；小红书锐评帖实测猪肘汤面与番茄牛肉面都推荐",
+   "xhs": [
+    {
+     "url": "https://www.xiaohongshu.com/search_result/6a4b1374000000001700af68",
+     "quote": "猪肘面不能搅",
+     "signal": "real"
+    }
+   ],
+   "dianping": {
+    "url": "https://www.dianping.com/shop/",
+    "score": 4.3,
+    "reviews": 2898,
+    "price": 23,
+    "hours": "查询当天 07:00-21:00",
+    "tags": [
+     "猪肘汤面招牌菜 639",
+     "排队时间 279",
+     "汤底鲜美浓郁 150"
+    ],
+    "quotes": []
+   },
+   "address": "经十一路 34 号中华名优小吃城内",
+   "lon": null,
+   "lat": null
+  },
+  {
+   "name": "窦十八咖啡与巧克力（筐市街五龙潭店）",
+   "type": "咖啡",
+   "area": "老城",
+   "day_hint": 2,
+   "verdict": "keep",
+   "reason": "点评 4.8 分 763 条、济南咖啡口味榜第 1，在营业",
+   "xhs": [
+    {
+     "url": "https://www.xiaohongshu.com/search_result/68a1606d000000001c0343f2",
+     "quote": "济南咖啡地图第三期",
+     "signal": "real"
+    }
+   ],
+   "dianping": {
+    "url": "https://www.dianping.com/shop/",
+    "score": 4.8,
+    "reviews": 763,
+    "price": 42,
+    "hours": "查询当天 10:00 开门",
+    "tags": [
+     "隐藏宝藏小店 72",
+     "新品荔枝冰美式 27"
+    ],
+    "quotes": []
+   },
+   "address": "筐市街 7-3 号（五龙潭园区西门）",
+   "lon": null,
+   "lat": null
+  },
+  {
+   "name": "丄船 Barcaptain",
+   "type": "酒吧",
+   "area": "老城",
+   "day_hint": 2,
+   "verdict": "keep",
+   "reason": "点评 4.9 分 198 条、济南酒吧好评榜第 1，18:30 开门；小红书有开店实拍和「好喝」评论",
+   "xhs": [
+    {
+     "url": "https://www.xiaohongshu.com/search_result/688dc8f3000000002501a539",
+     "date": "2025-08-02",
+     "quote": "好喝",
+     "signal": "real"
+    }
+   ],
+   "dianping": {
+    "url": "https://www.dianping.com/shop/",
+    "score": 4.9,
+    "reviews": 198,
+    "price": 105,
+    "hours": "查询当天 18:30 开门",
+    "tags": [
+     "调酒技术专业 18",
+     "氛围如同上船 15"
+    ],
+    "quotes": []
+   },
+   "address": "泉城路街道金菊巷 18 号",
+   "lon": null,
+   "lat": null
+  },
+  {
+   "name": "老甄家菜馆（明水古城店）",
+   "type": "鲁菜",
+   "area": "章丘",
+   "day_hint": 3,
+   "verdict": "keep",
+   "reason": "点评 4.6 分 722 条、章丘鲁菜打卡人气榜第 3，在营业；小红书炒鸡帖评论区有人反映服务态度差",
+   "xhs": [
+    {
+     "url": "https://www.xiaohongshu.com/search_result/6a4f18b0000000000702f786",
+     "date": "07-08",
+     "quote": "态度一点都不好",
+     "signal": "mixed"
+    }
+   ],
+   "dianping": {
+    "url": "https://www.dianping.com/shop/",
+    "score": 4.6,
+    "reviews": 722,
+    "price": 54,
+    "hours": "查询当天 10:00 开门",
+    "tags": [
+     "环境干净整洁 67",
+     "上菜速度快 41",
+     "门口停车方便 41"
+    ],
+    "quotes": []
+   },
+   "address": "福泰路 4-101",
+   "lon": null,
+   "lat": null
+  },
+  {
+   "name": "小恐龙咖啡",
+   "type": "咖啡",
+   "area": "洪家楼",
+   "day_hint": 4,
+   "verdict": "keep",
+   "reason": "点评 4.8 分 172 条、二环东路沿线好评榜第 1，在营业；小红书有探店实拍",
+   "xhs": [
+    {
+     "url": "https://www.xiaohongshu.com/search_result/69c4eb9a000000001a025d14",
+     "quote": "花园小院",
+     "signal": "real"
+    }
+   ],
+   "dianping": {
+    "url": "https://www.dianping.com/shop/Eg23d3LQJm2zetV7",
+    "score": 4.8,
+    "reviews": 172,
+    "price": 20,
+    "hours": "查询当天 09:00 开门",
+    "tags": [
+     "花园小院位置 4",
+     "边牧可随便摸 3"
+    ],
+    "quotes": []
+   },
+   "address": "花园路 84 号振邦大厦",
+   "lon": null,
+   "lat": null
+  },
+  {
+   "name": "闫府私房菜（大明湖店）",
+   "type": "鲁菜",
+   "area": "大明湖",
+   "day_hint": 1,
+   "verdict": "drop",
+   "reason": "点评 4.3 分，「大明湖景区附近」标签 1631 条、游客盘；评价说「中规中矩」，人均被提到 150",
+   "dianping": {
+    "score": 4.3,
+    "reviews": 13733,
+    "price": 76,
+    "hours": "查询当天 10:30 开门"
+   }
+  },
+  {
+   "name": "庄稼宴·章丘土菜馆（明水古城店）",
+   "type": "鲁菜",
+   "area": "章丘",
+   "day_hint": 3,
+   "verdict": "drop",
+   "reason": "点评显示暂停营业",
+   "dianping": {
+    "score": 4.0,
+    "reviews": 1961,
+    "price": 69,
+    "hours": "暂停营业"
+   }
+  },
+  {
+   "name": "THE V COFFEE",
+   "type": "咖啡",
+   "area": "—",
+   "day_hint": 1,
+   "verdict": "drop",
+   "reason": "点点说在百花洲，点评实际在奥体中心经十路 9777 号，地址不符",
+   "dianping": {
+    "price": 31,
+    "hours": "—"
+   }
+  },
+  {
+   "name": "Line（红尚坊）",
+   "type": "酒吧",
+   "area": "老城",
+   "day_hint": 2,
+   "verdict": "drop",
+   "reason": "点评只有 10 条评价，样本太薄，无法核实口碑",
+   "dianping": {
+    "reviews": 10,
+    "price": 61
+   }
+  },
+  {
+   "name": "SHAKE SHAKE",
+   "type": "酒吧",
+   "area": "—",
+   "day_hint": 2,
+   "verdict": "drop",
+   "reason": "点评搜到的同名店在唐冶，不是狮子口街那家，无法确认",
+   "dianping": {}
+  },
+  {
+   "name": "稼轩鲁菜",
+   "type": "鲁菜",
+   "area": "老城",
+   "day_hint": 1,
+   "verdict": "drop",
+   "reason": "点点自己提示互动量极低、是否营业存疑，未通过双源核实"
+  },
+  {
+   "name": "韩家水饺 / 新农夫土菜馆 / 聿见",
+   "type": "其他",
+   "area": "英雄山",
+   "day_hint": 2,
+   "verdict": "drop",
+   "reason": "时间有限未逐家核实，不写入路书（R-D3 不写没核实的事实）"
+  },
+  {
+   "name": "姜记烧烤",
+   "type": "烧烤/酒吧",
+   "verdict": "drop",
+   "reason": "点评只搜到华能路店 3.5 分，与点点说的佛山苑老店对不上",
+   "dianping": {}
+  },
+  {
+   "name": "水子烧烤",
+   "type": "烧烤/酒吧",
+   "verdict": "drop",
+   "reason": "4.0 分 1152 条，低于顺福，且位置往北绕",
+   "dianping": {}
+  },
+  {
+   "name": "小公园 Taproom",
+   "type": "烧烤/酒吧",
+   "verdict": "drop",
+   "reason": "点评只有 3 条评价，样本太薄",
+   "dianping": {}
+  }
+ ]
+}

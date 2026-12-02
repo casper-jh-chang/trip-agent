@@ -1,0 +1,39 @@
+{
+ "stage": "v3",
+ "version": 5,
+ "pending": [
+  "v3 定稿：还有 Day 3 泉秀后 22:10 回酒店没定；房价待按真实日期重查"
+ ],
+ "log": [
+  {
+   "t": "2026-12-01 17:50",
+   "stage": "v1",
+   "note": "intake done, v1 skeleton written"
+  },
+  {
+   "t": "2026-12-01 17:57",
+   "stage": "v1",
+   "note": "v1.2 skeleton: Daming Lake / Yingxiongshan / Zhangqiu Mingshui / Hongjialou"
+  },
+  {
+   "t": "2026-12-01 18:11",
+   "stage": "hotel",
+   "note": "research merged into v2: 7 shops kept, 6 dropped"
+  },
+  {
+   "t": "2026-12-01 18:15",
+   "stage": "hotel",
+   "note": "v2.1: added BBQ (Shunfu) and two bars (Liianzhi, Bugui)"
+  },
+  {
+   "t": "2026-12-01 19:22",
+   "stage": "hotel",
+   "note": "v2.2: THANK BAR on day 1, Lianzhi on day 2, exclusion narrowed"
+  },
+  {
+   "t": "2026-12-01 19:28",
+   "stage": "v3",
+   "note": "hotel decided: Atour Quancheng Road, 3 nights"
+  }
+ ]
+}

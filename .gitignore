@@ -4,10 +4,16 @@ __pycache__/
 node_modules/
 .env
 .venv/
+.pytest_cache/
+*.egg-info/
 venv/
+.pytest_cache/
+*.egg-info/
 # runtime trip folders (keep your own trips private); examples/ holds the public sample
 trips/*
 !trips/.gitkeep
 # build caches inside any trip folder
 **/build/
+# test fixtures keep their tiny projection + frame metadata
+!tests/fixtures/*/build/
 **/oxcache/

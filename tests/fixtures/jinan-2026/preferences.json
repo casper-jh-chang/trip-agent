@@ -1,0 +1,116 @@
+{
+ "destination": [
+  "济南"
+ ],
+ "origin": "上海",
+ "dates": {
+  "start": "2026-12-22",
+  "end": "2026-12-25"
+ },
+ "tz": "Asia/Shanghai",
+ "party": {
+  "size": 1,
+  "type": "solo"
+ },
+ "transport": {
+  "mode": "undecided",
+  "arrive": {
+   "station": "济南（西站或遥墙机场，未定）",
+   "time": "12:00"
+  },
+  "depart": {
+   "station": "济南（西站或遥墙机场，未定）",
+   "time": "afternoon"
+  },
+  "local": [
+   "taxi",
+   "metro",
+   "walk"
+  ]
+ },
+ "budget": {
+  "hotel_per_night": "300-600 CNY",
+  "meals": "local, not expensive",
+  "note": "住宿 300-600/晚；餐饮没设硬上限"
+ },
+ "style": [
+  "nature",
+  "city",
+  "food"
+ ],
+ "pace": "balanced",
+ "wake_time": "08:00",
+ "earliest_out": "09:00",
+ "nap": false,
+ "night_end": "22:00",
+ "food": {
+  "taste": "any",
+  "avoid": [],
+  "allergies": [],
+  "queue_ok": "30min",
+  "coffee": true
+ },
+ "bar": {
+  "drinks": true,
+  "types": [
+   "cocktail",
+   "lounge"
+  ],
+  "vibe": "quiet, with style"
+ },
+ "lodging": {
+  "fixed_hotels": [],
+  "loyalty": [],
+  "kind": [
+   "mid-range-chain"
+  ],
+  "must_have": [
+   "quiet",
+   "near_metro"
+  ],
+  "switch_ok": false,
+  "budget_per_night": "300-600 CNY"
+ },
+ "limits": {
+  "walk_km": 12,
+  "stairs": true,
+  "seasick": false
+ },
+ "must": [
+  "大明湖"
+ ],
+ "exclude": [
+  "趵突泉",
+  "五龙潭",
+  "千佛山",
+  "山东博物馆",
+  "济南老商埠",
+  "老商埠",
+  "芙蓉街小吃",
+  "宽厚里",
+  "泉城广场",
+  "华山湖",
+  "佛慧山",
+  "灵岩寺",
+  "朱家峪"
+ ],
+ "fixed_blocks": [],
+ "deliverables": {
+  "md": true,
+  "web": true,
+  "offline": true,
+  "public": false
+ },
+ "art": {
+  "backend": "browser",
+  "style_reference": "skills/trip-art/assets/style_master/yanwu-v6-isometric.png"
+ },
+ "assumptions": [
+  "art.backend 未定，到 art 阶段再问",
+  "art.backend 未定，到 art 阶段再问",
+  "不是第一次来济南：常规景点已去过，写进 exclude；保留大明湖周边",
+  "城市周边只接受一天往返：定稿为章丘明水（Day 3），灵岩寺和朱家峪因交通折腾排除",
+  "art.backend 未定，到 art 阶段再问",
+  "住宿 300-600/晚、要安静且近地铁，没有指定酒店或会员品牌"
+ ]
+}

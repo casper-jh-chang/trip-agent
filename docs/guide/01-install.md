@@ -24,7 +24,14 @@ npm i -D playwright && npx playwright install chromium
 ./bin/trip --help
 ```
 
-`./bin/trip` 默认使用 `python3`。用了虚拟环境、但没有激活时，可以指定解释器：`export TRIP_PYTHON=/path/to/.venv/bin/python`。
+`./bin/trip` 按这个顺序选 Python：环境变量 `TRIP_PYTHON` → 仓库里的 `.venv` → 系统的 `python3`。所以按上面的步骤把虚拟环境建在仓库根目录的 `.venv`，不激活也能直接用；`./bin/trip --help` 最后一行会显示当前用的是哪个解释器。
+
+### 3.3 跑测试（可选，改代码前后都建议跑）
+```bash
+pip install -e ".[test]"      # 装上测试依赖，同时得到一个全局的 trip 命令
+pytest                        # 完全离线，几秒钟跑完
+```
+测试用的是两份真实行程：厦门黄金样例（`examples/xiamen-2026/trip`）和济南测试样本（`tests/fixtures/jinan-2026`）。每次推送到 GitHub 时，CI 也会自动跑一遍。
 
 ---
 [目录](./README.md) · [接入你的 agent](./02-connect-your-agent.md) →

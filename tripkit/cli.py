@@ -33,7 +33,8 @@ def days_arg(s):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="trip", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(prog="trip", description=__doc__, epilog=f"python: {sys.executable}",
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("init"); p.add_argument("dir"); p.add_argument("--from", dest="src")
     p = sub.add_parser("state"); p.add_argument("dir"); p.add_argument("--stage"); p.add_argument("--version"); p.add_argument("--pending"); p.add_argument("--note")

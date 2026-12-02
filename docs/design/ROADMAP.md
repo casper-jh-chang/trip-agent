@@ -15,11 +15,11 @@
 ## 第一部分：里程碑
 
 ### M1 · 测试底座（先于一切代码改动）
-- [ ] `tests/`（pytest，完全离线）；每个测试开头写明"防的是哪次真实踩坑"（学 TripStar）
-- [ ] 回归样本：厦门黄金样例 + 济南真实数据（`tests/fixtures/jinan-2026/`，只带 JSON 和路书，提交前确认脱敏：建议平移日期、去掉酒店名）
-- [ ] `pyproject.toml`：`trip` 可 `pip install` 后作为命令使用
-- [ ] GitHub Actions：`pytest` + `trip validate` + `trip compare`
-- [ ] `bin/trip` 自动使用同目录 `.venv`（#33）
+- [x] `tests/`（pytest，完全离线）；每个测试开头写明"防的是哪次真实踩坑"（学 TripStar）
+- [x] 回归样本：厦门黄金样例 + 济南真实数据（`tests/fixtures/jinan-2026/`，只带 JSON、路书和投影元数据，按用户决定原样放入）
+- [x] `pyproject.toml`：`trip` 可 `pip install` 后作为命令使用
+- [x] GitHub Actions：`pytest` + `trip validate` + `trip compare`
+- [x] `bin/trip` 自动使用同目录 `.venv`（#33）
 
 ### M2 · P0 数据层：schema + 规则 + 校验
 - [ ] schema（CHANGES 第 3 节，另加两个可选字段）
