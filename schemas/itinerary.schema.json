@@ -27,14 +27,14 @@
     "pins": {"type": "array", "items": {"type": "object", "required": ["n", "t"], "properties": {
       "n": {"type": "integer"}, "t": {"type": "string"}, "lon": {"type": "number"}, "lat": {"type": "number"}, "side": {"enum": ["l", "r"]}, "q": {"type": "string"},
       "kind": {"enum": ["landmark", "food", "bar", "cafe", "hotel", "transit", "other"], "description": "R-P7: landmarks per day; hl[] pins count too"},
-      "info": {"type": "array", "prefixItems": [{"type": "string", "description": "two sentences max, own words"}, {"type": "array", "items": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}}]}}}},
+      "info": {"type": "array", "prefixItems": [{"type": "string", "description": "two sentences max, own words"}, {"type": "array", "items": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 3, "description": "[key, value] or [key, value, source] (R-D3)"}}]}}}},
     "sched": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "string"}, {"type": ["integer", "null"]}]}},
     "move": {"type": "array", "items": {"type": "string"}},
     "hl": {"type": "array", "items": {"type": "object", "required": ["k", "t", "c"], "properties": {
       "k": {"type": "string", "pattern": "^[a-z0-9-]+$"}, "t": {"type": "string"}, "c": {"type": "string"}, "pin": {"type": ["integer", "null"]}, "scene": {"type": "string"},
       "card": {"type": "object", "required": ["time", "en", "p", "see", "facts"], "properties": {
         "time": {"type": "string"}, "en": {"type": "string"}, "p": {"type": "array", "items": {"type": "string"}}, "see": {"type": "array", "items": {"type": "string"}},
-        "facts": {"type": "array", "items": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}}}}}}},
+        "facts": {"type": "array", "items": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 3, "description": "[key, value] or [key, value, source] (R-D3)"}}}}}}},
     "frame_ll": {"$ref": "#/$defs/bbox"}, "crop_params": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}}}
  }
 }

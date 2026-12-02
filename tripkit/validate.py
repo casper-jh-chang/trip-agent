@@ -17,6 +17,42 @@ BUSINESS_KINDS = {"hotel", "food", "bar", "cafe"}
 BUSINESS_WORDS = re.compile(r"酒店|宾馆|民宿|客栈|饭店|餐厅|菜馆|面馆|咖啡|酒吧|酒馆|店$")
 ISOLATED_KM = 30
 IS_PLACE, IN_DISTRICT, NAMED_AFTER, CONTAINS = "is_place", "in_district", "named_after", "contains"
+FACT_KEYS = {"门票", "开放", "营业", "预约", "船票", "价格", "人均"}
+
+
+def _names(title):
+    """'沙坡尾 · 涠霖甜品（大学路店）' -> ['沙坡尾', '涠霖甜品']"""
+    return [n for n in (re.split(r"[（(]", part)[0].strip() for part in str(title).split("·")) if len(n) >= 2]
+
+
+def fact_source_warnings(itin, places, roadbook):
+    """R-D3: a ticket, hours or price fact with a number needs a source, or must say 待核实."""
+    m = re.search(r"^## 来源\s*$", roadbook, re.M)
+    sources = roadbook[m.end():] if m else ""
+    verified = [n for p in places if p.get("verdict") == "keep" and p.get("dianping") for n in _names(p.get("name", ""))]
+    linked = [n for n in re.findall(r"\[([^\]]+)\]\(", sources) if len(n) >= 2]
+
+    def sourced(title, row):
+        value = str(row[1])
+        if len(row) >= 3 and str(row[2]).strip() or "待核实" in value or not re.search(r"\d", value):
+            return True
+        names = _names(title)
+        return (any(n in sources for n in names) or any(n in v or v in n for n in names for v in verified)
+                or any(n in value for n in linked + verified))
+
+    out = []
+    for d in itin["days"]:
+        pins = {p["n"]: p for p in d["pins"]}
+        rows = [(f"day {d['day']} pin {p['n']} {p.get('t', '')}", p.get("t", ""), r) for p in d["pins"]
+                for r in ((p.get("info") or [None, []])[1] if isinstance(p.get("info"), list) and len(p["info"]) == 2 else [])]
+        for h in d.get("hl", []):
+            title = pins.get(h.get("pin"), {}).get("t", "") or h.get("t", "")
+            rows += [(f"day {d['day']} card {h.get('t', '')}", f"{title} · {h.get('t', '')}", r) for r in (h.get("card") or {}).get("facts", [])]
+        for where, title, row in rows:
+            if isinstance(row, list) and len(row) >= 2 and row[0] in FACT_KEYS and not sourced(title, row):
+                out.append(f"[R-D3] {where}: {row[0]} '{row[1]}' has no source; add it as a third item [key, value, \"source, date\"], "
+                           f"list the place under ## 来源 in roadbook.md, or mark it 待核实")
+    return out
 
 
 def exclude_hit(pin, name, kind):
@@ -101,8 +137,10 @@ def check(trip: Trip):
     itin = trip.itinerary
     prefs = trip.load("preferences.json", default={})
     errs, warns = consistency_issues(trip, itin, prefs)
-    warns += candidate_warnings(Ctx.load(trip, itin, prefs))
+    ctx = Ctx.load(trip, itin, prefs)
+    warns += candidate_warnings(ctx)
     warns += [f"[R-D17] {m}" for m in budget_issues(itin.get("summary"))]
+    warns += fact_source_warnings(itin, ctx.places, ctx.roadbook)
     for e in errs: print("ERROR", e)
     for w in warns: print("WARN ", w)
     print(f"validate: {len(errs)} errors, {len(warns)} warnings")
