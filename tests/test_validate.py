@@ -41,16 +41,16 @@ def test_missing_popup_info_is_an_error(copy_trip):
     assert any("missing info" in e for e in run(t)[0])
 
 
-def test_excluded_place_in_itinerary_and_roadbook_is_an_error(copy_trip):
+def test_excluded_place_in_itinerary_is_an_error_and_in_roadbook_a_warning(copy_trip):
     t = copy_trip(JINAN)
     p = load(t, "preferences.json"); p["exclude"].append("测试排除地")
     save(t, "preferences.json", p)
     it = load(t, "itinerary.json"); it["days"][0]["pins"][0]["t"] = "测试排除地"
     save(t, "itinerary.json", it)
     open(f"{t}/roadbook.md", "a", encoding="utf-8").write("\n测试排除地\n")
-    errs = run(t)[0]
+    errs, warns = run(t)
     assert any("matches excluded" in e for e in errs)
-    assert any("roadbook.md mentions excluded" in e for e in errs)
+    assert any("roadbook.md mentions excluded" in w for w in warns)
 
 
 def test_schedule_row_pointing_to_missing_pin_is_an_error(copy_trip):
