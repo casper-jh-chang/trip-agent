@@ -21,10 +21,12 @@
 
 ```bash
 git clone https://github.com/casper-jh-chang/trip-agent.git && cd trip-agent
-pip install -r requirements.txt                          # Python 3.10+
-npm i -D playwright && npx playwright install chromium   # 可选：网页自动验收
-./bin/trip --help
+python3 -m venv .venv && .venv/bin/pip install -e .     # Python 3.10+
+npm i && npx playwright install chromium                 # 可选：网页自动验收
+./bin/trip doctor                                        # 检查环境缺什么
 ```
+
+不想在电脑上装地图依赖，也可以用 Docker 跑构建步骤，见 [用 Docker 运行](./docs/guide/11-docker.md)。
 
 各 agent 的接入方式见 [`docs/harness/`](./docs/harness/)。调研需要一个带登录态的浏览器，推荐 Ego Lite，见 [`skills/trip-browser`](./skills/trip-browser/SKILL.md)。
 

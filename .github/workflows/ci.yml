@@ -13,8 +13,8 @@ jobs:
       matrix:
         python: ["3.10", "3.12"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -28,3 +28,20 @@ jobs:
         run: |
           cp -r tests/fixtures/jinan-2026 "$RUNNER_TEMP/jinan"
           ./bin/trip compare "$RUNNER_TEMP/jinan"
+
+  docker:
+    # Builds the image and runs it; nothing is pushed or published.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the image
+        run: docker build -t trip-agent .
+      - name: Environment check inside the image
+        run: docker run --rm trip-agent doctor
+      - name: Validate the golden example inside the image
+        run: docker run --rm trip-agent validate examples/xiamen-2026/trip
+      - name: Build a page from mounted trip data
+        run: |
+          mkdir -p "$RUNNER_TEMP/trips" && cp -r tests/fixtures/jinan-2026 "$RUNNER_TEMP/trips/jinan"
+          docker run --rm -v "$RUNNER_TEMP/trips:/app/trips" trip-agent web trips/jinan
+          test -s "$RUNNER_TEMP/trips/jinan/site/index.html"
