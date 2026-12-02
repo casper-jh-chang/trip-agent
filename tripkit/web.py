@@ -79,6 +79,7 @@ def base_mask(overrun):
 def page_summary(s):
     """Summary page data: structured budget items become the same three text columns as before (R-D17)."""
     from .budget import display_rows, total
+    s = s if isinstance(s, dict) else {}
     budget = s.get("budget") or []
     return {"budget_title": s.get("budget_title", "预算"), "budget": display_rows(budget),
             "total": total(budget) or s.get("total", ""), "checklist": s.get("checklist") or []}

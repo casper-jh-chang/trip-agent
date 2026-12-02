@@ -59,3 +59,26 @@ def test_amount_must_be_a_number(copy_trip):
     t = copy_trip(JINAN)
     it = load(t, "itinerary.json"); it["summary"]["budget"] = [{"item": "餐饮", "amount": "30+54"}]; save(t, "itinerary.json", it)
     assert any("[R-D17]" in w and "餐饮" in w for w in validate.check(Trip(t))[1])
+
+
+# interrogate findings (2026-12-02)
+def test_malformed_budget_does_not_crash_validate(copy_trip):
+    t = copy_trip(XIAMEN)
+    for bad in (5, "x", None, [1, None]):
+        it = load(t, "itinerary.json"); it["summary"]["budget"] = bad; save(t, "itinerary.json", it)
+        validate.check(Trip(t))
+    from tripkit.budget import issues
+    issues([1])
+
+
+def test_total_text_with_another_number_first_is_compared_by_its_amount(copy_trip):
+    t = copy_trip(XIAMEN)
+    it = load(t, "itinerary.json"); it["summary"]["total"] = "2 人共约 ¥4,400"; save(t, "itinerary.json", it)
+    assert not [w for w in validate.check(Trip(t))[1] if "[R-D17]" in w]
+
+
+def test_boolean_amount_is_not_money(copy_trip):
+    assert display_rows([{"item": "x", "amount": True}])[0][2] != "¥1"
+    t = copy_trip(JINAN)
+    it = load(t, "itinerary.json"); it["summary"]["budget"] = [{"item": "x", "amount": True}]; save(t, "itinerary.json", it)
+    assert any("[R-D17]" in w for w in validate.check(Trip(t))[1])

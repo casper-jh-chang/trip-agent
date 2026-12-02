@@ -8,6 +8,14 @@ import re
 APPROX = {"from": "{} 起", "about": "约 {}", "exact": "{}"}
 
 
+def _num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def _items(budget):
+    return budget if isinstance(budget, list) else []
+
+
 def money(n):
     return f"¥{n:,.0f}"
 
@@ -18,10 +26,10 @@ def is_item(x):
 
 def display_rows(budget):
     rows = []
-    for x in budget or []:
+    for x in _items(budget):
         if is_item(x):
             amt = x.get("amount")
-            text = APPROX.get(x.get("approx", "exact"), "{}").format(money(amt)) if isinstance(amt, (int, float)) else str(amt or "")
+            text = APPROX.get(x.get("approx", "exact"), "{}").format(money(amt)) if _num(amt) else str(amt or "")
             rows.append([str(x.get("item", "")), str(x.get("note", "")), text])
         elif isinstance(x, list) and len(x) == 3:
             rows.append([str(v) for v in x])
@@ -30,7 +38,8 @@ def display_rows(budget):
 
 def total(budget):
     """The total line, or "" when the budget is not structured."""
-    items = [x for x in budget or [] if is_item(x) and isinstance(x.get("amount"), (int, float))]
+    budget = _items(budget)
+    items = [x for x in budget if is_item(x) and _num(x.get("amount"))]
     if not items or len(items) != len(budget):
         return ""
     s = money(sum(x["amount"] for x in items))
@@ -42,15 +51,17 @@ def total(budget):
 
 def issues(summary):
     """Warnings for validate."""
-    budget = (summary or {}).get("budget") or []
-    out = []
+    summary = summary if isinstance(summary, dict) else {}
+    raw = summary.get("budget") or []
+    out = [] if isinstance(raw, list) else [f"summary.budget should be a list of items, got {type(raw).__name__}"]
+    budget = _items(raw)
     if any(not is_item(x) for x in budget):
         out.append("budget amounts are text; write each item as {item, note, amount, approx} so the total can be computed")
     for x in budget:
-        if is_item(x) and not isinstance(x.get("amount"), (int, float)):
+        if is_item(x) and not _num(x.get("amount")):
             out.append(f"budget item '{x.get('item')}' has a non-numeric amount {x.get('amount')!r}")
     computed = total(budget)
-    written = str((summary or {}).get("total") or "")
+    written = str(summary.get("total") or "")
     a, b = _first_number(computed), _first_number(written)
     if a and b is not None and abs(a - b) / a > 0.05:
         out.append(f"summary.total says {written} but the items add up to {computed}; drop total and let it be computed")
@@ -58,5 +69,6 @@ def issues(summary):
 
 
 def _first_number(text):
-    m = re.search(r"\d[\d,]*(\.\d+)?", text)
-    return float(m.group().replace(",", "")) if m else None
+    """The amount in a total line: the number after ¥ when there is one ("2 人共约 ¥4,400" is 4400)."""
+    m = re.search(r"¥\s*(\d[\d,]*(?:\.\d+)?)", text) or re.search(r"(\d[\d,]*(?:\.\d+)?)", text)
+    return float(m.group(1).replace(",", "")) if m else None

@@ -67,3 +67,47 @@ def test_trip_without_dates_or_location_stops_with_a_reason(copy_trip):
     with pytest.raises(SystemExit) as e:
         weather.build(Trip(t), today=dt.date(2026, 12, 1))
     assert "dates" in str(e.value)
+
+
+# interrogate findings (2026-12-02)
+def climate_stub(urls=None):
+    def fake(url):
+        if urls is not None:
+            urls.append(url)
+        q = dict(p.split("=") for p in url.split("?")[1].split("&"))
+        return archive_payload(q["start_date"], q["end_date"])
+    return fake
+
+
+@pytest.mark.parametrize("start,end", [("2028-03-03", "2028-03-04"), ("2028-02-25", "2028-02-26"), ("2028-02-28", "2028-03-01")])
+def test_leap_day_windows_do_not_crash(copy_trip, monkeypatch, start, end):
+    t = copy_trip(JINAN)
+    p = load(t, "preferences.json"); p["dates"] = {"start": start, "end": end}; save(t, "preferences.json", p)
+    monkeypatch.setattr(weather, "_get_json", climate_stub())
+    w = weather.build(Trip(t), today=dt.date(2026, 12, 2))
+    assert len(w["days"]) == len(weather._dates(p))
+
+
+def test_archive_never_asks_for_the_future(copy_trip, monkeypatch):
+    t = copy_trip(JINAN)
+    p = load(t, "preferences.json"); p["dates"] = {"start": "2028-02-28", "end": "2028-03-01"}; save(t, "preferences.json", p)
+    urls = []
+    monkeypatch.setattr(weather, "_get_json", climate_stub(urls))
+    w = weather.build(Trip(t), today=dt.date(2026, 12, 2))
+    end = dict(x.split("=") for x in urls[0].split("?")[1].split("&"))["end_date"]
+    assert end < "2026-12-02"
+    assert all(d["years"] <= weather.CLIMATE_YEARS for d in w["days"])
+
+
+def test_null_forecast_values_do_not_crash_markdown():
+    w = {"queried": "2026-12-02", "days": [{"date": "2026-12-03", "source": "forecast", "tmax": None, "tmin": None, "rain_chance": None, "sky": "阴"}]}
+    md = weather.markdown(w)
+    assert "None" not in md
+
+
+def test_past_dates_are_not_described_as_before_departure(copy_trip, monkeypatch):
+    t = copy_trip(JINAN)
+    p = load(t, "preferences.json"); p["dates"] = {"start": "2026-11-01", "end": "2026-11-02"}; save(t, "preferences.json", p)
+    monkeypatch.setattr(weather, "_get_json", climate_stub())
+    md = weather.markdown(weather.build(Trip(t), today=dt.date(2026, 12, 2)))
+    assert "离出发还超过" not in md and "已经过去" in md
