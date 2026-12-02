@@ -15,12 +15,14 @@ import pickle
 
 from .geo import Proj
 from .render import road_class, sea_polygon
-from .trip import Trip
+from .trip import Trip, require_inside
 
 BAD = {"motorway", "motorway_link", "trunk", "trunk_link"}
 
 
 def build(trip: Trip, days=None):
+    from .osm import fetched_bbox
+    require_inside(trip.itinerary, fetched_bbox(trip), "the fetched street graph", "Run `trip map fetch` again so the graph covers every pin.")
     import networkx as nx
     import osmnx as ox
     from shapely.geometry import box, LineString, Point

@@ -41,6 +41,9 @@ description: Use to produce the trip's map layers — maptoposter-style overview
   - 渡轮段画成弧线、点线显示；
   - 需要途经某点的段（比如回酒店取行李）写进 `routes.via`。
 
+## 常见坑（来自济南测试）
+- `map.fetch_bbox` 北界 36.695 漏掉了章丘的两个图钉，路网里没有章丘的路，Day 3 路线被算成 0.3 公里，重抓花了 15 分钟。现在 `trip map fetch` 下载前、`trip map routes` 计算前都会检查图钉是否越界，越界直接报错并列出图钉号（R-D15）。新增远郊图钉后，记得放大 `fetch_bbox`。
+
 ## 常见坑（来自厦门项目）
 - maptoposter 不画海，必须用 OSM 海岸线补出来，规则是"陆地在海岸线的左侧"。`fetch` 已经自动处理。
 - osmnx 默认 `retain_all=False`，海岛（比如鼓浪屿）上的路会整片丢掉，所以必须设成 True（已内置）。

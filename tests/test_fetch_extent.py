@@ -1,0 +1,68 @@
+"""Guards against Jinan's silent 0.3 km route (T1 / R-D15): fetch_bbox's north edge was 36.695, the two
+Zhangqiu pins (36.6967, 36.7203) lay outside it, both snapped to the same edge node, and nothing failed.
+That cost a 15-minute refetch. Pins outside the fetched area must stop the build before any download
+or routing, including when the itinerary changes after a fetch and the cached graph is reused.
+"""
+import json
+import os
+
+import pytest
+
+from conftest import JINAN, load, save
+from tripkit import osm, routes
+from tripkit.trip import Trip, pins_outside
+
+JINAN_ORIGINAL_FETCH = [116.965, 36.605, 117.615, 36.695]
+
+
+def test_pins_outside_lists_the_zhangqiu_pins():
+    itin = load(JINAN, "itinerary.json")
+    out = pins_outside(itin, JINAN_ORIGINAL_FETCH)
+    assert [(d, n) for d, n, _ in out] == [(3, 1), (3, 2)]
+    assert pins_outside(itin, itin["map"]["fetch_bbox"]) == []
+
+
+def test_fetch_stops_before_downloading(copy_trip, monkeypatch):
+    t = copy_trip(JINAN)
+    it = load(t, "itinerary.json"); it["map"]["fetch_bbox"] = JINAN_ORIGINAL_FETCH; save(t, "itinerary.json", it)
+    monkeypatch.setattr(osm, "_ox", lambda *a, **k: pytest.fail("downloaded although pins are outside fetch_bbox"))
+    with pytest.raises(SystemExit) as e:
+        osm.fetch(Trip(t))
+    assert "day 3 pin 1" in str(e.value) and "day 3 pin 2" in str(e.value)
+
+
+def test_routes_stop_when_pins_left_the_fetched_area(copy_trip):
+    t = copy_trip(JINAN)
+    with open(os.path.join(t, "build", "fetch_bbox.json"), "w") as f:
+        json.dump(JINAN_ORIGINAL_FETCH, f)
+    with pytest.raises(SystemExit) as e:
+        routes.build(Trip(t))
+    assert "day 3 pin 2" in str(e.value) and "trip map fetch" in str(e.value)
+
+
+def test_map_all_refetches_when_the_cached_graph_does_not_cover_the_pins(copy_trip, monkeypatch):
+    from tripkit import cli, render
+    t = copy_trip(JINAN)
+    open(os.path.join(t, "build", "osm.pkl"), "wb").close()
+    with open(os.path.join(t, "build", "fetch_bbox.json"), "w") as f:
+        json.dump(JINAN_ORIGINAL_FETCH, f)
+    calls = []
+    monkeypatch.setattr(osm, "fetch", lambda trip, *a: calls.append("fetch"))
+    monkeypatch.setattr(render, "render_all", lambda *a: calls.append("render"))
+    monkeypatch.setattr(routes, "build", lambda *a: calls.append("routes"))
+    cli.main(["map", "all", t])
+    assert calls == ["fetch", "render", "routes"]
+
+
+def test_map_all_reuses_a_cached_graph_that_covers_the_pins(copy_trip, monkeypatch):
+    from tripkit import cli, render
+    t = copy_trip(JINAN)
+    open(os.path.join(t, "build", "osm.pkl"), "wb").close()
+    with open(os.path.join(t, "build", "fetch_bbox.json"), "w") as f:
+        json.dump(load(t, "itinerary.json")["map"]["fetch_bbox"], f)
+    calls = []
+    monkeypatch.setattr(osm, "fetch", lambda trip, *a: calls.append("fetch"))
+    monkeypatch.setattr(render, "render_all", lambda *a: calls.append("render"))
+    monkeypatch.setattr(routes, "build", lambda *a: calls.append("routes"))
+    cli.main(["map", "all", t])
+    assert calls == ["render", "routes"]

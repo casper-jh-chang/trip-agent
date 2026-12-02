@@ -12,7 +12,7 @@ import time
 import urllib.parse
 import urllib.request
 
-from .trip import Trip, fetch_bbox, render_bbox
+from .trip import Trip, fetch_bbox, pins_outside, render_bbox, require_inside
 from .geo import utm_epsg
 
 UA = {"User-Agent": "trip-agent/0.1 (open-source trip planner)"}
@@ -37,9 +37,24 @@ def fetch_coast(bbox, out):
     return len(data.get("elements", []))
 
 
+def fetched_bbox_path(trip: Trip):
+    return os.path.join(trip.build, "fetch_bbox.json")
+
+
+def fetched_bbox(trip: Trip):
+    """The extent the cached graph was fetched for; builds made before this file existed fall back to the itinerary's."""
+    p = fetched_bbox_path(trip)
+    return json.load(open(p)) if os.path.exists(p) else fetch_bbox(trip.itinerary)
+
+
+def cache_covers_pins(trip: Trip):
+    return os.path.exists(os.path.join(trip.build, "osm.pkl")) and not pins_outside(trip.itinerary, fetched_bbox(trip))
+
+
 def fetch(trip: Trip, cache=None, coast_file=None):
     itin = trip.itinerary
     fb = fetch_bbox(itin); rb = render_bbox(itin)
+    require_inside(itin, fb, "map.fetch_bbox", "Widen map.fetch_bbox (or remove it to use the overview) and fetch again.")
     epsg = utm_epsg((rb[0] + rb[2]) / 2, (rb[1] + rb[3]) / 2)
     ox = _ox(trip, cache)
     t = time.time()
@@ -51,6 +66,8 @@ def fetch(trip: Trip, cache=None, coast_file=None):
     parks = ox.features_from_bbox(tuple(fb), tags={"leisure": "park", "landuse": "grass"})
     keep = lambda df: df[df.geometry.type.isin(["Polygon", "MultiPolygon"])][["geometry"]].to_crs(epsg)
     pickle.dump({"edges": edges, "water": keep(water), "parks": keep(parks), "epsg": epsg}, open(os.path.join(trip.build, "osm.pkl"), "wb"))
+    with open(fetched_bbox_path(trip), "w") as f:
+        json.dump(list(fb), f)
     coast_out = os.path.join(trip.build, "coast.json")
     if coast_file:
         import shutil; shutil.copy(coast_file, coast_out); n = "copied"

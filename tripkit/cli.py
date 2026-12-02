@@ -87,7 +87,7 @@ def main(argv=None):
         from .misc import geocode_missing; geocode_missing(t)
     elif a.cmd == "map":
         from . import osm, render, routes
-        if a.action in ("fetch", "all") and (a.action == "fetch" or not os.path.exists(t.p("build", "osm.pkl"))):
+        if a.action == "fetch" or (a.action == "all" and not osm.cache_covers_pins(t)):
             osm.fetch(t, a.cache, a.coast)
         if a.action in ("render", "all"):
             render.render_all(t, days_arg(a.days))
@@ -112,7 +112,7 @@ def main(argv=None):
         from .misc import pack; pack(t)
     elif a.cmd == "build":
         from . import osm, render, routes, art, web, bundle, validate
-        if not os.path.exists(t.p("build", "osm.pkl")): osm.fetch(t)
+        if not osm.cache_covers_pins(t): osm.fetch(t)
         render.render_all(t); routes.build(t)
         if os.path.isdir(t.p("art", "inbox")): art.post(t)
         web.build(t); bundle.build(t); validate.check(t)
