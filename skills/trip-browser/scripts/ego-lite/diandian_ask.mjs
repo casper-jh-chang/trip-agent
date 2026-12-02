@@ -6,7 +6,7 @@ const SPACE_ID = null;
 const QUESTION = "厦门沙坡尾的小酒馆，本地人常去的，请排除商家投放、探店广告和评论区翻车的店，给出店名和推荐理由";
 
 const entry = SPACE_ID === null ? undefined : (await listTaskSpaces()).find(s => s.id === SPACE_ID);
-const task = !entry ? await taskSpace("trip-agent research") : entry.ownership === "agentDelegatedToUser" ? await takeOverTaskSpace(SPACE_ID) : await taskSpace(SPACE_ID);
+const task = !entry ? await taskSpace("RoadLore research") : entry.ownership === "agentDelegatedToUser" ? await takeOverTaskSpace(SPACE_ID) : await taskSpace(SPACE_ID);
 const page = (await task.pages())[0] ?? (await task.adopt((await task.tabs())[0].page));
 await page.goto("https://www.xiaohongshu.com/explore", { timeout: 30000 });
 await page.waitForTimeout(2500);

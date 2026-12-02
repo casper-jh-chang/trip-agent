@@ -15,7 +15,7 @@ import urllib.request
 from .trip import Trip, fetch_bbox, render_bbox
 from .geo import utm_epsg
 
-UA = {"User-Agent": "trip-agent/0.1 (open-source trip planner)"}
+UA = {"User-Agent": "RoadLore/0.1 (open-source trip planner)"}
 OVERPASS = "https://overpass-api.de/api/interpreter"
 
 

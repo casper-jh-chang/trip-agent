@@ -5,7 +5,7 @@ const URL = "https://www.dianping.com/";
 const MAX = 6000;
 
 const entry = SPACE_ID === null ? undefined : (await listTaskSpaces()).find(s => s.id === SPACE_ID);
-const task = !entry ? await taskSpace("trip-agent research")
+const task = !entry ? await taskSpace("RoadLore research")
   : entry.ownership === "user" ? await claimTaskSpace(SPACE_ID)
   : entry.ownership === "agentDelegatedToUser" ? await takeOverTaskSpace(SPACE_ID)
   : await taskSpace(SPACE_ID);

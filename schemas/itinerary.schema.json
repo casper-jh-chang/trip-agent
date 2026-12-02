@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "title": "trip-agent itinerary",
+ "title": "RoadLore itinerary",
  "type": "object",
  "required": ["slug", "city_zh", "days"],
  "properties": {

@@ -1,6 +1,6 @@
 ---
 name: trip-orchestrator
-description: Main role. Talks to the traveller, runs the stage state machine (intake → v1 → research ‖ hotel → v3 → map → art → web → qa → deploy → revision), handles every confirmation point and propagates changes. Use as the main session for any trip-agent work.
+description: Main role. Talks to the traveller, runs the stage state machine (intake → v1 → research ‖ hotel → v3 → map → art → web → qa → deploy → revision), handles every confirmation point and propagates changes. Use as the main session for any RoadLore work.
 ---
 
 # 角色：trip-orchestrator（主控）

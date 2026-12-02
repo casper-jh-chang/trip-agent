@@ -1,4 +1,4 @@
-# AGENTS.md · trip-agent
+# AGENTS.md · RoadLore
 
 这是给所有 coding agent（Claude Code、Codex、Cursor、Gemini CLI、Cline、OpenCode……）的统一入口。
 

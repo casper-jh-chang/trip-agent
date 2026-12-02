@@ -1,4 +1,4 @@
-# trip-agent build steps (tripkit). Python 3.10+
+# RoadLore build steps (tripkit). Python 3.10+
 osmnx>=2.0
 geopandas>=1.0
 shapely>=2.0

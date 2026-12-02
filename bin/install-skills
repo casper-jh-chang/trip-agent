@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Link trip-agent skills into an agent's skills folder.
+# Link RoadLore skills into an agent's skills folder.
 # usage: bin/install-skills claude|codex|<target_dir>
 set -e
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

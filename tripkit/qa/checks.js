@@ -1,4 +1,4 @@
-/* trip-agent page acceptance checks.
+/* RoadLore page acceptance checks.
  * Runs inside the built page (site/index.html or the deployed URL).
  * - With node: `trip qa <trip_dir>` (tripkit/qa/run_qa.mjs) injects this file at several window sizes.
  * - Without node: paste this whole file into your agent's browser console / JS tool, then run

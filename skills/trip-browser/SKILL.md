@@ -1,6 +1,6 @@
 ---
 name: trip-browser
-description: Use whenever a trip-agent step needs a browser with the traveller's own logins (research on Xiaohongshu/点点/Dianping, hotels on Ctrip, ChatGPT image generation, Netlify Drop). Explains the three browser options (Ego Lite recommended, computer use, built-in browser/Playwright) with pros and cons, the login hand-off rule, and per-platform procedures.
+description: Use whenever a RoadLore step needs a browser with the traveller's own logins (research on Xiaohongshu/点点/Dianping, hotels on Ctrip, ChatGPT image generation, Netlify Drop). Explains the three browser options (Ego Lite recommended, computer use, built-in browser/Playwright) with pros and cons, the login hand-off rule, and per-platform procedures.
 ---
 
 # trip-browser · 浏览器方案

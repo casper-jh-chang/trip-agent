@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 trip-agent contributors
+Copyright (c) 2026 RoadLore contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -25,4 +25,4 @@ Third-party notices:
 - Map themes in tripkit/themes/ and the road styling rules come from maptoposter
   (https://github.com/originalankur/maptoposter), MIT License.
 - Map data © OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright).
-  Pages built with trip-agent must keep the OSM attribution.
+  Pages built with RoadLore must keep the OSM attribution.

@@ -1,6 +1,6 @@
 # 样例：厦门 5 天（2026-12-25 至 12-29）
 
-这是 trip-agent 的黄金标准，所有 skill 的效果都以它为准。线上版本：https://xiamen-5days.netlify.app
+这是 RoadLore 的黄金标准，所有 skill 的效果都以它为准。线上版本：https://xiamen-5days.netlify.app
 
 - `trip/`：可以直接运行的行程目录（itinerary.json、preferences.json、hotels.json、research.sample.json、roadbook.md、CHANGELOG.md、state.json）
 - `site/`：构建出来的网页（index.html、map/、art/）

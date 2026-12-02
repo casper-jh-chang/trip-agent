@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "trip-agent",
+  "name": "roadlore",
   "version": "0.1.0",
-  "description": "Plan a China trip like a local with any coding agent: real Xiaohongshu/Dianping research, hotel picking, a roadbook and an interactive map page.",
+  "description": "RoadLore: plan a China trip like a seasoned traveller with any coding agent: real Xiaohongshu/Dianping research, hotel picking, a roadbook and an interactive map page.",
   "homepage": "https://github.com/casper-jh-chang/trip-agent",
   "repository": "https://github.com/casper-jh-chang/trip-agent",
   "license": "MIT",

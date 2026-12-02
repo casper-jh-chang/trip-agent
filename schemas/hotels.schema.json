@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "title": "trip-agent hotels (see skills/trip-hotel/SKILL.md)",
+ "title": "RoadLore hotels (see skills/trip-hotel/SKILL.md)",
  "type": "object",
  "properties": {
   "branch": {"enum": ["fixed", "loyalty", "funnel"]},

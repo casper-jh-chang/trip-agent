@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "title": "trip-agent preferences (see skills/trip-intake/references/questionnaire.md)",
+ "title": "RoadLore preferences (see skills/trip-intake/references/questionnaire.md)",
  "type": "object",
  "required": ["destination", "dates"],
  "properties": {

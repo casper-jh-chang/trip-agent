@@ -4,7 +4,7 @@ const SPACE_ID = null;
 const KEYWORD = "厦门 沙坡尾 小酒馆 本地人";
 
 const entry = SPACE_ID === null ? undefined : (await listTaskSpaces()).find(s => s.id === SPACE_ID);
-const task = !entry ? await taskSpace("trip-agent research") : entry.ownership === "agentDelegatedToUser" ? await takeOverTaskSpace(SPACE_ID) : await taskSpace(SPACE_ID);
+const task = !entry ? await taskSpace("RoadLore research") : entry.ownership === "agentDelegatedToUser" ? await takeOverTaskSpace(SPACE_ID) : await taskSpace(SPACE_ID);
 const page = (await task.pages())[0] ?? (await task.adopt((await task.tabs())[0].page));
 await page.goto("https://www.xiaohongshu.com/search_result?keyword=" + encodeURIComponent(KEYWORD), { timeout: 30000 });
 await page.waitForTimeout(3500);

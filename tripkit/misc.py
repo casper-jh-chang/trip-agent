@@ -9,7 +9,7 @@ import zipfile
 from .trip import Trip
 
 STAGES = ["intake", "v1", "research", "hotel", "v3", "map", "art", "web", "qa", "deploy", "revision"]
-UA = {"User-Agent": "trip-agent/0.1 (open-source trip planner)"}
+UA = {"User-Agent": "RoadLore/0.1 (open-source trip planner)"}
 
 
 # ---------- state: lets any agent (or a new session) resume where the last one stopped ----------

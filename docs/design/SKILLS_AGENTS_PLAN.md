@@ -1,4 +1,4 @@
-# trip-agent · Skills 与 Agents 设计方案
+# RoadLore · Skills 与 Agents 设计方案
 
 > **注意**：这是实施前写的设计文档，保留作为记录。实施时目录结构做了调整：`browser/` 合并成 `skills/trip-browser/`，`cli/` 和 `scripts/` 合并成 `bin/`，`adapters/` 拆成 `docs/harness/` 和带 frontmatter 的 `agents/`，`legacy/` 已删除（旧脚本保留在 git 历史里）。以仓库根目录的 README 和 AGENTS.md 为准。
 

@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "title": "trip-agent research (see skills/trip-research/references/output_format.md)",
+ "title": "RoadLore research (see skills/trip-research/references/output_format.md)",
  "type": "object", "required": ["queried", "places"],
  "properties": {"queried": {"type": "string"}, "places": {"type": "array", "items": {"type": "object", "required": ["name", "type", "verdict", "reason"], "properties": {
   "name": {"type": "string"}, "type": {"type": "string"}, "area": {"type": "string"}, "day_hint": {"type": "integer"},

@@ -1,5 +1,5 @@
 ---
-description: trip-agent project rules
+description: RoadLore project rules
 alwaysApply: true
 ---
 Read and follow AGENTS.md and docs/RULES.md. Use ./bin/trip for every deterministic step.
