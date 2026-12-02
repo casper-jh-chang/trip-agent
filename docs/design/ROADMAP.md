@@ -76,6 +76,7 @@
 - [x] **仓库门面**：`.env.example`、CONTRIBUTING、PR 模板、CHANGELOG、README 加 mermaid 流程图、英文 README
 
 ### P3 · 记录，暂不排期
+- [ ] 网页字体来自 Google Fonts，在中国大陆通常打不开，会退回系统字体并可能卡一下加载（2026-12-02 重建厦门样例时发现）。可以把字体文件放进网页自带，或改用国内能访问的字体源
 - [ ] T2 绕行告警（#21）、T4 高德 / 百度地理编码（#20）
 - [ ] 插画：照搬母版的判断（#38 / R-A5）、`trip art grab`（#40）
 - [ ] 从用户纠正里调权重（`OPTIMIZATION-jinan-2026.md` 13.3）
