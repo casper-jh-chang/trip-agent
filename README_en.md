@@ -19,34 +19,15 @@ Example: **[Xiamen, 5 days](https://xiamen-5days.netlify.app)** (sources in [`ex
 - **Two sources must agree**: a genuine Xiaohongshu recommendation and a Dianping listing that shows the place is open.
 - **Every rule comes from a real correction** by a traveller. They are listed in [`docs/RULES.md`](./docs/RULES.md) (Chinese) and checked by `trip validate` and `trip qa`.
 
-## Install
+## Get started
 
-```bash
-git clone https://github.com/casper-jh-chang/trip-agent.git && cd trip-agent
-python3 -m venv .venv && .venv/bin/pip install -e .     # Python 3.10+
-(cd tripkit/qa && npm i && npx playwright install chromium)   # optional: browser acceptance tests
-./bin/trip doctor                                        # shows what is missing
-```
+You need a computer (Windows or Mac) and an AI tool that can work on it: Claude Code, Codex, Cursor, Gemini CLI, or a DeepSeek-based harness. No technical setup on your side: the AI installs everything.
 
-Windows (PowerShell):
-```powershell
-git clone https://github.com/casper-jh-chang/trip-agent.git; cd trip-agent
-py -3.12 -m venv .venv; .venv\Scripts\python -m pip install -e .
-cd tripkit\qa; npm i; npx playwright install chromium; cd ..\..   # optional: browser acceptance tests
-bin\trip.cmd doctor                                     # shows what is missing
-```
-On Windows, read every `./bin/trip` in the docs as `bin\trip.cmd`. Step-by-step notes and common errors for macOS and Windows: [docs/guide/01-install.md](./docs/guide/01-install.md) (Chinese).
+Paste this to your AI tool, with your own trip at the end:
 
-To skip installing the map libraries, run the build steps in Docker: see [docs/guide/11-docker.md](./docs/guide/11-docker.md).
+> Download https://github.com/casper-jh-chang/trip-agent to my computer, set it up as its AGENTS.md says, then plan my trip: 4 days in Quanzhou in March for two; we like old streets and street food; I want the web page and an offline copy.
 
-Agent setup notes are in [`docs/harness/`](./docs/harness/). Research needs a browser with your logins; Ego Lite is recommended, see [`skills/trip-browser`](./skills/trip-browser/SKILL.md).
-
-## Start
-
-1. Open your agent in the repo and say: **"Read AGENTS.md first."**
-2. Describe the trip, for example: **"Plan 4 days in Quanzhou in March for two; we like old streets and street food; I want the web page and an offline copy."**
-
-The agent stops at every confirmation point:
+The first setup takes about 5–15 minutes. Then answer its questions; it stops at every decision:
 
 ```mermaid
 flowchart LR
@@ -56,6 +37,12 @@ flowchart LR
   D --> E[Automatic checks]
   E --> F[Map site]
 ```
+
+## Install (for developers)
+
+One command: `./bin/setup` on macOS / Linux, `bin\setup.cmd` on Windows. It finds or installs Python, creates `.venv`, installs the dependencies (switching to a domestic mirror when PyPI or npm is slow), sets up browser QA with the Chrome or Edge already on the computer, and ends with `trip doctor`. Add `--dev` (`-Dev` on Windows) for the test tools. Safe to re-run. Manual steps and troubleshooting: [docs/guide/01-install.md](./docs/guide/01-install.md) (Chinese).
+
+On Windows, read every `./bin/trip` in the docs as `bin\trip.cmd`. Agent notes are in [`docs/harness/`](./docs/harness/). Research needs a browser with your logins; Ego Lite is recommended, see [`skills/trip-browser`](./skills/trip-browser/SKILL.md).
 
 ## What is in the repo
 

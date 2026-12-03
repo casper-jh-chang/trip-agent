@@ -40,7 +40,7 @@
 
 ## 目录
 
-1. [安装](./01-install.md)
+1. [安装与排错](./01-install.md)（一般用不到：AI 运行 `bin/setup` 一条命令就装好）
 2. [接入你的 agent](./02-connect-your-agent.md)
 3. [配置浏览器（调研要用）](./03-browser.md)
 4. [第一次规划：完整走一遍](./04-first-trip.md)

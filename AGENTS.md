@@ -20,9 +20,13 @@
 3. 每个阶段开始前，读 `skills/<name>/SKILL.md`。
 
 ## 运行环境
-- 安装依赖：`pip install -e .`（Python 3.10+）。如果要跑网页验收，再在 `tripkit/qa` 里执行 `npm i && npx playwright install chromium`。macOS 和 Windows 的详细步骤见 `docs/guide/01-install.md`。
+- **第一次用，先装环境，只跑一条命令**：macOS / Linux 运行 `./bin/setup`，Windows 运行 `bin\setup.cmd`。
+  - 还没有仓库时先下载：有 git 就 `git clone https://github.com/casper-jh-chang/trip-agent.git`，放在路径里没有空格和中文的地方（比如 `~/code`、`C:\code`）；没有 git 就下载 `https://github.com/casper-jh-chang/trip-agent/archive/refs/heads/main.zip` 解压。
+  - 它会自己装 Python、建 `.venv`、装依赖，国内网络自动换镜像，网页验收用电脑自带的 Edge 或 Chrome，全程不需要用户按键，可以重复运行。不要自己照着文档一步步装，也不要改系统设置。
+  - 最后一行是"装好了"就开始干活。有 FAIL 时，把最后 20 行原样告诉用户，再按 `docs/guide/01-install.md` 的排错表处理。
+  - 跟用户说人话，比如"正在准备工具，大约 5 分钟"，不要把命令和报错细节甩给用户，除非要用户动手。
 - **Windows**：文档和 skill 里的 `./bin/trip <命令>` 一律换成 `bin\trip.cmd <命令>`（PowerShell 和 cmd 都能用；Git Bash 里照写 `./bin/trip`）。不用设置 `PYTHONUTF8` 或 `chcp`，`trip` 读写和输出都固定 UTF-8。macOS 专有的命令（`open`、`cp -r`）换成 PowerShell 的 `start`、`Copy-Item -Recurse`。
-- 开工前先运行 `./bin/trip doctor`，缺什么按提示补上；缺的东西如实告诉用户，不要编造结果。
+- 之后每次开工前运行 `./bin/trip doctor`，缺什么就重跑一次 setup；还缺的东西如实告诉用户，不要编造结果。
 - 所有确定性的步骤都通过 `./bin/trip <命令>` 完成，用 `./bin/trip --help` 查看全部命令。同一份数据，不管哪个 agent 来跑，结果都一样。
 - 浏览器（调研时需要登录态）：见 `skills/trip-browser/SKILL.md`。推荐 Ego Lite，也可以用 computer use 或你自带的浏览器。
 - 状态记录在 `trips/<slug>/state.json`。换一个会话或换一个 agent，先运行 `./bin/trip state trips/<slug>`，再接着做。
