@@ -4,7 +4,7 @@
 
 | Agent | 怎么接入 |
 |---|---|
-| **Claude Code** | 在仓库目录里打开即可（`CLAUDE.md` 会指向 `AGENTS.md`）。可选：`bin/install-skills claude` 把 skills 链接到 `~/.claude/skills/`；把 `agents/*.md` 复制或链接到 `.claude/agents/`，就能用子 agent 并行调研 |
+| **Claude Code** | 在仓库目录里打开即可（`CLAUDE.md` 会指向 `AGENTS.md`）。可选：`bin/install-skills claude` 把 skills 链接到 `~/.claude/skills/`（Windows 用 `bin\install-skills.cmd claude`）；把 `agents/*.md` 复制或链接到 `.claude/agents/`，就能用子 agent 并行调研 |
 | **Codex** | 自动读取 `AGENTS.md`；支持 skills 的版本可以运行 `bin/install-skills codex` |
 | **Cursor** | `.cursor/rules/trip-agent.mdc` 会自动生效；用带终端权限的 Agent 模式 |
 | **Gemini CLI** | `GEMINI.md` 会指向 `AGENTS.md` |

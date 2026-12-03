@@ -21,12 +21,22 @@
 
 ## 安装
 
+macOS / Linux：
 ```bash
 git clone https://github.com/casper-jh-chang/trip-agent.git && cd trip-agent
 python3 -m venv .venv && .venv/bin/pip install -e .     # Python 3.10+
 npm i && npx playwright install chromium                 # 可选：网页自动验收
 ./bin/trip doctor                                        # 检查环境缺什么
 ```
+
+Windows（PowerShell）：
+```powershell
+git clone https://github.com/casper-jh-chang/trip-agent.git; cd trip-agent
+py -3.12 -m venv .venv; .venv\Scripts\python -m pip install -e .
+npm i; npx playwright install chromium                  # 可选：网页自动验收
+bin\trip.cmd doctor                                     # 检查环境缺什么
+```
+Windows 上把文档里的 `./bin/trip` 换成 `bin\trip.cmd`。每一步的详细说明和常见报错见 [安装教程](./docs/guide/01-install.md)（macOS 和 Windows 分开写）。
 
 不想在电脑上装地图依赖，也可以用 Docker 跑构建步骤，见 [用 Docker 运行](./docs/guide/11-docker.md)。
 

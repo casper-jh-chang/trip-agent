@@ -32,7 +32,7 @@ def prompts(trip: Trip):
         open(os.path.join(out, name + "-prompt.txt"), "w", encoding="utf-8").write(text)
         manifest["assets"].append({"day": day, "k": h["k"], "name": h["t"], "image": f"inbox/{name}.png", "prompt": f"prompts/{name}-prompt.txt", "scene": scene, "status": "todo"})
     manifest["expected_count"] = len(manifest["assets"])
-    json.dump(manifest, open(trip.p("art", "manifest.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump(manifest, open(trip.p("art", "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("prompts:", manifest["expected_count"], "->", out)
 
 

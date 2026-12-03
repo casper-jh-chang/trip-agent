@@ -28,6 +28,15 @@ npm i && npx playwright install chromium                 # optional: browser acc
 ./bin/trip doctor                                        # shows what is missing
 ```
 
+Windows (PowerShell):
+```powershell
+git clone https://github.com/casper-jh-chang/trip-agent.git; cd trip-agent
+py -3.12 -m venv .venv; .venv\Scripts\python -m pip install -e .
+npm i; npx playwright install chromium                  # optional: browser acceptance tests
+bin\trip.cmd doctor                                     # shows what is missing
+```
+On Windows, read every `./bin/trip` in the docs as `bin\trip.cmd`. Step-by-step notes and common errors for macOS and Windows: [docs/guide/01-install.md](./docs/guide/01-install.md) (Chinese).
+
 To skip installing the map libraries, run the build steps in Docker: see [docs/guide/11-docker.md](./docs/guide/11-docker.md).
 
 Agent setup notes are in [`docs/harness/`](./docs/harness/). Research needs a browser with your logins; Ego Lite is recommended, see [`skills/trip-browser`](./skills/trip-browser/SKILL.md).

@@ -12,7 +12,7 @@ from conftest import JINAN, ROOT, load, save
 from tripkit.misc import state_get, state_set
 from tripkit.trip import Trip
 
-TRIP = os.path.join(ROOT, "bin", "trip")
+TRIP = os.path.join(ROOT, "bin", "trip.cmd" if os.name == "nt" else "trip")
 ENV = {**os.environ, "TRIP_PYTHON": sys.executable}
 
 
@@ -45,7 +45,7 @@ def test_cli_validate_exit_code(copy_trip):
 def test_serve_gives_an_http_url_for_the_site_and_stops(tmp_path):
     import urllib.request
     from tripkit.misc import serve
-    (tmp_path / "index.html").write_text("hello")
+    (tmp_path / "index.html").write_text("hello", encoding="utf-8")
     with serve(str(tmp_path)) as url:
         assert url.startswith("http://127.0.0.1:")
         assert urllib.request.urlopen(url + "index.html", timeout=5).read() == b"hello"

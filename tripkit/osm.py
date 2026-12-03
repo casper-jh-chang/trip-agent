@@ -34,7 +34,7 @@ def fetch_coast(bbox, out):
     q = f'[out:json][timeout:180];way["natural"="coastline"]({S},{W},{N},{E});out geom;'
     req = urllib.request.Request(OVERPASS, data=urllib.parse.urlencode({"data": q}).encode(), headers=UA)
     data = json.load(urllib.request.urlopen(req, timeout=240))
-    json.dump(data, open(out, "w"))
+    json.dump(data, open(out, "w", encoding="utf-8"))
     return len(data.get("elements", []))
 
 
@@ -46,7 +46,7 @@ def fetched_bbox(trip: Trip):
     """The extent the cached graph really covers: the recorded fetch box, else the cached graph's node bounds."""
     p = fetched_bbox_path(trip)
     if os.path.exists(p):
-        return json.load(open(p))
+        return json.load(open(p, encoding="utf-8"))
     g = os.path.join(trip.build, "graph.pkl")
     if os.path.exists(g) and os.path.getsize(g):
         try:
@@ -78,7 +78,7 @@ def fetch(trip: Trip, cache=None, coast_file=None):
     parks = ox.features_from_bbox(tuple(fb), tags={"leisure": "park", "landuse": "grass"})
     keep = lambda df: df[df.geometry.type.isin(["Polygon", "MultiPolygon"])][["geometry"]].to_crs(epsg)
     pickle.dump({"edges": edges, "water": keep(water), "parks": keep(parks), "epsg": epsg}, open(os.path.join(trip.build, "osm.pkl"), "wb"))
-    with open(fetched_bbox_path(trip), "w") as f:
+    with open(fetched_bbox_path(trip), "w", encoding="utf-8") as f:
         json.dump(list(fb), f)
     coast_out = os.path.join(trip.build, "coast.json")
     if coast_file:
@@ -86,5 +86,5 @@ def fetch(trip: Trip, cache=None, coast_file=None):
     elif itin.get("map", {}).get("coast", True):
         n = fetch_coast(rb, coast_out)
     else:
-        json.dump({"elements": []}, open(coast_out, "w")); n = 0
+        json.dump({"elements": []}, open(coast_out, "w", encoding="utf-8")); n = 0
     print("osm done: edges", len(edges), "water", len(water), "parks", len(parks), "coast", n, round(time.time() - t), "s")

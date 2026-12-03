@@ -33,7 +33,7 @@ def test_fetch_stops_before_downloading(copy_trip, monkeypatch):
 
 def test_routes_stop_when_pins_left_the_fetched_area(copy_trip):
     t = copy_trip(JINAN)
-    with open(os.path.join(t, "build", "fetch_bbox.json"), "w") as f:
+    with open(os.path.join(t, "build", "fetch_bbox.json"), "w", encoding="utf-8") as f:
         json.dump(JINAN_ORIGINAL_FETCH, f)
     with pytest.raises(SystemExit) as e:
         routes.build(Trip(t))
@@ -44,7 +44,7 @@ def test_map_all_refetches_when_the_cached_graph_does_not_cover_the_pins(copy_tr
     from tripkit import cli, render
     t = copy_trip(JINAN)
     open(os.path.join(t, "build", "osm.pkl"), "wb").close()
-    with open(os.path.join(t, "build", "fetch_bbox.json"), "w") as f:
+    with open(os.path.join(t, "build", "fetch_bbox.json"), "w", encoding="utf-8") as f:
         json.dump(JINAN_ORIGINAL_FETCH, f)
     calls = []
     monkeypatch.setattr(osm, "fetch", lambda trip, *a: calls.append("fetch"))
@@ -58,7 +58,7 @@ def test_map_all_reuses_a_cached_graph_that_covers_the_pins(copy_trip, monkeypat
     from tripkit import cli, render
     t = copy_trip(JINAN)
     open(os.path.join(t, "build", "osm.pkl"), "wb").close()
-    with open(os.path.join(t, "build", "fetch_bbox.json"), "w") as f:
+    with open(os.path.join(t, "build", "fetch_bbox.json"), "w", encoding="utf-8") as f:
         json.dump(load(t, "itinerary.json")["map"]["fetch_bbox"], f)
     calls = []
     monkeypatch.setattr(osm, "fetch", lambda trip, *a: calls.append("fetch"))
@@ -88,7 +88,7 @@ def test_legacy_build_is_checked_against_the_graph_it_actually_has(copy_trip, mo
 def test_unreadable_cache_explains_how_to_fix_it(copy_trip):
     from tripkit import render
     t = copy_trip(JINAN)
-    with open(os.path.join(t, "build", "fetch_bbox.json"), "w") as f:
+    with open(os.path.join(t, "build", "fetch_bbox.json"), "w", encoding="utf-8") as f:
         json.dump(load(t, "itinerary.json")["map"]["fetch_bbox"], f)
     for name in ("osm.pkl", "graph.pkl"):
         with open(os.path.join(t, "build", name), "wb") as f:

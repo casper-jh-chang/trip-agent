@@ -29,6 +29,59 @@ jobs:
           cp -r tests/fixtures/jinan-2026 "$RUNNER_TEMP/jinan"
           ./bin/trip compare "$RUNNER_TEMP/jinan"
 
+  windows:
+    # Windows defaults files and pipes to a legacy code page (cp1252 here, GBK on Chinese Windows) and has no bash
+    # by default: run the tests and every entry point there (bin\trip.cmd from cmd and PowerShell, python -m tripkit,
+    # the pip `trip` command, bin/trip from Git Bash), plus browser QA. PYTHONUTF8 is deliberately left unset.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true; $ErrorActionPreference = 'Stop'
+          python -m venv .venv
+          .venv\Scripts\python -m pip install -e ".[test]"
+          npm ci --no-audit --no-fund
+          npx playwright install chromium
+      - name: Unit and regression tests (offline)
+        shell: pwsh
+        run: .venv\Scripts\python -m pytest
+      - name: Entry points (PowerShell)
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true; $ErrorActionPreference = 'Stop'
+          bin\trip.cmd doctor
+          bin\trip.cmd validate examples\xiamen-2026\trip
+          Copy-Item -Recurse tests\fixtures\jinan-2026 "$env:RUNNER_TEMP\jinan"
+          bin\trip.cmd compare "$env:RUNNER_TEMP\jinan"
+          bin\trip.cmd web "$env:RUNNER_TEMP\jinan"
+          .venv\Scripts\python -m tripkit state "$env:RUNNER_TEMP\jinan"
+          .venv\Scripts\trip.exe criteria draft "$env:RUNNER_TEMP\jinan"
+      - name: Entry points (cmd.exe)
+        shell: cmd
+        run: |
+          call bin\trip.cmd validate examples\xiamen-2026\trip || exit /b 1
+          call bin\trip.cmd state "%RUNNER_TEMP%\jinan" || exit /b 1
+      - name: Entry point (Git Bash)
+        shell: bash
+        run: ./bin/trip validate examples/xiamen-2026/trip
+      - name: trip qa on the Xiamen example
+        shell: pwsh
+        run: bin\trip.cmd qa examples\xiamen-2026 --out "$env:RUNNER_TEMP\qa-report.md"
+      - name: Show the report
+        if: always()
+        shell: pwsh
+        run: Get-Content "$env:RUNNER_TEMP\qa-report.md" -ErrorAction SilentlyContinue
+
   web-qa:
     # Browser acceptance on the Xiamen example page at four screen sizes (R-C5: served over http by trip qa).
     runs-on: ubuntu-latest
