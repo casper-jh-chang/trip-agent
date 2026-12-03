@@ -104,7 +104,7 @@ def draft(trip: Trip):
                         + ([{"rule": "每天最多 1 个标志性景点", "from": has("P1") + ["D8"]}] if repeat else []),
             "hard": [{"rule": "不在 exclude 里（按地点粒度，不连带整片街区）", "from": has("P3") or ["D6"]}],
             "score": [hype("sight"), {"signal": "纯人造布景、差评集中在不值票价", "points": -2, "from": ["D5"]}],
-            "not_criteria": [{"what": "没查就认定用户不会感兴趣", "why": "济南这样漏掉了明水古城", "from": ["D6"]}],
+            "not_criteria": [{"what": "没查就认定用户不会感兴趣", "why": "会漏掉用户其实值得专程去的地方，比如远郊的新景区", "from": ["D6"]}],
         },
         "meal": {
             "goal": "每顿午饭、晚饭至少 1 个本地特色候选",
@@ -140,8 +140,8 @@ def draft(trip: Trip):
             "score": [{"signal": "对口品类", "points": 2, "from": ["P6"]}, hype("bar"),
                       {"signal": "评价少但评分 ≥4.5", "points": 0, "note": "保留，risks 写评价样本少", "from": ["D3"]}],
             "drop_reasons_allowed": FLOW_DROP + ["强制低消"],
-            "not_criteria": [{"what": "网红打卡店", "why": "济南的 THANK BAR 就是因此被排掉的", "terms": HYPE_TERMS, "from": ["D5"]},
-                             {"what": "只搜一个品类词", "why": "济南的连枝是精酿，只搜鸡尾酒找不到", "from": ["D5"]}],
+            "not_criteria": [{"what": "网红打卡店", "why": "网红不等于不好，按这个排会误伤口碑好的店", "terms": HYPE_TERMS, "from": ["D5"]},
+                             {"what": "只搜一个品类词", "why": "同一类店名目很多（鸡尾酒、精酿、清吧），只搜一个词会漏", "from": ["D5"]}],
         }
     if prefs["food"].get("coffee"):
         cats["cafe"] = {

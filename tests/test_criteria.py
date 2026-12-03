@@ -12,7 +12,7 @@ from conftest import JINAN, ROOT, load, save
 from tripkit import criteria, validate
 from tripkit.trip import Trip
 
-EXAMPLE = os.path.join(ROOT, "docs", "design", "criteria-example", "jinan-2026.criteria.json")
+EXAMPLE = os.path.join(ROOT, "tests", "fixtures", "criteria", "jinan-2026.criteria.json")
 with open(os.path.join(ROOT, "schemas", "criteria.schema.json"), encoding="utf-8") as f:
     SCHEMA = json.load(f)
 

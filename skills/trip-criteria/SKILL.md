@@ -13,7 +13,7 @@ description: Use right after trip-intake and before any searching. Translates th
 - 输出：
   - `criteria.json`：机器读的标准，结构见 `schemas/criteria.schema.json`；
   - `criteria.md`：给用户看、请用户确认的那一页，由 `trip criteria render` 从 JSON 生成，不手写。
-- 完整示例：`docs/design/criteria-example/jinan-2026.md` 和同名 `.criteria.json`。
+- 完整示例：`examples/xiamen-2026/trip/criteria.md` 和同目录的 `criteria.json`。
 
 ## 流程
 1. **生成草稿**：运行 `trip criteria draft trips/<slug>`。它从 `preferences.json` 和默认规则生成 `criteria.json` 和 `criteria.md`：
@@ -59,4 +59,4 @@ description: Use right after trip-intake and before any searching. Translates th
 ## 参考
 - `docs/RULES.md`：R-P9，以及标准里引用的默认规则 R-D5、R-D6、R-D11、R-D13、R-D14、R-P7、R-P8、R-H1、R-H4。
 - `skills/trip-research/references/scoring.md`：本地特色信号和"网红"加减分的细则。
-- `docs/design/criteria-example/`：济南示例。
+- `examples/xiamen-2026/trip/criteria.md`：厦门示例。
