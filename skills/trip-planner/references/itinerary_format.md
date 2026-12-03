@@ -1,16 +1,16 @@
 # itinerary.json 字段说明
 
-地图、网页、插画、验收全部从这个文件读取数据。完整样例见 `examples/xiamen-2026/trip/itinerary.json`。
+地图、网页、插画、验收全部从这个文件读取数据。格式定义见 `schemas/itinerary.schema.json`。下表"例子"一列只示意格式，内容按你的行程写。
 
 ## 顶层字段
 | 字段 | 说明 | 例子 |
 |---|---|---|
-| slug | 行程目录名 | `xiamen-2026` |
-| city_zh / city_en | 城市的中英文名 | 厦门 / XIAMEN |
-| title_zh / page_title | 封面标题 / 浏览器标题 | 厦门 · 五日路书 / 厦门五日路书 |
-| date_line | 封面底部一行 | 2026.12.25 — 12.29 · 济南往返 |
-| cover_sub | 菜单里封面那一项的副标题 | Xiamen · 五天总览 |
-| center | 封面上显示的坐标 [lon, lat] | [118.0894, 24.4798] |
+| slug | 行程目录名 | `<目的地拼音>-<年份>` |
+| city_zh / city_en | 城市的中英文名 | 城市名 / CITY NAME |
+| title_zh / page_title | 封面标题 / 浏览器标题 | 城市名 · N 日路书 / 城市名 N 日路书 |
+| date_line | 封面底部一行 | 开始日期 — 结束日期 · 出发地往返 |
+| cover_sub | 菜单里封面那一项的副标题 | 城市英文名 · N 天总览 |
+| center | 封面上显示的坐标 [lon, lat] | [经度, 纬度] |
 | map.theme | maptoposter 主题名（见 `tripkit/themes/`） | copper_patina |
 | map.bbox | 整张地图的范围 [W,S,E,N]；不写就按全部图钉外扩 20% | |
 | map.fetch_bbox | 抓取路网的范围；不写就等于 bbox | |
@@ -19,7 +19,7 @@
 | map.labels | 地图上的地名 [[名称, lon, lat]]，不加描边 | |
 | routes.via | 需要途经某点的路线 [[day, a, b, 途经的图钉编号]] | `[[5,3,4,1]]` 表示回酒店取行李 |
 | routes.ferry | 渡轮段 [[day, a, b]]，画成点线 | |
-| summary | 总结页：budget_title、budget、checklist[]。budget 每项写成 `{item, note, amount, approx, source}`，amount 是数字，approx 取 from（起）/ about（约）/ exact；合计自动算，不用写 total（R-D17）。旧写法 [项目, 备注, 金额文字] 仍能显示，但 validate 会提示改 | `{"item": "鼓浪屿船票", "note": "往返", "amount": 35, "approx": "exact"}` |
+| summary | 总结页：budget_title、budget、checklist[]。budget 每项写成 `{item, note, amount, approx, source}`，amount 是数字，approx 取 from（起）/ about（约）/ exact；合计自动算，不用写 total（R-D17）。旧写法 [项目, 备注, 金额文字] 仍能显示，但 validate 会提示改 | `{"item": "船票", "note": "往返", "amount": 35, "approx": "exact"}` |
 | notes.day_foot | 每天卡片底部的数据来源说明 | 营业时间和人均来自大众点评（2026-12-01 查询）；车程为估算。 |
 | notes.art_credit | 插画来源说明 | 由 ChatGPT 图像生成 |
 
@@ -34,7 +34,7 @@
 | frame_ll | 可选。手动指定当天的取景范围 [W,S,E,N]；不写就按当天图钉自动计算。**只影响渲染出来的底图，不改页面上的相机** |
 | crop_params | 可选。[外扩倍数, 像素宽]；不写就自动判断。**同样只影响底图** |
 
-> 图钉被卡片挡住、手机上取景不对，是页面相机的问题，要在模板 `tripkit/templates/page.tpl.html` 里解决，改 `frame_ll` / `crop_params` 没用（R-V13）。济南这次在这两个字段上白试了两轮。
+> 图钉被卡片挡住、手机上取景不对，是页面相机的问题，要在模板 `tripkit/templates/page.tpl.html` 里解决，改 `frame_ll` / `crop_params` 没用（R-V13）。不要在这两个字段上反复试。
 
 ## 写作要求
 - `info[0]`：两句以内，用自己的话写，不照抄百科。

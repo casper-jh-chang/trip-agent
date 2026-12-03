@@ -16,7 +16,7 @@ description: Use whenever a trip-agent step needs a browser with the traveller's
 | **内置浏览器 / Playwright / 浏览器扩展** | 用 agent 自带的浏览器（Claude 的内置浏览器或 Chrome 扩展、Cursor 的浏览器、Playwright MCP 等），或者 `references/builtin-playwright.md` | ① 最容易获得；② 能直接读页面结构，比截图快、也更准 | ① 内置浏览器和 Playwright 通常没有你的登录态，要在里面重新扫码登录，有的会话结束后登录就丢了；② 自动化特征明显，更容易触发风控和验证码；③ 浏览器扩展虽然有登录态，但会和你抢标签页；④ 各 agent 的浏览器能力差别大，操作步骤需要按 procedure 逐步执行 |
 
 ## 怎么选
-- 装了 Ego Lite：用 Ego Lite，体验和厦门这次一致。
+- 装了 Ego Lite：用 Ego Lite（推荐）。
 - 没装 Ego Lite，agent 有内置浏览器或扩展：用它，先在里面把各平台登录一次。
 - 只有 computer use：能做，但会慢，适合少量核实，不适合大批量调研。
 - 以上都没有：调研阶段改由用户手动完成。agent 给出要搜的关键词和要看的信息，用户看完把链接和摘要贴回来，其余环节照常自动运行。

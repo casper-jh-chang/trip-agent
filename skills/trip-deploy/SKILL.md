@@ -13,7 +13,7 @@ description: Use when the traveller wants the roadbook page online or shareable.
    - 默认推荐 Netlify（`<名字>.netlify.app`）。
    - Cloudflare Pages（`*.pages.dev`）和 Vercel（`*.vercel.app`）在中国大陆经常打不开，不推荐给要在国内用的行程。
    - 免费的顶级域名基本已经没有了（eu.org 审核要几周到几个月）。
-2. **想名字**：按"目的地 + 天数 / 年份"组合，比如 `xiamen-5days`、`xiamen2026`。用 `curl -s -o /dev/null -w "%{http_code}" https://<名字>.netlify.app/` 检查：返回 404 说明多半还没人用。
+2. **想名字**：按"目的地 + 天数 / 年份"组合，比如 `<目的地拼音>-5days`、`<目的地拼音>2027`。用 `curl -s -o /dev/null -w "%{http_code}" https://<名字>.netlify.app/` 检查：返回 404 说明多半还没人用。
 3. **征得同意**：告诉用户网页公开后，任何拿到链接的人都能看到出行日期和酒店，**等用户确认平台、名字和公开范围后再继续**。
 4. **打包**：`trip pack trips/<slug>`，生成 `dist/<slug>-site.zip`，里面只放网页需要的文件。
 5. **部署**，两种方式任选：

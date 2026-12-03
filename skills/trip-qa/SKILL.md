@@ -6,7 +6,7 @@ description: Use after any change to the itinerary, map, art or page template, a
 # trip-qa · 验收
 
 ## 目的
-把厦门这次用户纠正过的问题全部变成自动检查，保证每次改动后都不回退，任何 agent 产出的网页都达到同样的标准。
+把网页必须满足的行为（`docs/RULES.md` 里的 R-V 系列）变成自动检查，保证每次改动后都不回退，任何 agent 产出的网页都达到同样的标准。
 
 ## 两层检查
 1. **数据一致性**：`trip validate trips/<slug>`，检查以下几项：

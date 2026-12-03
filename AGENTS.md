@@ -12,7 +12,7 @@
 3. 排出路书；
 4. 做出一个翻页地图网页（真实路线、景点卡片、单文件离线版），用户要的话再部署上线。
 
-效果标准就是 `examples/xiamen-2026/`。
+效果标准写在 `docs/RULES.md` 和每个 skill 的检查清单里，`trip validate` 和 `trip qa` 会自动检查。按这次用户的需求做，不要照搬别的行程。
 
 ## 开始前必读
 1. `docs/RULES.md`：硬性规则，每一条都来自真实项目里用户的纠正。
@@ -41,7 +41,7 @@ agents/      4 个角色（带 frontmatter，可直接作为子 agent）：orche
 tripkit/     确定性代码（地图、路线、网页模板、主题、打包、插画、校验、验收、对比）
 bin/         trip 命令（Windows 用 trip.cmd）、install-skills
 schemas/     数据格式定义
-examples/    厦门样例（黄金标准）
+examples/    厦门样例（展示和开发测试用，规划时不用参考）
 docs/        guide/ 使用教程 · harness/ 各 agent 接入 · RULES.md 硬性规则 · design/ 设计与测试
 trips/       你的行程（已被 gitignore）
 ```

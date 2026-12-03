@@ -24,3 +24,5 @@
 | [archive/RETRO-jinan-2026.md](./archive/RETRO-jinan-2026.md) | 济南测试的原始复盘，已并入 OPTIMIZATION |
 | [archive/WEB-BUILD-RETRO.md](./archive/WEB-BUILD-RETRO.md) | 济南网页构建的专项复盘，已并入 OPTIMIZATION |
 | [archive/PROGRESS-2026-12-01.md](./archive/PROGRESS-2026-12-01.md) | 2026-12-01 到 12-02 的进度说明 |
+| [archive/search_lessons-jinan-bars.md](./archive/search_lessons-jinan-bars.md) | 济南漏掉两家酒吧的搜索复盘，规则已并入 trip-research skill |
+| [archive/art-style-exploration/](./archive/art-style-exploration/) | 厦门插画风格探索的 v2–v6 prompt 和生成记录 |
