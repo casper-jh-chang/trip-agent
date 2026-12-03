@@ -14,9 +14,9 @@
 - 第 7 节是验收清单，建议做成回归用例。
 - 没写的部分不要顺手改：这次的范围是「候选池的生成方式和判定标准」，不动 UI 视觉。
 - **本文与另外两份文档的关系**：
-  - `docs/design/RETRO-jinan-2026.md`＝复盘（为什么改、改哪些），
+  - `docs/design/archive/RETRO-jinan-2026.md`＝复盘（为什么改、改哪些），
   - `skills/trip-research/references/search_lessons.md`＝酒吧一项的细节，
-  - `docs/design/WEB-BUILD-RETRO.md`＝网页构建专项（抓取/几何/模板/QA 的问题与提速），
+  - `docs/design/archive/WEB-BUILD-RETRO.md`＝网页构建专项（抓取/几何/模板/QA 的问题与提速），
   - 本文＝施工单（改哪里、怎么验）。
   - 三者编号已对齐：规则号 R-*、代码项 T1–T14 全局唯一。**若未来出现冲突，以本文为准，并回头同步另外两份。**
 

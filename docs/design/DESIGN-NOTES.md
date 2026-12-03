@@ -14,7 +14,7 @@
    - 从"评估一份旧路书"一路做到上线的交互网页，中间改了几十轮；
    - 这些修改沉淀成了可以复现的 skills 和规则。
    - 样例：https://xiamen-5days.netlify.app
-   - 文档：`docs/design/PLAN.md`。
+   - 文档：`docs/design/archive/PLAN.md`。
 2. **每条规则都来自用户的一次真实纠正。**
    - 规则不是凭空想出来的，规则文档里大多写明了"这条是因为哪次出了什么错"；
    - 现在一共有 D、P、H、T、V、A、C 七类，六十多条。
@@ -40,7 +40,7 @@
    - 问卷只问和这次需求有关的问题，并显示进度（"3/8"）。
      例子：用户没说要去酒吧，就不会问"接不接受精酿"。
    - 案例：济南测试里，有 8 条关键偏好是用户中途纠正才得到的。
-   - 文档：ROADMAP M3.5、`skills/trip-criteria/SKILL.md`、`criteria-example/`。
+   - 文档：ROADMAP M3.5、`skills/trip-criteria/SKILL.md`、`examples/xiamen-2026/trip/criteria.md`。
 6. **和 agent 无关。**
    - Claude Code、Codex、Cursor、Gemini CLI、DeepSeek 等，只要能读文件、跑命令，就能做出同样的效果。
    - 怎么做到：
@@ -51,7 +51,7 @@
    - "多 agent"只是角色定义：
      - 支持子 agent 的工具可以并行跑调研和选酒店；
      - 不支持的，由同一个 agent 按顺序扮演每个角色。
-   - 文档：`docs/design/SKILLS_AGENTS_PLAN.md`。
+   - 文档：`docs/design/archive/SKILLS_AGENTS_PLAN.md`。
 7. **判断交给模型，确定性的工作交给脚本。**
    - 交给脚本：地图、路线、网页、打包、验收；同一份数据，不管哪个 agent 来跑，产出都一样。
    - 交给模型：只有调研判断、行程编排、文案。
