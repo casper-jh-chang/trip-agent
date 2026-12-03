@@ -125,3 +125,40 @@ jobs:
           mkdir -p "$RUNNER_TEMP/trips" && cp -r tests/fixtures/jinan-2026 "$RUNNER_TEMP/trips/jinan"
           docker run --rm -v "$RUNNER_TEMP/trips:/app/trips" trip-agent web trips/jinan
           test -s "$RUNNER_TEMP/trips/jinan/site/index.html"
+
+  setup:
+    # The one-command installer on fresh runners, the way a new user (or their AI) runs it: no setup-python /
+    # setup-node actions, nothing pre-installed by this workflow. Then a page build and browser QA with the
+    # browser already on the machine (Edge on Windows, Chrome on macOS / Linux). Fails if setup takes over 15 min.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: bin\setup.cmd (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          powershell -NoProfile -Command "$t=Get-Date; cmd /c bin\setup.cmd; $c=$LASTEXITCODE; $m=((Get-Date)-$t).TotalMinutes; Write-Host ('setup took {0:N1} min' -f $m); if ($c -ne 0) { exit $c }; if ($m -gt 15) { Write-Host 'setup took over 15 min'; exit 1 }"
+      - name: bin/setup (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: |
+          start=$(date +%s); ./bin/setup; code=$?; secs=$(( $(date +%s) - start ))
+          echo "setup took $secs s"; [ $code -eq 0 ] && [ $secs -le 900 ]
+      - name: Re-run is a no-op
+        if: runner.os != 'Windows'
+        run: ./bin/setup | grep -q "已经有了，跳过"
+      - name: Build a page and run browser QA with the system browser
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/t" && cp -r tests/fixtures/jinan-2026 "$RUNNER_TEMP/t/jinan"
+          ./bin/trip web "$RUNNER_TEMP/t/jinan" && test -s "$RUNNER_TEMP/t/jinan/site/index.html"
+          ./bin/trip doctor | grep "browser QA" | grep -q "system browser"
+          ./bin/trip qa examples/xiamen-2026 --only 1440x900 --out "$RUNNER_TEMP/qa.md"
+      - name: Show the QA report
+        if: always()
+        shell: bash
+        run: cat "$RUNNER_TEMP/qa.md" || true

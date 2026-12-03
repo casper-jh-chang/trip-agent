@@ -3,7 +3,9 @@
 * text=auto
 bin/trip text eol=lf
 bin/install-skills text eol=lf
+bin/setup text eol=lf
 *.sh text eol=lf
 *.cmd text eol=crlf
+*.ps1 text eol=crlf
 *.webp binary
 *.png binary

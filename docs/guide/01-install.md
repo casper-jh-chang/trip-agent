@@ -1,6 +1,36 @@
-# 01 · 安装
+# 01 · 安装与排错
 
-macOS 和 Windows 分开写，按你的电脑选一节照做即可。Linux 和 macOS 的命令基本一样（把 Homebrew 换成你的包管理器）。不想在电脑上装地图依赖，也可以用 Docker，见 [11 · 用 Docker 运行](./11-docker.md)。
+**一般用不到这一页。** 正常情况下，用户把仓库链接交给 AI，AI 运行一条命令就装好了：
+
+| 电脑 | 命令 |
+|---|---|
+| macOS / Linux | `./bin/setup` |
+| Windows（PowerShell 或 cmd） | `bin\setup.cmd` |
+
+这一页给两种情况用：一键安装报错了，或者你想手动一步步装。不想在电脑上装地图依赖，也可以用 Docker，见 [11 · 用 Docker 运行](./11-docker.md)。
+
+## 1.0 一键安装做了什么
+
+1. 找 Python 3.10 以上（优先 3.12）。没有的话：Mac 用 Homebrew 装；Windows 用 winget 自动装（已预先同意协议，不会停下来等按键），没有 winget 就从 python.org 下载安装包静默安装。装完在同一个窗口里刷新 PATH，不用关掉重开。
+2. 在仓库里建 `.venv` 虚拟环境。已经有了就跳过。
+3. 装 Python 依赖。PyPI 官方源 4 秒内连不上，就自动改用清华镜像；官方源装失败也会用镜像重试一次。
+4. 装网页验收工具（可选）：没有 Node.js 时，Mac 用 Homebrew、Windows 用 winget 安装；然后只装 Playwright 的程序包，**不下载浏览器**，验收直接用电脑上的 Edge（Windows 自带）或 Chrome。都没有时才下载 Playwright 自带的 Chromium（约 150 MB）。npm 官方源慢就用 npmmirror。
+5. 运行 `trip doctor`，最后一行是"装好了"就能用了。
+
+可以重复运行，装过的步骤会跳过。选项：`--dev`（Windows 用 `-Dev`）同时装测试工具；`--no-qa`（`-NoQa`）跳过网页验收工具。想指定镜像，设 `TRIP_PIP_INDEX` 或 `TRIP_NPM_REGISTRY`。
+
+### 一键安装报错时
+
+| 报错 | 怎么办 |
+|---|---|
+| `这台 Mac 没有 Python 3.10+` | 到 [python.org](https://www.python.org/downloads/macos/) 下载 3.12 安装包装好，或者先装 [Homebrew](https://brew.sh)，再运行一次 `./bin/setup` |
+| `自动安装 Python 没成功`（Windows） | 到 [python.org](https://www.python.org/downloads/windows/) 下载 3.12，安装时勾选"Add python.exe to PATH"，再运行一次 `bin\setup.cmd` |
+| `建虚拟环境失败`（Linux） | 先装 `python3-venv`（比如 `sudo apt install python3-venv`） |
+| `Python 库装不上` | 看上面几行的具体报错，对照下面 macOS / Windows 常见问题表。最常见的是 Python 太新、没有现成的安装包：装 3.12 后删掉 `.venv` 再运行一次 |
+| `验收工具没装上` / `没有 Node.js，跳过` | 只影响网页自动验收（`trip qa`），地图和网页照样能做。想补上就装 Node.js 后再运行一次 |
+| Windows 提示"禁止运行脚本" | 用 `bin\setup.cmd`，不要直接运行 `setup.ps1`：`.cmd` 会临时放行，不用改系统设置 |
+
+下面是手动安装的步骤，一键安装的每一步都和它对应。
 
 ## 1.1 要装什么
 
@@ -58,9 +88,9 @@ python3.12 -m venv .venv
 ```bash
 cd tripkit/qa
 npm i
-npx playwright install chromium
 cd ../..
 ```
+电脑上有 Chrome 就够了，`trip qa` 会直接用它。没有 Chrome 时，再在 `tripkit/qa` 里运行 `npx playwright install chromium`。
 
 ### 第 5 步：检查环境
 ```bash
@@ -131,9 +161,9 @@ py -3.12 -m venv .venv
 ```powershell
 cd tripkit\qa
 npm i
-npx playwright install chromium
 cd ..\..
 ```
+`trip qa` 会直接用 Windows 自带的 Edge，不用另外下载浏览器。
 
 ### 第 5 步：检查环境
 ```powershell
