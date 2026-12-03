@@ -34,7 +34,7 @@ if [ -z "$PY" ]; then
     fail "没有 Python 3.10+。用系统的包管理器装 python3（3.10 以上）和 python3-venv，再运行一次 ./bin/setup"
   fi
 fi
-echo "用 $PY（$("$PY" -V 2>&1)）"
+echo "用 ${PY}（$("$PY" -V 2>&1)）"
 
 step 2 "建虚拟环境 .venv"
 if [ -x .venv/bin/python ] && ok_py .venv/bin/python; then
