@@ -12,6 +12,16 @@ mkdir -p trips/xiamen-2026/site/art && cp examples/xiamen-2026/site/art/*.webp t
 open trips/xiamen-2026/dist/xiamen-2026.html
 ```
 
+Windows PowerShell：
+```powershell
+Copy-Item -Recurse examples\xiamen-2026\trip trips\xiamen-2026
+New-Item -ItemType Directory -Force trips\xiamen-2026\site\art | Out-Null
+Copy-Item examples\xiamen-2026\site\art\*.webp trips\xiamen-2026\site\art\
+bin\trip.cmd map all trips\xiamen-2026
+bin\trip.cmd web trips\xiamen-2026; bin\trip.cmd bundle trips\xiamen-2026
+start trips\xiamen-2026\dist\xiamen-2026.html
+```
+
 要做自己的行程，就按 `skills/trip-planner/references/itinerary_format.md` 写 `itinerary.json`：
 - 图钉只写名字时，可以用 `trip geocode` 补坐标；
 - 换地图风格，只要改 `map.theme`，可选的主题在 `tripkit/themes/`。整站配色会跟着变。

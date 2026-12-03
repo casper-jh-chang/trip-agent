@@ -35,7 +35,24 @@ def days_arg(s):
     return [int(x) for x in s.split(",") if x] if s else None
 
 
+def setup_env():
+    """Same behaviour on every OS and however `trip` is started (bin/trip, bin/trip.cmd, the pip `trip`
+    command, python -m tripkit). Windows consoles and pipes default to a legacy code page (GBK, cp1252),
+    so printing Chinese crashed; matplotlib rebuilt its font cache on every render without a cache dir."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    if not os.environ.get("MPLCONFIGDIR"):
+        mpl = os.path.join(ROOT, ".cache", "mpl")
+        try:
+            os.makedirs(mpl, exist_ok=True)
+            os.environ["MPLCONFIGDIR"] = mpl
+        except OSError:
+            pass  # read-only install: matplotlib falls back to its own default
+
+
 def main(argv=None):
+    setup_env()
     ap = argparse.ArgumentParser(prog="trip", description=__doc__, epilog=f"python: {sys.executable}",
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)

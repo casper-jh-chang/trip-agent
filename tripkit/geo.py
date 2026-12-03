@@ -48,9 +48,9 @@ class Proj:
         return round(self.WPX / (self.X1 - self.X0), 5)
 
     def to_json(self, path):
-        json.dump({"bbox": self.bbox, "epsg": self.epsg, "WPX": self.WPX}, open(path, "w"))
+        json.dump({"bbox": self.bbox, "epsg": self.epsg, "WPX": self.WPX}, open(path, "w", encoding="utf-8"))
 
     @classmethod
     def from_json(cls, path):
-        d = json.load(open(path))
+        d = json.load(open(path, encoding="utf-8"))
         return cls(d["bbox"], d["WPX"], d["epsg"])

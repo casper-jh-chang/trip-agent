@@ -33,7 +33,7 @@ def build(trip: Trip, days=None):
 
     itin = trip.itinerary
     proj = Proj.from_json(os.path.join(trip.build, "proj.json"))
-    meta = json.load(open(os.path.join(trip.build, "meta.json")))
+    meta = json.load(open(os.path.join(trip.build, "meta.json"), encoding="utf-8"))
     OSM = load_cache(trip, "osm.pkl")
     SEA = sea_polygon(trip, proj).iloc[0]
     G = load_cache(trip, "graph.pkl")
@@ -139,7 +139,7 @@ def build(trip: Trip, days=None):
             ln = LineString(coords).simplify(0.8)
             out["routes"].append({"a": p["n"], "b": q["n"], "ferry": False, "d": fmt(ln.coords), "km": round(L / 1000, 1),
                                   "ratio": round(L / max(1, math.dist(pa, pb)), 2), "via": len(stops) > 2})
-        json.dump(out, open(os.path.join(mapdir, f"day{day}.vec.json"), "w"), separators=(",", ":"))
+        json.dump(out, open(os.path.join(mapdir, f"day{day}.vec.json"), "w", encoding="utf-8"), separators=(",", ":"))
         rep = [(x["a"], x["b"], x["km"], x.get("ratio"), "ferry" if x["ferry"] else ("via" if x.get("via") else "")) for x in out["routes"]]
         report.append({"day": day, "routes": rep})
         print("day", day, "routes", rep, flush=True)

@@ -20,7 +20,8 @@
 3. 每个阶段开始前，读 `skills/<name>/SKILL.md`。
 
 ## 运行环境
-- 安装依赖：`pip install -r requirements.txt`（Python 3.10+）。如果要跑网页验收，再执行 `npm i -D playwright && npx playwright install chromium`。
+- 安装依赖：`pip install -e .`（Python 3.10+）。如果要跑网页验收，再执行 `npm i && npx playwright install chromium`。macOS 和 Windows 的详细步骤见 `docs/guide/01-install.md`。
+- **Windows**：文档和 skill 里的 `./bin/trip <命令>` 一律换成 `bin\trip.cmd <命令>`（PowerShell 和 cmd 都能用；Git Bash 里照写 `./bin/trip`）。不用设置 `PYTHONUTF8` 或 `chcp`，`trip` 读写和输出都固定 UTF-8。macOS 专有的命令（`open`、`cp -r`）换成 PowerShell 的 `start`、`Copy-Item -Recurse`。
 - 开工前先运行 `./bin/trip doctor`，缺什么按提示补上；缺的东西如实告诉用户，不要编造结果。
 - 所有确定性的步骤都通过 `./bin/trip <命令>` 完成，用 `./bin/trip --help` 查看全部命令。同一份数据，不管哪个 agent 来跑，结果都一样。
 - 浏览器（调研时需要登录态）：见 `skills/trip-browser/SKILL.md`。推荐 Ego Lite，也可以用 computer use 或你自带的浏览器。
@@ -38,7 +39,7 @@
 skills/      11 个 skill：intake criteria research hotel planner map art web qa deploy browser
 agents/      4 个角色（带 frontmatter，可直接作为子 agent）：orchestrator researcher hotel-scout builder
 tripkit/     确定性代码（地图、路线、网页模板、主题、打包、插画、校验、验收、对比）
-bin/         trip 命令、install-skills
+bin/         trip 命令（Windows 用 trip.cmd）、install-skills
 schemas/     数据格式定义
 examples/    厦门样例（黄金标准）
 docs/        guide/ 使用教程 · harness/ 各 agent 接入 · RULES.md 硬性规则 · design/ 设计与测试

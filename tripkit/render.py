@@ -21,7 +21,7 @@ ORDER = ["default", "residential", "tertiary", "secondary", "primary", "motorway
 
 
 def theme(name):
-    return json.load(open(os.path.join(HERE, "themes", f"{name}.json")))
+    return json.load(open(os.path.join(HERE, "themes", f"{name}.json"), encoding="utf-8"))
 
 
 def road_class(h):
@@ -44,7 +44,7 @@ def sea_polygon(trip: Trip, proj: Proj):
     from shapely.geometry import LineString, box
     from shapely.ops import linemerge, unary_union, polygonize
     W0, S0, E0, N0 = proj.bbox
-    coast = json.load(open(os.path.join(trip.build, "coast.json")))
+    coast = json.load(open(os.path.join(trip.build, "coast.json"), encoding="utf-8"))
     lines = [LineString([(p["lon"], p["lat"]) for p in el["geometry"]]) for el in coast.get("elements", []) if el.get("geometry") and len(el["geometry"]) > 1]
     B = box(W0, S0, E0, N0)
     bb = gpd.GeoSeries([B], crs=4326).to_crs(proj.epsg)
@@ -121,7 +121,7 @@ def render_all(trip: Trip, days=None, overview=True, wpx=6000):
         return im.size
 
     meta_path = os.path.join(trip.build, "meta.json")
-    meta = json.load(open(meta_path)) if (days and os.path.exists(meta_path)) else {"W": proj.WPX, "H": proj.HPX, "frames": {}, "crops": {}}
+    meta = json.load(open(meta_path, encoding="utf-8")) if (days and os.path.exists(meta_path)) else {"W": proj.WPX, "H": proj.HPX, "frames": {}, "crops": {}}
     if overview and not days:
         print("overview", render((proj.X0, proj.X1), (proj.Y0, proj.Y1), proj.WPX, os.path.join(mapdir, "overview.webp"), wscale=1.6, dpi=300), flush=True)
     for d in itin["days"]:
@@ -140,5 +140,5 @@ def render_all(trip: Trip, days=None, overview=True, wpx=6000):
         meta["frames"][str(n)] = [f0[0], f0[1], round(f1[0] - f0[0], 1), round(f1[1] - f0[1], 1)]
         print("day", n, size, flush=True)
     meta["theme"] = t
-    json.dump(meta, open(meta_path, "w"), ensure_ascii=False)
+    json.dump(meta, open(meta_path, "w", encoding="utf-8"), ensure_ascii=False)
     print("render ok", proj.WPX, proj.HPX)

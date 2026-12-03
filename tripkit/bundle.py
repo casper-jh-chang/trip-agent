@@ -19,7 +19,7 @@ def build(trip: Trip):
     for k in sorted(set(re.findall(r'"k": "([\w-]+)"', t))):
         if os.path.exists(os.path.join(site, "art", k + ".webp")):
             A[f"art/{k}.webp"] = b64(f"art/{k}.webp", "image/webp")
-    V = {d: json.load(open(os.path.join(site, f"map/day{d}.vec.json"))) for d in range(1, ndays + 1)}
+    V = {d: json.load(open(os.path.join(site, f"map/day{d}.vec.json"), encoding="utf-8")) for d in range(1, ndays + 1)}
 
     def rep(a, b):
         nonlocal t

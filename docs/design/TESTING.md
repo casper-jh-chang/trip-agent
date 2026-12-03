@@ -4,7 +4,7 @@
 
 ## 准备
 1. 安装并配置好 agent（DeepSeek harness），工作目录设为仓库根目录。
-2. 安装依赖：`pip install -r requirements.txt`；网页验收再执行 `npm i -D playwright && npx playwright install chromium`。
+2. 安装依赖：按 `docs/guide/01-install.md` 的 macOS 或 Windows 一节装好，`trip doctor` 没有 FAIL。Windows 上开场白里加一句"文档里的 `./bin/trip` 一律改用 `bin\trip.cmd`"。
 3. 浏览器：最好装 Ego Lite，并在里面登录小红书、大众点评、携程。如果 agent 没法用浏览器，调研阶段会退化为"用户手动提供链接和摘要"，这本身也是测试的一部分，需要记录下来。
 
 ## 测试 A：完整流程（从偏好问卷开始）

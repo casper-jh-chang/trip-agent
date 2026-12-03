@@ -21,11 +21,19 @@ def _node_playwright():
         return False, "node not found: install Node.js 18+ (needed only for `trip qa`)"
     js = ("const {chromium}=require('playwright');const fs=require('fs');const p=chromium.executablePath();"
           "console.log(JSON.stringify({p, ok: fs.existsSync(p)}))")
-    r = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, timeout=60)
+    r = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
     if r.returncode:
         return False, "playwright not installed: run `npm i` in the repo root"
     info = json.loads(r.stdout.strip().splitlines()[-1])
     return (True, info["p"]) if info["ok"] else (False, "Chromium missing: run `npx playwright install chromium`")
+
+
+def venv_python(root=ROOT):
+    """The repo .venv interpreter, if any: .venv/bin/python on macOS / Linux, .venv\\Scripts\\python.exe on Windows."""
+    for p in (os.path.join(root, ".venv", "bin", "python"), os.path.join(root, ".venv", "Scripts", "python.exe")):
+        if os.path.exists(p):
+            return p
+    return None
 
 
 def rows(online=False):
@@ -34,11 +42,13 @@ def rows(online=False):
 
     v = sys.version_info
     add("PASS" if v >= (3, 10) else "FAIL", "python", f"{sys.executable} {v.major}.{v.minor}.{v.micro}" + ("" if v >= (3, 10) else " (need 3.10+)"))
-    venv = os.path.join(ROOT, ".venv", "bin", "python")
+    venv = venv_python()
     if os.environ.get("TRIP_PYTHON"):
         add("PASS", "interpreter choice", f"TRIP_PYTHON={os.environ['TRIP_PYTHON']}")
-    elif os.path.exists(venv):
+    elif venv:
         add("PASS", "interpreter choice", f"bin/trip uses the repo .venv ({venv})")
+    elif os.name == "nt":
+        add("WARN", "interpreter choice", "no .venv in the repo: bin\\trip.cmd uses py -3 / python; create one with `py -3 -m venv .venv` then `.venv\\Scripts\\pip install -e .`")
     else:
         add("WARN", "interpreter choice", "no .venv in the repo: bin/trip uses python3; create one with `python3 -m venv .venv && .venv/bin/pip install -e .`")
 
@@ -47,7 +57,7 @@ def rows(online=False):
 
     mpl = os.environ.get("MPLCONFIGDIR", "")
     add("PASS" if mpl and os.access(mpl, os.W_OK) else "WARN", "matplotlib cache",
-        mpl or "MPLCONFIGDIR not set: bin/trip sets it to .cache/mpl; without it every render rebuilds the font cache")
+        mpl or "MPLCONFIGDIR not set and .cache/mpl not writable: every render rebuilds the font cache")
 
     ok, detail = _node_playwright()
     add("PASS" if ok else "WARN", "browser QA (trip qa)", detail)

@@ -88,8 +88,8 @@ def page_summary(s):
 def build(trip: Trip):
     itin = trip.itinerary
     proj = Proj.from_json(os.path.join(trip.build, "proj.json"))
-    meta = json.load(open(os.path.join(trip.build, "meta.json")))
-    t = meta.get("theme") or json.load(open(os.path.join(HERE, "themes", itin.get("map", {}).get("theme", "copper_patina") + ".json")))
+    meta = json.load(open(os.path.join(trip.build, "meta.json"), encoding="utf-8"))
+    t = meta.get("theme") or json.load(open(os.path.join(HERE, "themes", itin.get("map", {}).get("theme", "copper_patina") + ".json"), encoding="utf-8"))
     W = proj.ll2w
 
     days = []

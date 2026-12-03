@@ -1,5 +1,17 @@
 # 更新记录
 
+## 未发布
+
+### Windows 支持
+- 新增 `bin\trip.cmd`（PowerShell 和 cmd 都能用）和 `python -m tripkit`；`bin/trip` 在 Git Bash 里也能找到 Windows 的 `.venv\Scripts\python.exe`，并跳过微软商店的假 `python3`。
+- 所有文件读写固定 UTF-8，命令输出固定 UTF-8：以前在中文 Windows（GBK）或英文 Windows（cp1252）上，`trip state`、`validate`、`compare` 打印中文会直接崩溃，部分 JSON 读写也可能乱码。
+- matplotlib 缓存目录由 `trip` 自己设置，不管从哪个入口启动都不再每次重建字体缓存。
+- `trip doctor` 认得 Windows 的 `.venv\Scripts`，不再误报"没有 .venv"。
+- `.gitattributes` 固定换行：`bin/trip` 永远是 LF（CRLF 会让 Git Bash 报错），`.cmd` 是 CRLF。
+- 新增 `bin\install-skills.cmd`（用目录联接，不需要管理员权限）。
+- 安装教程拆成 macOS 和 Windows 两节，写明每一步、怎么验证和常见报错。
+- CI 新增 Windows 任务：测试、各个入口（PowerShell、cmd、Git Bash）和网页验收；新增测试在 macOS / Linux 上模拟非 UTF-8 环境。
+
 ## 0.2.0 · 2026-12-02
 
 来自两条输入：对照 [TripStar](https://github.com/1sdv/TripStar)，以及 DeepSeek 跑的济南 4 日真实行程测试（复盘见 `docs/design/`）。大白话版说明见 [`docs/design/PROGRESS-2026-12-01.md`](./docs/design/PROGRESS-2026-12-01.md)。

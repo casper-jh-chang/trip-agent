@@ -4,10 +4,12 @@ if [ -n "$TRIP_PYTHON" ]; then
   PY="$TRIP_PYTHON"
 elif [ -x "$ROOT/.venv/bin/python" ]; then
   PY="$ROOT/.venv/bin/python"
+elif [ -f "$ROOT/.venv/Scripts/python.exe" ]; then   # Git Bash on Windows
+  PY="$ROOT/.venv/Scripts/python.exe"
+elif command -v python3 >/dev/null 2>&1 && python3 -c "" >/dev/null 2>&1; then
+  PY="python3"   # the check skips the Windows Store "python3" stub, which exists but cannot run
 else
-  PY="python3"
+  PY="python"
 fi
-# matplotlib rebuilds its font cache on every render unless it has a writable cache folder
-export MPLCONFIGDIR="${MPLCONFIGDIR:-$ROOT/.cache/mpl}"
-mkdir -p "$MPLCONFIGDIR" 2>/dev/null
+# MPLCONFIGDIR and UTF-8 output are set inside tripkit (cli.setup_env), so every entry point behaves the same
 PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m tripkit.cli "$@"
