@@ -17,7 +17,7 @@ description: Use to produce the trip's map layers — maptoposter-style overview
   - `build/meta.json`、`build/proj.json`：取景范围和投影参数，trip-web 会用到。
 
 ## 流程
-1. **准备环境**（第一次运行时）：`pip install -r requirements.txt`。依赖 osmnx、geopandas、matplotlib、pyproj、pillow、networkx。
+1. **准备环境**：先运行 `trip doctor`，`python packages` 一行要是 PASS。不是的话按 `AGENTS.md` 的"运行环境"装好再继续。
 2. **确认坐标**：所有图钉都必须有 `lon` / `lat`，缺了就运行 `trip geocode trips/<slug>`（Nominatim）。运行后逐个检查候选结果，绝不估坐标。
 3. **定范围**：
    - `map.bbox` 不写时，按全部图钉外扩 20%；
@@ -41,12 +41,10 @@ description: Use to produce the trip's map layers — maptoposter-style overview
   - 渡轮段画成弧线、点线显示；
   - 需要途经某点的段（比如回酒店取行李）写进 `routes.via`。
 
-## 常见坑（来自济南测试）
-- `map.fetch_bbox` 北界 36.695 漏掉了章丘的两个图钉，路网里没有章丘的路，Day 3 路线被算成 0.3 公里，重抓花了 15 分钟。现在 `trip map fetch` 下载前、`trip map routes` 计算前都会检查图钉是否越界，越界直接报错并列出图钉号（R-D15）。新增远郊图钉后，记得放大 `fetch_bbox`。
-
-## 常见坑（来自厦门项目）
+## 常见坑
+- 新增远郊图钉后，要放大 `map.fetch_bbox` 再重抓：图钉落在抓取范围外时，那里没有路网，路线会被算错（比如几十公里算成几百米）。`trip map fetch` 和 `trip map routes` 会检查越界并列出图钉号（R-D15）。
 - maptoposter 不画海，必须用 OSM 海岸线补出来，规则是"陆地在海岸线的左侧"。`fetch` 已经自动处理。
-- osmnx 默认 `retain_all=False`，海岛（比如鼓浪屿）上的路会整片丢掉，所以必须设成 True（已内置）。
+- osmnx 默认 `retain_all=False`，海岛上的路会整片丢掉，所以必须设成 True（已内置）。
 - 景点直接对最近的路网节点，会出现横穿山体的直线，所以要先投影到最近的道路边上（已内置）。
 - 不去掉高速路的话，路线会被吸到快速路上，绕行很远（已内置）。
 - 一天的行程覆盖大半个城市时，局部图如果还按普通倍数外扩，分辨率反而比总览图低。这时会自动收紧外扩、提高像素宽度。

@@ -12,7 +12,7 @@
 3. 排出路书；
 4. 做出一个翻页地图网页（真实路线、景点卡片、单文件离线版），用户要的话再部署上线。
 
-效果标准就是 `examples/xiamen-2026/`。
+效果标准写在 `docs/RULES.md` 和每个 skill 的检查清单里，`trip validate` 和 `trip qa` 会自动检查。按这次用户的需求做，不要照搬别的行程。
 
 ## 开始前必读
 1. `docs/RULES.md`：硬性规则，每一条都来自真实项目里用户的纠正。
@@ -20,7 +20,7 @@
 3. 每个阶段开始前，读 `skills/<name>/SKILL.md`。
 
 ## 运行环境
-- 安装依赖：`pip install -e .`（Python 3.10+）。如果要跑网页验收，再执行 `npm i && npx playwright install chromium`。macOS 和 Windows 的详细步骤见 `docs/guide/01-install.md`。
+- 安装依赖：`pip install -e .`（Python 3.10+）。如果要跑网页验收，再在 `tripkit/qa` 里执行 `npm i && npx playwright install chromium`。macOS 和 Windows 的详细步骤见 `docs/guide/01-install.md`。
 - **Windows**：文档和 skill 里的 `./bin/trip <命令>` 一律换成 `bin\trip.cmd <命令>`（PowerShell 和 cmd 都能用；Git Bash 里照写 `./bin/trip`）。不用设置 `PYTHONUTF8` 或 `chcp`，`trip` 读写和输出都固定 UTF-8。macOS 专有的命令（`open`、`cp -r`）换成 PowerShell 的 `start`、`Copy-Item -Recurse`。
 - 开工前先运行 `./bin/trip doctor`，缺什么按提示补上；缺的东西如实告诉用户，不要编造结果。
 - 所有确定性的步骤都通过 `./bin/trip <命令>` 完成，用 `./bin/trip --help` 查看全部命令。同一份数据，不管哪个 agent 来跑，结果都一样。
@@ -41,7 +41,7 @@ agents/      4 个角色（带 frontmatter，可直接作为子 agent）：orche
 tripkit/     确定性代码（地图、路线、网页模板、主题、打包、插画、校验、验收、对比）
 bin/         trip 命令（Windows 用 trip.cmd）、install-skills
 schemas/     数据格式定义
-examples/    厦门样例（黄金标准）
+examples/    厦门样例（展示和开发测试用，规划时不用参考）
 docs/        guide/ 使用教程 · harness/ 各 agent 接入 · RULES.md 硬性规则 · design/ 设计与测试
 trips/       你的行程（已被 gitignore）
 ```

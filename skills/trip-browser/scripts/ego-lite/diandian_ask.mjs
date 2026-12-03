@@ -3,7 +3,8 @@
 // The entry point and button labels change between versions: if a step fails, follow
 // skills/trip-browser/references/diandian_ask.md by hand. Never trust addresses in the answer.
 const SPACE_ID = null;
-const QUESTION = "厦门沙坡尾的小酒馆，本地人常去的，请排除商家投放、探店广告和评论区翻车的店，给出店名和推荐理由";
+const QUESTION = "<城市><片区>的<品类>，本地人常去的，请排除商家投放、探店广告和评论区翻车的店，给出店名和推荐理由";   // REQUIRED: replace every <...>
+if (/[<>]/.test(QUESTION)) throw new Error("Edit QUESTION first: fill in this trip's city, area and category");
 
 const entry = SPACE_ID === null ? undefined : (await listTaskSpaces()).find(s => s.id === SPACE_ID);
 const task = !entry ? await taskSpace("trip-agent research") : entry.ownership === "agentDelegatedToUser" ? await takeOverTaskSpace(SPACE_ID) : await taskSpace(SPACE_ID);

@@ -1,6 +1,6 @@
 # 济南测试 · 问题与优化方案
 
-> 来源：2026-12-01 用 DeepSeek harness 跑通的真实行程（济南 4 天 3 晚）。原始复盘见 `CHANGES-2026-12.md`（施工单，冲突时以它为准）、`RETRO-jinan-2026.md`、`WEB-BUILD-RETRO.md`、`skills/trip-research/references/search_lessons.md`。
+> 来源：2026-12-01 用 DeepSeek harness 跑通的真实行程（济南 4 天 3 晚）。原始复盘见 `CHANGES-2026-12.md`（施工单，冲突时以它为准）、`archive/RETRO-jinan-2026.md`、`archive/WEB-BUILD-RETRO.md`、`docs/design/archive/search_lessons-jinan-bars.md`。
 > 本文把四份文档去重成 42 个问题，每个问题写清优化方案、怎么算改好、优先级。#6、#8、#14 按 2026-12-01 与用户的讨论做了修订（见第十三节）。
 > 测试副本里 DeepSeek 对原文件的改动（模板、research SKILL.md、package.json）**不采纳**，这里只用它发现的问题和建议。
 > 排期见 `ROADMAP.md`。

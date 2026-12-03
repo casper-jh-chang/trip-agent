@@ -20,7 +20,7 @@ description: Use at the very start of planning a new trip, or whenever the trave
 - 用户有指定酒店，就不问会员品牌、酒店类型和设施；没有指定，才问。
 - 用户不要网页，就不问插画怎么生成。
 
-1. 新建行程目录：运行 `trip init trips/<slug>`（slug 用"目的地-年份"，比如 `xiamen-2026`），再运行 `trip state trips/<slug> --stage intake`。
+1. 新建行程目录：运行 `trip init trips/<slug>`（slug 用"目的地拼音-年份"），再运行 `trip state trips/<slug> --stage intake`。
 2. **第 1 轮，只问硬信息**：目的地、日期、出发地、同行人数和关系、所在时区、大交通是否已定（航班或车次、到达和离开的机场或车站、时间）。再加两问（R-P7）：
    - 是不是第一次来这个城市？不是的话，上次去过哪些地方，这次愿不愿意重复去？写进 `visit`。
    - 要不要出片：不需要、顺手拍、还是专程出片？写进 `photo_need`（none / some / high）。
@@ -51,15 +51,13 @@ description: Use at the very start of planning a new trip, or whenever the trave
 - 用户没说过的偏好，不能当成硬约束。没问到 `visit` 或 `photo_need` 时，把按什么默认值处理写进 `assumptions[]`，`trip validate` 会检查（R-P7）。
 - 时区一定要问，抢票和预约的时间都要按用户所在时区换算（R-T4）。
 
-## 常见坑（来自厦门项目）
-- 一开始有网课时间块，后来取消了。固定日程会变，变了要能触发下游重新安排（R-P5）。
-- 用户中途说"不喜欢铁路公园"，之后的任何版本都不能再出现（R-P4）。
+## 常见坑
+- 固定日程（比如网课、会议）会变，变了要写回 `fixed_blocks[]`，让下游重新安排（R-P5）。
+- 用户中途说"不喜欢 X"，之后的任何版本都不能再出现 X（R-P4）。
 - 用户事先已经定好酒店时，不要再海选（见 trip-hotel）。
-
-## 常见坑（来自济南测试）
-- 没问"是不是第一次来"，推荐的全是教科书景点，用户只能一个个用 `exclude` 否掉。
-- 没问出片需求，就没法判断网红店该不该进候选。
-- 用户只是不想逛芙蓉街的小吃，`exclude` 里写成了"芙蓉街"，整条街连同街上最对口的酒吧一起被排除。
+- 不问"是不是第一次来"，推荐的就会全是教科书景点，用户只能一个个否掉。
+- 不问出片需求，就没法判断网红店该不该进候选。
+- 用户说不去某条街，先问清是整条街都不去，还是只不逛街上的小吃：写成整条街，会把街上对口的店一起排除（`exclude_kind`）。
 
 ## 检查清单
 - [ ] 硬信息齐全（目的地、日期、交通、时区），并问过是否第一次来和出片需求
@@ -71,4 +69,4 @@ description: Use at the very start of planning a new trip, or whenever the trave
 
 ## 参考
 - `references/questionnaire.md`：完整题库、选项和默认值。
-- `assets/preferences.example.json`：厦门项目反推出来的样例。
+- `assets/preferences.example.json`：格式样例，只看字段怎么填，内容按你的用户写。格式定义见 `schemas/preferences.schema.json`。

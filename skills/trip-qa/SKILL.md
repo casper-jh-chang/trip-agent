@@ -6,7 +6,7 @@ description: Use after any change to the itinerary, map, art or page template, a
 # trip-qa · 验收
 
 ## 目的
-把厦门这次用户纠正过的问题全部变成自动检查，保证每次改动后都不回退，任何 agent 产出的网页都达到同样的标准。
+把网页必须满足的行为（`docs/RULES.md` 里的 R-V 系列）变成自动检查，保证每次改动后都不回退，任何 agent 产出的网页都达到同样的标准。
 
 ## 两层检查
 1. **数据一致性**：`trip validate trips/<slug>`，检查以下几项：
@@ -18,7 +18,7 @@ description: Use after any change to the itinerary, map, art or page template, a
 2. **网页验收**：`trip qa trips/<slug>`，用 Playwright 无头浏览器，在 1440×900、1280×800、762×842、375×812 四种窗口下各跑一遍 `tripkit/qa/checks.js`，报告写到 `qa/report.md`。
    - 传行程目录时，它会自动在本地起 http 服务（R-C5）；改完先用 `--only 375x812` 只跑一个尺寸，最后再全量跑。
    - 检查时会拦下 Google Fonts，用系统字体。中国大陆通常打不开 Google Fonts，这样测出来的就是国内用户看到的样子，结果也不受网络波动影响。
-   - 第一次运行前先装依赖：在仓库根目录执行 `npm i -D playwright && npx playwright install chromium`。
+   - 第一次运行前先装依赖：在 `tripkit/qa` 目录里执行 `npm i && npx playwright install chromium`。
    - 没有 node 环境时，用 agent 自带的浏览器打开页面，把 `tripkit/qa/checks.js` 的全部内容粘贴到页面里执行，再运行 `await window.__tripQA()`，读取返回的报告。每种窗口尺寸都要跑一遍。
 
 ## 自动检查的内容（对应 docs/RULES.md）

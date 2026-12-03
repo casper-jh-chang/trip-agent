@@ -12,7 +12,7 @@ OSM 的 Overpass 服务器在高峰期会很慢，等一会儿重试即可，成
 看 `trip map routes` 输出的绕行系数。大于 3.5 的，多半是坐标错了，或者那一段其实要坐船。改坐标后重跑，或者写进 `routes.ferry` / `routes.via`。
 
 **Q：`trip qa` 提示没装 playwright？**
-在仓库根目录运行 `npm i -D playwright && npx playwright install chromium`。
+在 `tripkit/qa` 目录里运行 `npm i && npx playwright install chromium`。
 
 **Q：验收报告里时序检查显示"跳过"？**
 页面在后台运行时，浏览器会降低动画帧率。把浏览器窗口放到前台后再跑一次。

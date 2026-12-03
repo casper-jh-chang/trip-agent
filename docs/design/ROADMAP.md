@@ -41,7 +41,7 @@
 - [x] TESTING.md 加 CHANGES 第 7 节用例
 
 ### M3.5 · 搜索标准（项目核心原则，2026-12-02 用户提出）
-> 把用户的需求清楚地翻译成搜索时的评价标准。示例：`docs/design/criteria-example/`。
+> 把用户的需求清楚地翻译成搜索时的评价标准。示例：`examples/xiamen-2026/trip/criteria.md`。
 - [x] `schemas/criteria.schema.json`；每条标准写来源：用户说的（P/U）、默认规则（D）、agent 的提议（A，单独列出待确认）
 - [x] `trip criteria draft / render / confirm`：从偏好生成草稿（只生成用户需要的品类）、生成确认页、有未答问题时拒绝确认
 - [x] `trip validate` 新规则 R-P9：没有或未确认标准、`seed` 没进候选、排除理由用了"我不会用的标准"、来源编号对不上

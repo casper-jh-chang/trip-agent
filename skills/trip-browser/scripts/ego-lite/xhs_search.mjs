@@ -1,7 +1,8 @@
 // Usage: edit SPACE_ID / KEYWORD, then: ego-browser nodejs < xhs_search.mjs
 // Searches Xiaohongshu and prints note cards (title, link, likes). Read-only: never like/comment/follow.
 const SPACE_ID = null;
-const KEYWORD = "厦门 沙坡尾 小酒馆 本地人";
+const KEYWORD = "<城市> <片区> <品类> 本地人";   // REQUIRED: replace every <...> with this trip's words
+if (/[<>]/.test(KEYWORD)) throw new Error("Edit KEYWORD first: 城市 + 片区 + 品类 + 意图, e.g. city, area, '小酒馆', '本地人'");
 
 const entry = SPACE_ID === null ? undefined : (await listTaskSpaces()).find(s => s.id === SPACE_ID);
 const task = !entry ? await taskSpace("trip-agent research") : entry.ownership === "agentDelegatedToUser" ? await takeOverTaskSpace(SPACE_ID) : await taskSpace(SPACE_ID);

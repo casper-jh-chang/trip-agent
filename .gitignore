@@ -1,20 +1,15 @@
 .DS_Store
 __pycache__/
 *.pyc
-node_modules/
+*.egg-info/
 .env
 .venv/
-.pytest_cache/
-.cache/
-.npm-cache/
-.pw-browsers/
-*.egg-info/
 venv/
 .pytest_cache/
+node_modules/
 .cache/
 .npm-cache/
 .pw-browsers/
-*.egg-info/
 # runtime trip folders (keep your own trips private); examples/ holds the public sample
 trips/*
 !trips/.gitkeep

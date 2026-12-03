@@ -6,14 +6,14 @@ description: Use right after trip-intake and before any searching. Translates th
 # trip-criteria · 搜索标准
 
 ## 目的
-这个项目的核心：**把用户的需求清楚地翻译成搜索时的评价标准**。济南测试里的四个漏洞（明水古城、亮亮面馆、THANK BAR、奥体亚朵 S）都不是搜不到，而是 agent 搜索时用了自己的标准（榜单、不网红、离景点近），用户事先看不到。这一步把标准写下来，请用户确认，之后调研和选酒店都按它来，`trip validate` 也按它检查（R-P9）。
+这个项目的核心：**把用户的需求清楚地翻译成搜索时的评价标准**。漏掉好地方，往往不是搜不到，而是 agent 搜索时用了自己的标准（榜单排名、不要网红、离景点近），用户事先看不到。这一步把标准写下来，请用户确认，之后调研和选酒店都按它来，`trip validate` 也按它检查（R-P9）。
 
 ## 输入 / 输出
 - 输入：`preferences.json`，以及用户在对话里说过的原话。
 - 输出：
   - `criteria.json`：机器读的标准，结构见 `schemas/criteria.schema.json`；
   - `criteria.md`：给用户看、请用户确认的那一页，由 `trip criteria render` 从 JSON 生成，不手写。
-- 完整示例：`docs/design/criteria-example/jinan-2026.md` 和同名 `.criteria.json`。
+- 格式定义：`schemas/criteria.schema.json`。`criteria.md` 的版式由 `trip criteria render` 固定，不用参照别的行程。
 
 ## 流程
 1. **生成草稿**：运行 `trip criteria draft trips/<slug>`。它从 `preferences.json` 和默认规则生成 `criteria.json` 和 `criteria.md`：
@@ -26,8 +26,8 @@ description: Use right after trip-intake and before any searching. Translates th
    - 写进 `sources`，编号 `U1`、`U2`……，内容尽量用原话；
    - 每条据此新增或修改的标准，在 `from` 里引用它。
 
-   例子：用户说"想吃烧烤"，就在正餐的 `coverage` 加一条"至少 1 顿烧烤"，`from: ["U3"]`。用户点名"焕新烧烤、陈氏肥蛤"，就写进正餐的 `seed`，表示这两家必须进候选去核实，能不能入选看核实结果。
-3. **补搜索词**：按当地吃法和用户的说法补 `queries`。不要窄化成一个菜名，比如济南只搜"老店 羊肉串"，就漏掉了肥蛤配烧烤。
+   例子：用户说"想吃烧烤"，就在正餐的 `coverage` 加一条"至少 1 顿烧烤"，`from: ["U3"]`。用户点名了两家店，就写进正餐的 `seed`，表示这两家必须进候选去核实，能不能入选看核实结果。
+3. **补搜索词**：按当地吃法和用户的说法补 `queries`。不要窄化成一个菜名，否则当地特别的吃法组合（比如某种海鲜配烧烤）会搜不到。
 4. **写"我不会用的标准"**（`not_criteria`）：把你可能会自作主张的判断明确写出来，并在 `terms` 里写上排除理由里不该出现的词。例如酒吧写"网红打卡店"，酒店写"老城几公里内"。
 5. **标出你自己定的东西**：用户没给具体数字、你替他定的，都写进 `proposals`（`A*`），并在 `open_questions` 里问一句。例子："近地铁"由你定成"步行 10 分钟以内"。这样它不会被当成用户的要求。
 6. **生成页面给用户看**：运行 `trip criteria render trips/<slug>`，把 `criteria.md` 发给用户。请用户先回答"先确认"那几个问题，再看每类标准有没有不对的地方。
@@ -45,10 +45,10 @@ description: Use right after trip-intake and before any searching. Translates th
 
   `trip validate` 会以 `[R-P9]` 开头报出违反的地方。
 
-## 常见坑（来自济南测试）
-- 搜索词里写了"排除网红打卡店"，这是 agent 自己的审美，用户没要求过。
-- 酒店"老城 2 公里内"是 agent 自己加的半径，用户只说了"安静、近地铁"。
-- 用户点名的店（焕新烧烤、陈氏肥蛤、奥体西路亚朵 S）没有进候选。
+## 常见坑
+- 搜索词里写"排除网红打卡店"：这是 agent 自己的审美，用户没要求过。
+- 给酒店加"老城几公里内"这种半径：用户只说了"安静、近地铁"时，这是 agent 自己加的条件。
+- 用户点名的店和酒店没进候选：点名的一律写进 `seed`。
 
 ## 检查清单
 - [ ] `criteria.md` 已发给用户，"先确认"的问题都已回答
@@ -59,4 +59,3 @@ description: Use right after trip-intake and before any searching. Translates th
 ## 参考
 - `docs/RULES.md`：R-P9，以及标准里引用的默认规则 R-D5、R-D6、R-D11、R-D13、R-D14、R-P7、R-P8、R-H1、R-H4。
 - `skills/trip-research/references/scoring.md`：本地特色信号和"网红"加减分的细则。
-- `docs/design/criteria-example/`：济南示例。

@@ -2,7 +2,8 @@
 
 这是 trip-agent 的黄金标准，所有 skill 的效果都以它为准。线上版本：https://xiamen-5days.netlify.app
 
-- `trip/`：可以直接运行的行程目录（itinerary.json、preferences.json、hotels.json、research.sample.json、roadbook.md、CHANGELOG.md、state.json）
+- `trip/`：可以直接运行的行程目录（itinerary.json、preferences.json、criteria.json / criteria.md、hotels.json、research.sample.json、roadbook.md、CHANGELOG.md、state.json）
+- `trip/criteria.md`：搜索标准，也就是开始搜索前请用户确认的那一页。厦门这次做的时候还没有这一步，这份是事后用 `trip criteria draft` 从 `preferences.json` 生成的，所以"先确认"里的问题没有回答
 - `site/`：构建出来的网页（index.html、map/、art/）
 - `厦门路书_v3_2026-12-25至29.md`：最终路书原文
 - `厦门路书v2_社媒调研评估.md`：对旧路书的社媒调研评估报告
