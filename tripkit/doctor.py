@@ -21,11 +21,11 @@ def _node_playwright():
         return False, "node not found: install Node.js 18+ (needed only for `trip qa`)"
     js = ("const {chromium}=require('playwright');const fs=require('fs');const p=chromium.executablePath();"
           "console.log(JSON.stringify({p, ok: fs.existsSync(p)}))")
-    r = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+    r = subprocess.run(["node", "-e", js], cwd=os.path.join(ROOT, "tripkit", "qa"), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
     if r.returncode:
-        return False, "playwright not installed: run `npm i` in the repo root"
+        return False, "playwright not installed: run `npm i` in tripkit/qa"
     info = json.loads(r.stdout.strip().splitlines()[-1])
-    return (True, info["p"]) if info["ok"] else (False, "Chromium missing: run `npx playwright install chromium`")
+    return (True, info["p"]) if info["ok"] else (False, "Chromium missing: run `npx playwright install chromium` in tripkit/qa")
 
 
 def venv_python(root=ROOT):

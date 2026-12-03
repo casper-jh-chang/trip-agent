@@ -1,5 +1,5 @@
 // Usage: node run_qa.mjs <file-or-url> <report.md> [sizes]
-// Needs: npm i -D playwright && npx playwright install chromium
+// Needs (in tripkit/qa): npm i && npx playwright install chromium
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
@@ -7,7 +7,7 @@ import path from "node:path";
 const [target, out, sizesArg = "1440x900,1280x800,762x842,375x812"] = process.argv.slice(2);
 let chromium;
 try { ({ chromium } = await import("playwright")); }
-catch { console.error("playwright not installed: run `npm i -D playwright && npx playwright install chromium` in the repo root"); process.exit(2); }
+catch { console.error("playwright not installed: run `npm i && npx playwright install chromium` in tripkit/qa"); process.exit(2); }
 
 const url = /^https?:/.test(target) ? target : pathToFileURL(path.resolve(target)).href;
 if (url.startsWith("file:")) console.error("warning: file:// cannot load the vector layers (routes, hover); results are not valid for acceptance. Pass a trip folder to `trip qa` or an http:// URL.");

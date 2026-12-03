@@ -17,7 +17,7 @@ description: Use to produce the trip's map layers — maptoposter-style overview
   - `build/meta.json`、`build/proj.json`：取景范围和投影参数，trip-web 会用到。
 
 ## 流程
-1. **准备环境**（第一次运行时）：`pip install -r requirements.txt`。依赖 osmnx、geopandas、matplotlib、pyproj、pillow、networkx。
+1. **准备环境**：先运行 `trip doctor`，`python packages` 一行要是 PASS。不是的话按 `AGENTS.md` 的"运行环境"装好再继续。
 2. **确认坐标**：所有图钉都必须有 `lon` / `lat`，缺了就运行 `trip geocode trips/<slug>`（Nominatim）。运行后逐个检查候选结果，绝不估坐标。
 3. **定范围**：
    - `map.bbox` 不写时，按全部图钉外扩 20%；

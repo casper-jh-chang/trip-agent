@@ -44,12 +44,14 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+          cache-dependency-path: tripkit/qa/package-lock.json
       - name: Install
         shell: pwsh
         run: |
           $PSNativeCommandUseErrorActionPreference = $true; $ErrorActionPreference = 'Stop'
           python -m venv .venv
           .venv\Scripts\python -m pip install -e ".[test]"
+          cd tripkit\qa
           npm ci --no-audit --no-fund
           npx playwright install chromium
       - name: Unit and regression tests (offline)
@@ -95,11 +97,11 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+          cache-dependency-path: tripkit/qa/package-lock.json
       - name: Install
         run: |
           pip install -e .
-          npm ci --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          (cd tripkit/qa && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium)
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - name: trip qa on the Xiamen example
         run: ./bin/trip qa examples/xiamen-2026 --out "$RUNNER_TEMP/qa-report.md"
@@ -113,7 +115,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Build the image
-        run: docker build -t trip-agent .
+        run: docker build -f docker/Dockerfile -t trip-agent .
       - name: Environment check inside the image
         run: docker run --rm trip-agent doctor
       - name: Validate the golden example inside the image

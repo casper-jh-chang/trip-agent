@@ -20,7 +20,7 @@
 3. 每个阶段开始前，读 `skills/<name>/SKILL.md`。
 
 ## 运行环境
-- 安装依赖：`pip install -e .`（Python 3.10+）。如果要跑网页验收，再执行 `npm i && npx playwright install chromium`。macOS 和 Windows 的详细步骤见 `docs/guide/01-install.md`。
+- 安装依赖：`pip install -e .`（Python 3.10+）。如果要跑网页验收，再在 `tripkit/qa` 里执行 `npm i && npx playwright install chromium`。macOS 和 Windows 的详细步骤见 `docs/guide/01-install.md`。
 - **Windows**：文档和 skill 里的 `./bin/trip <命令>` 一律换成 `bin\trip.cmd <命令>`（PowerShell 和 cmd 都能用；Git Bash 里照写 `./bin/trip`）。不用设置 `PYTHONUTF8` 或 `chcp`，`trip` 读写和输出都固定 UTF-8。macOS 专有的命令（`open`、`cp -r`）换成 PowerShell 的 `start`、`Copy-Item -Recurse`。
 - 开工前先运行 `./bin/trip doctor`，缺什么按提示补上；缺的东西如实告诉用户，不要编造结果。
 - 所有确定性的步骤都通过 `./bin/trip <命令>` 完成，用 `./bin/trip --help` 查看全部命令。同一份数据，不管哪个 agent 来跑，结果都一样。

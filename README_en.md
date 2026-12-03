@@ -24,7 +24,7 @@ Example: **[Xiamen, 5 days](https://xiamen-5days.netlify.app)** (sources in [`ex
 ```bash
 git clone https://github.com/casper-jh-chang/trip-agent.git && cd trip-agent
 python3 -m venv .venv && .venv/bin/pip install -e .     # Python 3.10+
-npm i && npx playwright install chromium                 # optional: browser acceptance tests
+(cd tripkit/qa && npm i && npx playwright install chromium)   # optional: browser acceptance tests
 ./bin/trip doctor                                        # shows what is missing
 ```
 
@@ -32,7 +32,7 @@ Windows (PowerShell):
 ```powershell
 git clone https://github.com/casper-jh-chang/trip-agent.git; cd trip-agent
 py -3.12 -m venv .venv; .venv\Scripts\python -m pip install -e .
-npm i; npx playwright install chromium                  # optional: browser acceptance tests
+cd tripkit\qa; npm i; npx playwright install chromium; cd ..\..   # optional: browser acceptance tests
 bin\trip.cmd doctor                                     # shows what is missing
 ```
 On Windows, read every `./bin/trip` in the docs as `bin\trip.cmd`. Step-by-step notes and common errors for macOS and Windows: [docs/guide/01-install.md](./docs/guide/01-install.md) (Chinese).

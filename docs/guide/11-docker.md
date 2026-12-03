@@ -17,13 +17,13 @@
 在仓库根目录运行：
 
 ```bash
-docker build -t trip-agent .
+docker build -f docker/Dockerfile -t trip-agent .
 ```
 
 要在容器里跑网页验收，再构建带浏览器的版本（更大，因为带了 Node 和 Chromium）：
 
 ```bash
-docker build -t trip-agent:qa --target qa .
+docker build -f docker/Dockerfile -t trip-agent:qa --target qa .
 ```
 
 ## 运行

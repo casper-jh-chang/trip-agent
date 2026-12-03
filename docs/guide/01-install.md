@@ -56,8 +56,10 @@ python3.12 -m venv .venv
 
 ### 第 4 步：安装网页验收工具（可选）
 ```bash
+cd tripkit/qa
 npm i
 npx playwright install chromium
+cd ../..
 ```
 
 ### 第 5 步：检查环境
@@ -127,8 +129,10 @@ py -3.12 -m venv .venv
 
 ### 第 4 步：安装网页验收工具（可选）
 ```powershell
+cd tripkit\qa
 npm i
 npx playwright install chromium
+cd ..\..
 ```
 
 ### 第 5 步：检查环境
@@ -199,13 +203,15 @@ bin\trip.cmd doctor --online
 
 macOS / Linux：
 ```bash
-npm_config_cache=$PWD/.npm-cache npm i
-PLAYWRIGHT_BROWSERS_PATH=$PWD/.pw-browsers npx playwright install chromium
+cd tripkit/qa
+npm_config_cache=$PWD/../../.npm-cache npm i
+PLAYWRIGHT_BROWSERS_PATH=$PWD/../../.pw-browsers npx playwright install chromium
+cd ../..
 ```
 Windows PowerShell：
 ```powershell
-$env:npm_config_cache = "$PWD\.npm-cache"; npm i
-$env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.pw-browsers"; npx playwright install chromium
+$env:npm_config_cache = "$PWD\.npm-cache"; $env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.pw-browsers"
+cd tripkit\qa; npm i; npx playwright install chromium; cd ..\..
 ```
 
 ## 1.6 跑测试
